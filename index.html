@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.4.0">
+<meta name="app-version" content="1.5.0">
 <meta name="theme-color" content="#6e1f1b">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
@@ -137,6 +137,11 @@ main{max-width:1060px;margin:0 auto;padding:24px max(18px,env(safe-area-inset-ri
 .lix{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .ltile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 12px 10px;min-height:120px;color:var(--ink);box-shadow:0 2px 0 var(--line)}
 .ltile:hover{border-color:var(--ink2)}
+.gl{font:inherit;background:none;border:0;border-bottom:2px dotted currentColor;padding:0;margin:0;color:inherit;cursor:help;border-radius:0;display:inline}
+.gl::after{content:"ⓘ";font-size:.68em;margin-left:2px;vertical-align:super;font-style:normal}
+.paso{display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:2px solid var(--head)}
+.paso b.pt{font-family:Fraunces,serif;font-size:1.25rem;line-height:1.2}
+.lix-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .ltile .li{font-size:1.5rem;line-height:1}
 .ltile .ln{position:absolute;top:10px;right:12px;font-family:Fraunces,serif;font-weight:800;color:var(--ink2);font-size:.9rem}
 .ltile b{font-size:1rem;line-height:1.2}
@@ -394,6 +399,7 @@ html[data-lf="1"] .qtype,html[data-lf="1"] .ctl-l,html[data-lf="1"] .dia .eyebro
     </div>
     <div class="card rank" id="rank"></div>
   </div>
+  <div class="card paso" id="paso"></div>
   <div class="modes">
     <a class="card mode" href="#aprender"><div class="ico">📜</div><h2>Aprender</h2><p>13 lecciones con tablas interactivas: casos, las 5 declinaciones, adjetivos, pronombres, verbos y cultura.</p></a>
     <a class="card mode" href="#practicar"><div class="ico">✏️</div><h2>Practicar</h2><p>Test de 13 tipos y tarjetas de vocabulario. Lo que fallas vuelve a salir más a menudo.</p></a>
@@ -1233,20 +1239,68 @@ const LESSONS=[
 const LDESC={intro:'Origen, lenguas romances y pronunciación',casos:'Los 6 casos y el enunciado',d12:'rosa, dominus, puer, templum',d3:'rex, corpus, civis, mare',d45:'manus, cornu, res, dies',
   adj:'Concordancia y las dos clases',pron:'ego, is, hic, ille, qui',verbo:'Enunciado, tiempos y conjugador',prep:'Acusativo, ablativo y lugar',etim:'Patrimoniales, cultismos y reglas',
   latin:`${LATINISMOS.length} expresiones latinas`,mito:'Dioses griegos y romanos, héroes',hist:'Etapas, sociedad e Hispania'};
-let SEEN=store.get('latinum-seen',{}),curLesson=0,curVoz='act',curTm='pres',LOPEN=false;
+let PATH=store.get('latinum-path',{}),SEEN=store.get('latinum-seen',{}),curLesson=0,curVoz='act',curTm='pres',LOPEN=false;
 // Índice de lecciones (opción B)
+const GLOS=[
+ ['patrimonial','Palabra patrimonial','patrimoniales?','Palabra que viene del latín hablado y ha ido cambiando poco a poco durante siglos. Ejemplo: filius → «hijo».'],
+ ['cultismo','Cultismo','cultismos?','Palabra que se tomó del latín escrito, casi sin cambios. Ejemplo: filius → «filial».'],
+ ['desinencia','Desinencia','desinencias?','Terminación que se añade al tema. En un nombre dice el caso y el número (rosa, rosae); en un verbo, la persona y el tiempo.'],
+ ['declinacion','Declinación','declinaci(?:ón|ones)','Cada uno de los 5 grupos en que se reparten los sustantivos según cómo cambian sus terminaciones. También se llama así a la lista de todos sus casos.'],
+ ['enunciado','Enunciado','enunciados?','Las formas que se aprenden de cada palabra para saber cómo cambia. Ejemplo: rosa, rosae (nominativo y genitivo).'],
+ ['caso','Caso','casos?','Función que hace una palabra en la frase (sujeto, complemento…). En latín se marca con la terminación y no con el orden de las palabras.'],
+ ['nominativo','Nominativo','nominativos?','Caso del sujeto. Es la forma que aparece en el diccionario.'],
+ ['vocativo','Vocativo','vocativos?','Caso que se usa para llamar a alguien o dirigirse a él: «¡Marce!».'],
+ ['acusativo','Acusativo','acusativos?','Caso del complemento directo: lo que recibe la acción del verbo.'],
+ ['genitivo','Genitivo','genitivos?','Caso del complemento del nombre, el del «de»: «la casa del amo». Su terminación enseña el tema de la palabra.'],
+ ['dativo','Dativo','dativos?','Caso del complemento indirecto: a quién o para quién se hace algo.'],
+ ['ablativo','Ablativo','ablativos?','Caso de muchos complementos con «con, desde, en, por»: medio, lugar, origen, compañía.'],
+ ['concordancia','Concordancia','concordancias?','El adjetivo y el sustantivo van en el mismo caso, género y número.'],
+ ['supino','Supino','supinos?','Cuarta forma del enunciado de un verbo (amatum). De ella salen el participio y otros tiempos.'],
+ ['perfecto','Perfecto','perfectos?','Tiempo de la acción terminada: amavi = «amé» o «he amado».'],
+ ['imperfecto','Imperfecto','imperfectos?','Tiempo del pasado de una acción que dura o se repite: amabam = «amaba».'],
+ ['pluscuamperfecto','Pluscuamperfecto','pluscuamperfectos?','Tiempo de una acción pasada que ya había terminado antes de otra: amaveram = «había amado».'],
+ ['latinismo','Latinismo','latinismos?','Expresión latina que se usa tal cual en castellano. Ejemplo: «ad hoc», «currículum».'],
+ ['romances','Lenguas romances','romances','Lenguas que nacen del latín: castellano, catalán, gallego, portugués, francés, italiano, rumano…'],
+ ['neutro','Género neutro','neutros?','Género de las palabras que no son masculinas ni femeninas. En latín tienen el nominativo y el acusativo iguales.'],
+ ['infinitivo','Infinitivo','infinitivos?','Forma del verbo sin persona: «amar», amare.'],
+ ['participio','Participio','participios?','Forma del verbo que funciona como adjetivo: «amado», amatus.'],
+ ['indoeuropea','Lengua indoeuropea','indoeuropeas?','Familia de lenguas que comparten origen: latín, griego, inglés, alemán, sánscrito…']
+].map(g=>({k:g[0],t:g[1],re:new RegExp('(^|[^\\p{L}])('+g[2]+')(?![\\p{L}])','iu'),d:g[3]}));
+function glosar(){const root=document.getElementById('lesson');if(!root)return;const used=new Set(),bad='button,a,h1,h2,h3,h4,th,td,summary,select,option,.gl,.lat-big,.les-bar,[aria-hidden="true"]';
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+  const q=ns.filter(n=>n.parentElement&&!n.parentElement.closest(bad)&&n.nodeValue.trim());
+  while(q.length){const nd=q.shift();
+    for(const g of GLOS){if(used.has(g.k))continue;const m=g.re.exec(nd.nodeValue);if(!m)continue;
+      const a=m.index+m[1].length,e=a+m[2].length;used.add(g.k);
+      const after=nd.splitText(e),mid=nd.splitText(a),b=document.createElement('button');
+      b.type='button';b.className='gl';b.dataset.gl=g.k;b.textContent=mid.nodeValue;b.setAttribute('aria-label',m[2]+': qué significa');mid.replaceWith(b);q.unshift(nd,after);break}}}
+function glosDef(k){const g=GLOS.find(x=>x.k===k);if(!g)return;
+  openSheet(`<h2>${g.t}</h2><p>${g.d}</p><div class="sheet-nav"><button class="btn ghost" data-glall="1">Ver todo el glosario</button><button class="btn" data-close="btn">Entendido</button></div>`,g.t)}
+function glosAll(){openSheet(`<h2>Glosario</h2><dl class="glos">${[...GLOS].sort((a,b)=>a.t.localeCompare(b.t,'es')).map(g=>`<dt>${g.t}</dt><dd>${g.d}</dd>`).join('')}</dl><div class="sheet-nav"><button class="btn block" data-close="btn">Cerrar</button></div>`,'Glosario')}
+$('#sheet').addEventListener('click',e=>{if(e.target.closest('[data-glall]'))glosAll()});
+// Camino guiado: leer cada lección y practicarla
+function pasoSig(){for(let k=0;k<LESSONS.length;k++){const l=LESSONS[k];if(!SEEN[l.id])return{k,t:'leer'};if(l.qt.length&&!PATH[l.id])return{k,t:'prac'}}return null}
+function practicarLec(k){const L=LESSONS[k];PREF.types=[...L.qt];PREF.preset=null;PREF.round=5;savePref();pmode='test';QZ=null;location.hash='#practicar';setTimeout(()=>{startQuiz();QZ.les=k;renderPrac()},0)}
+function renderPaso(){const el=$('#paso');if(!el)return;const p=pasoSig(),hechas=LESSONS.filter(l=>SEEN[l.id]&&(!l.qt.length||PATH[l.id])).length;
+  if(!p){el.innerHTML=`<span class="eyebrow">Tu camino</span><b class="pt">🏛️ Has recorrido las ${LESSONS.length} lecciones</b><span class="muted">Sigue con las tarjetas de palabras o con la Contrarreloj.</span>`;return}
+  const L=LESSONS[p.k];
+  el.innerHTML=`<span class="eyebrow">Tu siguiente paso · ${hechas} de ${LESSONS.length} lecciones hechas</span><b class="pt">${p.t==='leer'?`Lee la lección ${p.k+1}: ${L.t}`:`Practica la lección ${p.k+1}: ${L.t}`}</b>
+    <span class="muted">${p.t==='leer'?'Léela con calma y escucha lo que quieras con 🔊.':'Cinco preguntas sobre lo que acabas de leer.'}</span>
+    <button class="btn acc" data-paso="${p.t}:${p.k}">${p.t==='leer'?'Abrir la lección':'Empezar las 5 preguntas'}</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-paso]');if(!b)return;const[t,k]=b.dataset.paso.split(':');
+  if(t==='leer'){location.hash='#aprender';setTimeout(()=>openLesson(+k),0)}else practicarLec(+k)});
 function renderIndex(){
-  const vistas=LESSONS.filter(l=>SEEN[l.id]).length,next=LESSONS.findIndex(l=>!SEEN[l.id]);
-  $('#learn-index').innerHTML=`<div class="lix-head"><div><h2 style="margin:0">Lecciones</h2><span class="muted">${vistas} de ${LESSONS.length} vistas</span></div></div>
+  const vistas=LESSONS.filter(l=>SEEN[l.id]).length,ps=pasoSig(),next=ps?ps.k:-1;
+  $('#learn-index').innerHTML=`<div class="lix-head"><div><h2 style="margin:0">Lecciones</h2><span class="muted">${vistas} de ${LESSONS.length} vistas</span></div><button class="btn ghost" id="gl-open">📖 Glosario</button></div>
     <div class="bar" style="margin:8px 0 14px"><i style="width:${vistas*100/LESSONS.length}%;background:var(--ok)"></i></div>
     <div class="lix">${LESSONS.map((l,k)=>{const seen=!!SEEN[l.id],nx=k===next;
       return `<button class="ltile${seen?' seen':''}${nx?' next':''}" data-open="${k}"><span class="ln">${k+1}</span><span class="li" aria-hidden="true">${l.ico}</span><b>${l.t}</b><small>${LDESC[l.id]}</small>
-        <span class="st">${seen?'✓ Vista':nx?(vistas?'Sigue por aquí':'Empieza por aquí'):'Pendiente'}</span></button>`}).join('')}</div>`;
+        <span class="st">${nx?(seen?'Falta practicar':vistas?'Sigue por aquí':'Empieza por aquí'):seen?(l.qt.length&&!PATH[l.id]?'✓ Vista · sin practicar':'✓ Vista'+(l.qt.length?' y practicada':'')):'Pendiente'}</span></button>`}).join('')}</div>`;
 }
 function renderLearn(){$('#learn-index').hidden=LOPEN;$('#learn-lesson').hidden=!LOPEN;if(!LOPEN)renderIndex()}
 function openLesson(i){if(!(history.state&&history.state.les))history.pushState({les:1},'',location.hash||'#aprender');LOPEN=true;showLesson(i);renderLearn();SC.scrollTop=0}
 function closeLesson(){LOPEN=false;renderLearn();SC.scrollTop=0;const t=$(`#learn-index [data-open="${curLesson}"]`);t&&t.focus({preventScroll:true})}
-$('#learn-index').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openLesson(+b.dataset.open)});
+$('#learn-index').addEventListener('click',e=>{if(e.target.closest('#gl-open')){glosAll();return}const b=e.target.closest('[data-open]');if(b)openLesson(+b.dataset.open)});
 function showLesson(i){
   LOPEN=true;curLesson=i;store.set('latinum-lesson',i);SEEN[LESSONS[i].id]=1;store.set('latinum-seen',SEEN);
   const L=LESSONS[i];
@@ -1257,6 +1311,7 @@ function showLesson(i){
     ${L.qt.length?`<button class="btn acc" data-practice="${L.qt.join(',')}">✏️ Practicar este tema</button>`:''}
     ${i<LESSONS.length-1?`<button class="btn" data-les="${i+1}">${LESSONS[i+1].t} →</button>`:''}</div>`;
   if(L.id==='verbo')drawVerb();
+  glosar();
   $('#learn-index').hidden=true;$('#learn-lesson').hidden=false;
   const on=sn.children[i];if(sn.scrollWidth>sn.clientWidth)sn.scrollTo({left:on.offsetLeft-sn.clientWidth/2+on.offsetWidth/2,behavior:'smooth'});
 }
@@ -1268,7 +1323,8 @@ $('#subnav').addEventListener('click',e=>{const b=e.target.closest('[data-les]')
 $('#lesson').addEventListener('click',e=>{const t=e.target;let b;
   if(t.closest('#les-index')){if(history.state&&history.state.les){skipPop=true;history.back()}closeLesson();return}
   if(b=t.closest('[data-les]')){showLesson(+b.dataset.les);SC.scrollTop=0;return}
-  if(b=t.closest('[data-practice]')){PREF.types=b.dataset.practice.split(',');PREF.preset=null;PREF.round=5;savePref();pmode='test';QZ=null;location.hash='#practicar';setTimeout(startQuiz,0);return}
+  if(b=t.closest('[data-gl]')){glosDef(b.dataset.gl);return}
+  if(b=t.closest('[data-practice]')){practicarLec(curLesson);return}
   if(b=t.closest('[data-tm]')){curTm=b.dataset.tm;drawVerb();return}
   if(b=t.closest('[data-voz]')){curVoz=b.dataset.voz;$$('#seg-voz button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawVerb()}});
 $('#lesson').addEventListener('change',e=>{const s=e.target;if(!s.dataset.tbl)return;
@@ -1498,10 +1554,12 @@ function renderPrac(){
   if(QZ.done){
     const pct=QZ.score/ROUND;
     if(!QZ.celebrated){QZ.celebrated=true;if(pct===1)confetti(70);else if(pct>=.8)confetti(25)}
+    if(QZ.les!=null&&!QZ.pathSet){QZ.pathSet=1;if(pct>=.6){PATH[LESSONS[QZ.les].id]=1;store.set('latinum-path',PATH)}}
+    const nl=QZ.les!=null?(pct>=.6?(QZ.les<LESSONS.length-1?`<button class="btn acc block" id="qz-nextles">Siguiente lección: ${LESSONS[QZ.les+1].t} →</button>`:''):`<button class="btn acc block" id="qz-backles">Repasar la lección ${QZ.les+1}</button>`):'';
     const msg=pct===1?'¡Perfecto! Pleno de aciertos. Optime!':pct>=.8?'Muy bien. Ya casi lo tienes.':pct>=.5?'Vas bien. Repasa los fallos y prueba otra vez.':'Hay que repasar. Vuelve a la lección del tema y repite.';
     box.innerHTML=`<div class="quiz"><div class="qcard"><span class="qtype">Resultado</span><div class="score">${pct===1?'🏆 ':pct>=.8?'⭐ ':''}${QZ.score}/${ROUND}</div><p style="margin:0">${msg}</p>
       ${QZ.miss.length?`<span class="ctl-l">Para repasar</span><div class="miss">${[...new Set(QZ.miss)].map(m=>`<span>${m}</span>`).join('')}</div>`:''}
-      <div class="row" style="width:100%"><button class="btn ghost" style="flex:1" id="qz-setup">Elegir otro tema</button><button class="btn" style="flex:1" id="qz-again">Otra ronda</button></div></div></div>`;return;
+      ${nl}<div class="row" style="width:100%"><button class="btn ghost" style="flex:1" id="qz-setup">Elegir otro tema</button><button class="btn" style="flex:1" id="qz-again">Otra ronda</button></div></div></div>`;return;
   }
   const q=QZ.q,answered=q.picked!==null;
   box.innerHTML=`<div class="quiz${answered?' answered':''}">
@@ -1565,7 +1623,8 @@ $('#v-practicar').addEventListener('click',e=>{const t=e.target;let b;
   if(b=t.closest('[data-qt]')){const k=b.dataset.qt;PREF.types=PREF.types.includes(k)?PREF.types.filter(x=>x!==k):[...PREF.types,k];PREF.custom=true;PREF.preset=null;savePref();renderPrac();return}
   if(t.closest('#qt-all')){PREF.types=Object.keys(QTYPES);PREF.custom=true;PREF.preset=null;savePref();renderPrac();return}
   if(t.closest('#qt-none')){PREF.types=[];PREF.custom=true;PREF.preset=null;savePref();renderPrac();return}
-  if(t.closest('#qz-start')||t.closest('#qz-again')){startQuiz();return}
+  if(t.closest('#qz-nextles')||t.closest('#qz-backles')){const go=t.closest('#qz-nextles')?QZ.les+1:QZ.les;exitSub();setTimeout(()=>{location.hash='#aprender';setTimeout(()=>openLesson(go),0)},80);return}
+  if(t.closest('#qz-start')||t.closest('#qz-again')){const les=QZ&&QZ.les;startQuiz();if(les!=null)QZ.les=les;return}
   if(t.closest('#qz-setup')||t.closest('#qz-exit')){exitSub();return}
   if(b=t.closest('[data-opt]')){answerQuiz(+b.dataset.opt);return}
   if(t.closest('#qz-next')){nextQuiz();return}
@@ -1694,6 +1753,7 @@ function renderInicio(){
     <div><span class="ctl-l">Vocabulario (${ids.length} palabras)</span><div class="lvstack">${lv.map((n,i)=>n?`<i style="width:${n*100/ids.length}%;background:var(--lv${i})"></i>`:'').join('')}</div>
     <div class="lvleg">${LVNAME.map((n,i)=>`<span><i style="background:var(--lv${i})"></i>${n}: ${lv[i]}</span>`).join('')}</div></div>
     <button class="btn ghost" id="b-prog2">📊 Mi progreso</button>`;
+  renderPaso();
   const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),L=LATINISMOS[n%LATINISMOS.length];
   $('#dia').innerHTML=`<span class="eyebrow">Latinismo del día</span><br><b>${L[0]}</b> — ${L[1]}.`;
   const rep=WORDS.filter(w=>level(w.id)===1).length;
@@ -1715,6 +1775,7 @@ curLesson=Math.min(store.get('latinum-lesson',0),LESSONS.length-1);updStats();ro
 /* ===================== VERSIÓN, AVISO Y AUTORÍA ===================== */
 const VERSION=(document.querySelector('meta[name="app-version"]')||{}).content||"dev";
 const NOVEDADES=[
+  ["1.5.0",["🧭 Camino guiado: en Inicio, «Tu siguiente paso» te dice qué lección leer y cuándo practicarla; al acabar la ronda, un botón lleva a la siguiente lección","📖 Glosario: las palabras técnicas (genitivo, desinencia, cultismo…) se tocan en la lección y explican qué significan; el glosario completo está en «Lecciones»","✓ El índice de lecciones marca cuáles has practicado"]],
   ["1.4.0",["♿ Revisada para quien lee con dificultad (dislexia): el latín se ve en letra redonda y con más espacio entre letras","🔤 Ajustes › Lectura fácil, Latín en sílabas y Botones de voz (también «🔊 Escuchar» en las lecciones)","⏱️ Contrarreloj sin castigo: fallar ya no resta tiempo, el reloj se para mientras lees la explicación y hay modo «Sin tiempo»","🃏 Parejas: 4 o 6 parejas, cartas más grandes y 2 segundos para leerlas","👀 Al responder, la pregunta ya no se encoge ni la pantalla se mueve sola","🔎 En declinar, conjugar y concordar se marca en negrita lo que cambia entre las opciones y, al fallar, ves tu respuesta junto a la correcta","💬 Pistas más útiles al fallar y, en traducción, por dónde empezar","📝 Rondas cortas de 5 o de 10, con alguna pregunta que ya sabes de vez en cuando","⚙️ En el conjugador, un tiempo cada vez (con «Todos»)"]],
   ["1.3.1",["📲 Ayuda para instalar al día con iOS 27: el botón de tres rayas dentro de la barra de la dirección"]],
   ["1.3",["📚 Aprender empieza con un índice: las 13 lecciones a la vista, con ✓ en las que ya has visto y «Sigue por aquí» en la siguiente","☰ Dentro de cada lección, el botón «Lecciones» (o el botón «atrás» del móvil) vuelve al índice"]],
@@ -1792,6 +1853,7 @@ new MutationObserver(applySyl).observe(document.body,{childList:true,subtree:tru
 function respell(w){return w.toLowerCase().replace(/qu/g,'ku').replace(/ch/g,'k').replace(/c/g,'k').replace(/g(?=[ei])/g,'gu').replace(/ph/g,'f').replace(/th/g,'t').replace(/ae/g,'ai').replace(/oe/g,'oi').replace(/v/g,'u').replace(/j/g,'y')}
 function textoVoz(el){
   const c=el.cloneNode(true);
+  c.querySelectorAll('button.gl').forEach(x=>x.replaceWith(document.createTextNode(x.textContent)));
   c.querySelectorAll('button,select,table,.qtype,.les-bar,.lesson-nav,.tablewrap,.vgrid,.pick,.vs,[aria-hidden="true"],.chips').forEach(x=>x.remove());
   c.querySelectorAll('i,.la,.lat-big:not([style]),.lat-mid:not([style])').forEach(x=>{x.textContent=x.textContent.replace(/[A-Za-zāēīōū]+/g,respell)});
   c.querySelectorAll('strong,.qprompt,h2,h3,h4,li,p,.box,.lat-big,.lat-mid').forEach(x=>x.appendChild(document.createTextNode('. ')));
