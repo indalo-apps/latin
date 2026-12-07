@@ -1,9 +1,23 @@
 // © 2026 Adela Moreno Vega y Carlos Moreno Otto. Todos los derechos reservados.
 // Service worker de Latinum: permite usarla sin conexión.
 // Al subir una versión nueva, cambia el nombre de la caché y se borra la anterior.
-const CACHE = "latinum-1.6.0";
+const CACHE = "latinum-1.7.1";
 const PRECACHE = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-152.png", "icon-167.png", "icon-maskable-512.png", "favicon-32.png",
-  "https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap"];
+  "fonts/cinzel-latin-700-normal.woff2",
+  "fonts/cinzel-latin-800-normal.woff2",
+  "fonts/cinzel-latin-ext-700-normal.woff2",
+  "fonts/cinzel-latin-ext-800-normal.woff2",
+  "fonts/fonts.css",
+  "fonts/fraunces-latin-ext-opsz-normal.woff2",
+  "fonts/fraunces-latin-opsz-normal.woff2",
+  "fonts/nunito-latin-400-normal.woff2",
+  "fonts/nunito-latin-600-normal.woff2",
+  "fonts/nunito-latin-700-normal.woff2",
+  "fonts/nunito-latin-800-normal.woff2",
+  "fonts/nunito-latin-ext-400-normal.woff2",
+  "fonts/nunito-latin-ext-600-normal.woff2",
+  "fonts/nunito-latin-ext-700-normal.woff2",
+  "fonts/nunito-latin-ext-800-normal.woff2"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(PRECACHE.map(u =>
