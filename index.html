@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.3.1">
+<meta name="app-version" content="1.4.0">
 <meta name="theme-color" content="#6e1f1b">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
@@ -228,11 +228,6 @@ details.custom summary{cursor:pointer;min-height:44px;display:flex;align-items:c
 .opt.ko{background:var(--bad-l);border-color:var(--bad)} .opt.ko .k{background:var(--bad);color:var(--on)}
 .opt:disabled{cursor:default;color:var(--ink)}
 .quiz.answered .opt:not(.ok):not(.ko){opacity:.55}
-.quiz.answered .qcard{padding:10px 14px;gap:4px}
-.quiz.answered .qcard .lat-big{font-size:1.35rem}
-.quiz.answered .qcard .lat-mid{font-size:1.1rem}
-.quiz.answered .qcard .qtype{display:none}
-.quiz.answered .qcard .muted{font-size:.85rem}
 .feedback{border-radius:14px;padding:12px 16px;line-height:1.5}
 .feedback strong{display:block;font-size:1.08rem;margin-bottom:2px}
 .feedback.ok{background:var(--ok-l);border-left:5px solid var(--ok)}
@@ -271,14 +266,14 @@ details.custom summary{cursor:pointer;min-height:44px;display:flex;align-items:c
 .flash{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-family:Fraunces,serif;font-size:3rem;font-weight:800;pointer-events:none;opacity:0;transition:opacity .2s, transform .5s;z-index:30}
 .flash.show{opacity:1;transform:translate(-50%,-90%)}
 .end{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
-.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.mcard{aspect-ratio:1/1;border:0;border-radius:12px;background:var(--head);color:#fff;font-weight:800;font-size:.95rem;padding:6px;display:grid;place-items:center;line-height:1.2;text-align:center;
+.memo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media (min-width:560px){.memo{grid-template-columns:repeat(4,1fr)}}
+.mcard{min-height:96px;border:0;border-radius:12px;background:var(--head);color:#fff;font-weight:800;font-size:1.1rem;padding:8px;display:grid;place-items:center;line-height:1.2;text-align:center;
   background-image:radial-gradient(circle at 50% 50%,rgb(255 255 255 / .12) 0 22%,transparent 23%);transition:transform .2s}
 .mcard.open{background:var(--card);color:var(--ink);border:2px solid var(--gold);background-image:none}
 .mcard.open.la{font-family:Fraunces,serif;font-style:italic}
 .mcard.done{background:var(--ok-l);color:var(--ink);border:2px solid var(--ok);background-image:none}
 .mcard.done.la{font-family:Fraunces,serif;font-style:italic}
-.mcard.small{font-size:.78rem}
+.mcard.small{font-size:.95rem}
 .lives{font-size:1.5rem;letter-spacing:2px}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
 .confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
@@ -343,8 +338,33 @@ footer p{margin:0} footer b{color:var(--ink)}
   .lat-big{font-size:1.6rem}
   .stats .stat{min-width:64px;padding:6px 10px}
 }
-@media (max-width:420px){ .install-banner div span{display:none} .install-banner .btn{padding:8px 12px} .opt{font-size:1rem;padding:8px 10px} .memo{gap:6px} .mcard{font-size:.82rem} .mcard.small{font-size:.68rem} }
+@media (max-width:420px){ .install-banner div span{display:none} .install-banner .btn{padding:8px 12px} .opt{font-size:1rem;padding:8px 10px} .memo{gap:6px} .mcard{font-size:1rem} .mcard.small{font-size:.88rem} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+
+/* 1.4 · lectura (dislexia): latín en redonda, más aire y textos más grandes */
+i,em{font-style:normal;font-weight:700;letter-spacing:.03em}
+.la,.lat-big,.lat-mid,.mcard.open.la,.mcard.done.la,.miss span,.dia b,h2.la{font-style:normal!important}
+.lat-big,.lat-mid{font-family:Nunito,system-ui,sans-serif;font-weight:700;letter-spacing:.05em;word-spacing:.14em}
+.mcard.open.la,.mcard.done.la,h2.la{font-family:Nunito,system-ui,sans-serif;letter-spacing:.04em}
+.dif{font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.opt .lt{font-weight:500;letter-spacing:.04em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
+.vs>div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0;overflow-wrap:anywhere}
+.vs small{display:block;color:var(--ink2);font-weight:700;font-size:.85rem}
+.vs b{font-size:1.1rem;font-weight:500;letter-spacing:.04em}
+.say-mini{background:none;border:2px solid var(--line);border-radius:99px;min-height:44px;min-width:44px;font-size:1.05rem;padding:0 12px}
+.say{white-space:nowrap}
+.btn.say{padding:8px 16px}
+html[data-sp="0"] .say{display:none!important}
+html[data-lf="1"] body{letter-spacing:.045em;word-spacing:.18em;line-height:1.9}
+html[data-lf="1"] h1,html[data-lf="1"] h2,html[data-lf="1"] h3,html[data-lf="1"] h4{font-family:Nunito,system-ui,sans-serif;font-weight:800;letter-spacing:.03em}
+html[data-lf="1"] .lat-big,html[data-lf="1"] .lat-mid{letter-spacing:.09em;word-spacing:.2em}
+html[data-lf="1"] .card p,html[data-lf="1"] .box{max-width:40rem}
+html[data-lf="1"] .qtype,html[data-lf="1"] .ctl-l,html[data-lf="1"] .dia .eyebrow{text-transform:none;letter-spacing:.04em}
+.ctl-l,.qtype,.dia .eyebrow{font-size:.85rem}
+.ltile small,.preset small,.qrow small,.face .hint,.counter,.rec{font-size:.92rem}
+.ltile .st,.vt li span{font-size:.9rem}
+.vt li span{width:52px}
 </style>
 </head>
 <body>
@@ -989,7 +1009,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const store={get(k,d){try{const v=localStorage.getItem(k);return v!=null?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const vibrar=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 const OK_MSG=['¡Optime! (¡Perfecto!)','¡Muy bien!','¡Eso es!','¡Bene! (¡Bien!)','¡Correcto! 💪','¡Euge! (¡Bravo!)'];
-const BAD_MSG=['No es esa','Casi… fíjate bien','Uy, esa no','No pasa nada: mira la explicación'];
+const BAD_MSG=['No es esa. Compara cómo acaba cada opción','Se parecen mucho. Mira dónde cambian','No pasa nada: aquí tienes la clave','Casi. Fíjate en la última parte de la palabra'];
 const SC=document.scrollingElement||document.documentElement;
 function flash(txt,color){const l=$('#sr-live');if(l)l.textContent=txt.replace('✓','Correcto').replace('✗','Fallo');const f=$('#flash');f.textContent=txt;f.style.color=color;f.classList.remove('show');void f.offsetWidth;f.classList.add('show');clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove('show'),650)}
 function confetti(n){
@@ -1016,7 +1036,8 @@ let pStats={ok:0,streak:0};
 function record(id,ok){const r=ITEMS[id]||{s:0,ok:0,ko:0};if(ok){r.s++;r.ok++}else{r.s=0;r.ko++}ITEMS[id]=r;store.set('latinum-items',ITEMS)}
 function level(id){const r=ITEMS[id];if(!r)return 0;if(r.s>=3)return 3;if(r.s===0)return 1;return 2}
 const LVNAME=['Sin ver','A repasar','Aprendiendo','Dominado'];
-function weightOf(id){const r=ITEMS[id];if(!r)return 5;return [6,3,2,0.6][Math.min(r.s,3)]}
+let EASY=false;
+function weightOf(id){const r=ITEMS[id];if(EASY)return r?[0.2,1,4,6][Math.min(r.s,3)]:1;if(!r)return 5;return [6,3,2,0.6][Math.min(r.s,3)]}
 function wpick(list,idf){const tot=list.reduce((a,e)=>a+weightOf(idf(e)),0);let x=Math.random()*tot;for(const e of list){x-=weightOf(idf(e));if(x<=0)return e}return list[list.length-1]}
 function addXP(n){XP+=n;store.set('latinum-xp',XP)}
 function topicRecord(t,ok){const p=PROG[t]||{ok:0,tot:0};p.tot++;if(ok)p.ok++;PROG[t]=p;store.set('latinum-prog',PROG)}
@@ -1049,9 +1070,10 @@ function adjTable(a,mark){
   return `<div class="tablewrap"><table class="par"><tr><th><span class="sr">Caso</span></th><th>Masc.</th><th>Fem.</th><th>Neutro</th></tr>
     ${['sg','pl'].map(nu=>`<tr><th colspan="4">${cap(NUM_NOMBRE[nu])}</th></tr>`+CASOS.map(c=>`<tr><th class="l">${CASO_NOMBRE[c]}</th>${['m','f','n'].map(g=>`<td class="${mark===g+'|'+c+'|'+nu?'mk':''}">${hl(t[g][nu][c],st)}</td>`).join('')}</tr>`).join('')).join('')}</table></div>`;
 }
-function verbTables(v,voz,mark){
+function verbTables(v,voz,mark,only){
   const t=conjugate(v)[voz];if(!t)return `<p class="muted">Este verbo no se usa en voz pasiva personal.</p>`;
-  return `<div class="vgrid">${TORDER.filter(k=>t[k]).map(tm=>`<div class="vt"><h4>${TIEMPOS[tm]}</h4><ol>${t[tm].map((f,i)=>`<li class="${mark===voz+'|'+tm+'|'+i?'mk':''}"><span>${PERS[i]}</span>${f}</li>`).join('')}</ol></div>`).join('')}</div>`;
+  let tms=TORDER.filter(k=>t[k]);const one=only||(mark?mark.split('|')[1]:null);if(one&&one!=='all'&&t[one])tms=[one];
+  return `<div class="vgrid">${tms.map(tm=>`<div class="vt"><h4>${TIEMPOS[tm]}</h4><ol>${t[tm].map((f,i)=>`<li class="${mark===voz+'|'+tm+'|'+i?'mk':''}"><span>${PERS[i]}</span>${f}</li>`).join('')}</ol></div>`).join('')}</div>`;
 }
 function pronTable(key,cols){
   const p=PRONOMBRES[key];
@@ -1211,7 +1233,7 @@ const LESSONS=[
 const LDESC={intro:'Origen, lenguas romances y pronunciación',casos:'Los 6 casos y el enunciado',d12:'rosa, dominus, puer, templum',d3:'rex, corpus, civis, mare',d45:'manus, cornu, res, dies',
   adj:'Concordancia y las dos clases',pron:'ego, is, hic, ille, qui',verbo:'Enunciado, tiempos y conjugador',prep:'Acusativo, ablativo y lugar',etim:'Patrimoniales, cultismos y reglas',
   latin:`${LATINISMOS.length} expresiones latinas`,mito:'Dioses griegos y romanos, héroes',hist:'Etapas, sociedad e Hispania'};
-let SEEN=store.get('latinum-seen',{}),curLesson=0,curVoz='act',LOPEN=false;
+let SEEN=store.get('latinum-seen',{}),curLesson=0,curVoz='act',curTm='pres',LOPEN=false;
 // Índice de lecciones (opción B)
 function renderIndex(){
   const vistas=LESSONS.filter(l=>SEEN[l.id]).length,next=LESSONS.findIndex(l=>!SEEN[l.id]);
@@ -1231,7 +1253,7 @@ function showLesson(i){
   const sn=$('#subnav');
   if(!sn.children.length)sn.innerHTML=LESSONS.map((l,k)=>`<button data-les="${k}"><span>${l.ico}</span>${l.t}</button>`).join('');
   [...sn.children].forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.classList.toggle('seen',!!SEEN[LESSONS[k].id])});
-  $('#lesson').innerHTML=`<div class="les-bar"><button class="btn ghost" id="les-index">☰ Lecciones</button><span class="muted">Lección ${i+1} de ${LESSONS.length}</span></div>`+L.html()+`<div class="lesson-nav">${i>0?`<button class="btn ghost" data-les="${i-1}">← ${LESSONS[i-1].t}</button>`:'<span></span>'}
+  $('#lesson').innerHTML=`<div class="les-bar"><button class="btn ghost" id="les-index">☰ Lecciones</button><button class="btn ghost say" data-say="lesson">🔊 Escuchar</button><span class="muted">Lección ${i+1} de ${LESSONS.length}</span></div>`+L.html()+`<div class="lesson-nav">${i>0?`<button class="btn ghost" data-les="${i-1}">← ${LESSONS[i-1].t}</button>`:'<span></span>'}
     ${L.qt.length?`<button class="btn acc" data-practice="${L.qt.join(',')}">✏️ Practicar este tema</button>`:''}
     ${i<LESSONS.length-1?`<button class="btn" data-les="${i+1}">${LESSONS[i+1].t} →</button>`:''}</div>`;
   if(L.id==='verbo')drawVerb();
@@ -1239,12 +1261,15 @@ function showLesson(i){
   const on=sn.children[i];if(sn.scrollWidth>sn.clientWidth)sn.scrollTo({left:on.offsetLeft-sn.clientWidth/2+on.offsetWidth/2,behavior:'smooth'});
 }
 function drawVerb(){const v=VERBS.find(x=>x.pp[0]===$('#sel-v').value);const inf=infinitives(v);
-  $('#tbl-v').innerHTML=verbTables(v,curVoz)+`<p class="muted" style="margin:0">Infinitivos: presente activo <b>${inf.presAct}</b> · perfecto activo <b>${inf.perfAct}</b>${inf.presPas?` · presente pasivo <b>${inf.presPas}</b>`:''}.</p>`}
+  const tv=conjugate(v)[curVoz],tms=tv?TORDER.filter(k=>tv[k]):[];
+  const chips=tv?`<div class="chips" role="group" aria-label="Tiempo verbal">${tms.map(k=>`<button class="chip" data-tm="${k}" aria-pressed="${curTm===k}">${TIEMPOS[k]}</button>`).join('')}<button class="chip" data-tm="all" aria-pressed="${curTm==='all'}">Todos</button></div>`:'';
+  $('#tbl-v').innerHTML=chips+verbTables(v,curVoz,null,curTm)+`<p class="muted" style="margin:0">Infinitivos: presente activo <b>${inf.presAct}</b> · perfecto activo <b>${inf.perfAct}</b>${inf.presPas?` · presente pasivo <b>${inf.presPas}</b>`:''}.</p>`}
 $('#subnav').addEventListener('click',e=>{const b=e.target.closest('[data-les]');if(b){showLesson(+b.dataset.les);SC.scrollTop=0}});
 $('#lesson').addEventListener('click',e=>{const t=e.target;let b;
   if(t.closest('#les-index')){if(history.state&&history.state.les){skipPop=true;history.back()}closeLesson();return}
   if(b=t.closest('[data-les]')){showLesson(+b.dataset.les);SC.scrollTop=0;return}
-  if(b=t.closest('[data-practice]')){PREF.types=b.dataset.practice.split(',');PREF.preset=null;savePref();pmode='test';QZ=null;location.hash='#practicar';setTimeout(startQuiz,0);return}
+  if(b=t.closest('[data-practice]')){PREF.types=b.dataset.practice.split(',');PREF.preset=null;PREF.round=5;savePref();pmode='test';QZ=null;location.hash='#practicar';setTimeout(startQuiz,0);return}
+  if(b=t.closest('[data-tm]')){curTm=b.dataset.tm;drawVerb();return}
   if(b=t.closest('[data-voz]')){curVoz=b.dataset.voz;$$('#seg-voz button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawVerb()}});
 $('#lesson').addEventListener('change',e=>{const s=e.target;if(!s.dataset.tbl)return;
   if(s.dataset.tbl==='n'){$('#tbl-'+s.id.slice(4)).innerHTML=nounTable(NOUNS.find(n=>n.la===s.value))}
@@ -1280,7 +1305,7 @@ const GEN={
   const valid=nounAnalyses(n,form),ok=c+'|'+nu;
   const labels=['sg','pl'].flatMap(x=>NCASES.map(cc=>cc+'|'+x)).filter(k=>!valid.includes(k));
   const others=pickOthers(ok,labels,3,[NCASES.map(cc=>cc+'|'+nu)].flat().filter(k=>!valid.includes(k)).concat(c+'|'+(nu==='sg'?'pl':'sg')).filter(k=>!valid.includes(k)));
-  const extra=valid.length>1?` Esta forma también puede ser: ${valid.filter(k=>k!==ok).map(k=>nounLabel(k).toLowerCase()).join(', ')} (por eso solo una de las opciones es correcta).`:'';
+  const extra=valid.length>1?` También podría ser: ${valid.filter(k=>k!==ok).map(k=>nounLabel(k).toLowerCase()).join(', ')} .`:'';
   return mkQ({t:'anal',id:nounId(n),correct:nounLabel(ok),others:others.map(nounLabel),
    show:`<div class="lat-big">${form}</div><div class="muted">de <i>${n.la}, ${n.gen}</i> (${GEN_NOMBRE[n.g]}, «${n.es}»)</div>`,
    prompt:'¿En qué caso y número está?',expl:`<i>${form}</i> es <b>${nounLabel(ok).toLowerCase()}</b> (${DECL[n.d]} declinación).${extra}`,ficha:{tit:`${n.la}, ${n.gen}`,html:nounTable(n,ok)}});
@@ -1381,7 +1406,7 @@ const GEN={
  trad(){
   const s=wpick(SENTENCES,x=>'s:'+x.la);
   return mkQ({t:'trad',id:'s:'+s.la,correct:s.ok,others:s.no.slice(0,3),
-   show:`<div class="lat-mid">${s.la}</div>`,prompt:'¿Cuál es la traducción correcta?',
+   show:`<div class="lat-mid">${s.la}</div>`,prompt:'¿Cuál es la traducción correcta?<br><small class="muted">Pista: 1º el verbo (suele ir al final) · 2º el sujeto (nominativo) · 3º el objeto (acusativo)</small>',
    expl:`<i>${s.la}</i> → <b>${s.ok}</b> Fíjate en el caso de cada palabra (nominativo = sujeto, acusativo = CD…) y en el tiempo y el número del verbo.`});
  },
  mito(){
@@ -1411,18 +1436,32 @@ function makeQuestion(types,recent){
 }
 
 /* ===================== PANTALLA DE PREGUNTA (común) ===================== */
+const LATO=new Set(['decl','conj','conc']);
+const cpre=l=>{let p=0;while(l.every(x=>x.length>p&&x[p]===l[0][p]))p++;return p};
+function optHTML(q,o){
+  if(!LATO.has(q.t))return o;
+  if(q.opts.some(x=>!/^[A-Za-zāēīōū]+( [A-Za-zāēīōū]+)*$/.test(x)))return o;
+  const W=q.opts.map(x=>x.split(' ')),n=W[0].length;if(W.some(w=>w.length!==n))return o;
+  return o.split(' ').map((x,k)=>{const p=cpre(W.map(w=>w[k]));return p>=x.length||p===0?x:x.slice(0,p)+'<span class="dif">'+x.slice(p)+'</span>'}).join(' ');
+}
+function difAB(a,b){
+  const A=a.split(' '),B=b.split(' ');if(A.length!==B.length){A.splice(0,A.length,a);B.splice(0,B.length,b)}
+  return A.map((x,k)=>{let p=0;while(p<x.length&&p<B[k].length&&x[p]===B[k][p])p++;return p>=x.length?x:x.slice(0,p)+'<span class="dif">'+x.slice(p)+'</span>'}).join(' ');
+}
 function qHTML(q,opt={}){
-  const answered=q.picked!==null,okp=q.picked===q.correct;
-  return `<div class="qcard"><span class="qtype">${QTYPES[q.t]}</span>${q.show||''}<div class="qprompt">${q.prompt}</div></div>
+  const answered=q.picked!==null,okp=q.picked===q.correct,lat=LATO.has(q.t);
+  const vs=answered&&!okp&&q.correct.length<48&&q.picked.length<48?`<div class="vs"><div><small>Tu respuesta</small><b>${lat?difAB(q.picked,q.correct):q.picked}</b></div><div><small>La correcta</small><b>${lat?difAB(q.correct,q.picked):q.correct}</b></div></div>`:'';
+  return `<div class="qcard"><span class="qtype">${QTYPES[q.t]}</span>${q.show||''}<div class="qprompt">${q.prompt}</div><button class="say say-mini" data-say="q" aria-label="Escuchar la pregunta">🔊</button></div>
    <div class="opts">${q.opts.map((o,i)=>{let c='';if(answered){if(o===q.correct)c=' ok';else if(o===q.picked)c=' ko'}
-     return `<button class="opt${c}" data-opt="${i}" ${answered?'disabled':''}><span class="k">${c===' ok'?'✓':c===' ko'?'✗':'ABCD'[i]}</span><span>${o}</span></button>`}).join('')}</div>
-   ${answered&&!opt.noExpl?`<div class="feedback ${okp?'ok':'ko'}" role="status"><strong>${okp?pick(OK_MSG):pick(BAD_MSG)}</strong>${q.expl}</div>`:''}`;
+     return `<button class="opt${c}" data-opt="${i}" ${answered?'disabled':''}><span class="k">${c===' ok'?'✓':c===' ko'?'✗':'ABCD'[i]}</span><span${lat?' class="lt"':''}>${optHTML(q,o)}</span></button>`}).join('')}</div>
+   ${answered&&!opt.noExpl?`<div class="feedback ${okp?'ok':'ko'}" role="status"><strong>${okp?pick(OK_MSG):pick(BAD_MSG)}</strong>${vs}${q.expl}<div style="margin-top:8px"><button class="btn ghost say" data-say="fb">🔊 Escuchar la explicación</button></div></div>`:''}`;
 }
 // Tras responder: la pregunta queda a la vista bajo la cabecera y, si cabe, también la explicación
-function keepQuestion(){const q=document.querySelector('.view.on .qcard');if(!q)return;const hb=document.querySelector('header').getBoundingClientRect().bottom;
-  const fb=document.querySelector('.view.on .feedback');const top=q.getBoundingClientRect().top+SC.scrollTop-hb-8;
-  let y=top;if(fb){const need=fb.getBoundingClientRect().bottom+SC.scrollTop+90-innerHeight;if(need>y)y=Math.min(need,top+q.offsetHeight*.5)}
-  SC.scrollTo({top:Math.max(0,y),behavior:'smooth'})}
+function keepQuestion(){const fb=document.querySelector('.view.on .feedback');if(!fb)return;
+  const over=fb.getBoundingClientRect().bottom-(innerHeight-90);if(over<=0)return;
+  const q=document.querySelector('.view.on .qcard'),hb=document.querySelector('header').getBoundingClientRect().bottom;
+  const room=q?q.getBoundingClientRect().top-hb-8:0;
+  SC.scrollTo({top:SC.scrollTop+Math.min(over,Math.max(0,room)),behavior:'auto'})}
 function openFicha(q){openSheet(`<h2 class="la">${q.ficha.tit}</h2>${q.ficha.html}<div class="sheet-nav"><button class="btn block" data-close="btn">Cerrar</button></div>`,'Tabla')}
 
 /* ===================== PRACTICAR: TEST ===================== */
@@ -1437,19 +1476,19 @@ const PRESETS=[
 const QEX={decl:'rosa, rosae → ¿acusativo plural?',anal:'regem → ¿qué caso es?',conc:'nautam + bonus → nautam bonum',enun:'lex, legis → ¿qué declinación?',
   conj:'amo → 3ª pl. imperfecto',aver:'amabant → ¿qué forma es?',voc:'aqua → «agua»',etim:'oculum → ojo',latn:'ipso facto → ¿qué significa?',
   casos:'sine → ¿con qué caso va?',trad:'Puella rosam portat → …',mito:'Zeus → Júpiter',hist:'¿Quién fue el primer emperador?'};
-let PREF=Object.assign({fs:'m',theme:'auto',types:['decl','anal','conj','voc','trad'],deck:'all',dir:'la',crono:'all'},store.get('latinum-pref',{}));
+let PREF=Object.assign({fs:'m',theme:'auto',types:['decl','anal','conj','voc','trad'],deck:'all',dir:'la',crono:'all',cdur:90,pn:4,round:10,lf:false,syl:false,voz:true},store.get('latinum-pref',{}));
 const savePref=()=>store.set('latinum-pref',PREF);
 let pmode='test',QZ=null,FL=null;
-const ROUND=10;
-function startQuiz(){subPush();QZ={i:0,score:0,miss:[],recent:[],done:false};QZ.q=makeQuestion(PREF.types);QZ.recent.push(QZ.q.id+QZ.q.correct);renderPrac()}
+let ROUND=10;
+function startQuiz(){subPush();QZ={i:0,score:0,miss:[],recent:[],done:false};ROUND=PREF.round||10;QZ.q=makeQuestion(PREF.types);QZ.recent.push(QZ.q.id+QZ.q.correct);renderPrac()}
 function renderPrac(){
   $$('[data-pmode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pmode===pmode));
   if(pmode==='cards'){renderCards();return}
   const box=$('#prac');
   if(!QZ){
     const last=PREF.preset&&PRESETS.find(p=>p.k===PREF.preset);
-    box.innerHTML=`<div class="quiz"><div><span class="ctl-l">Ronda de ${ROUND} preguntas</span><h2 style="margin:0">Ponte a prueba</h2>
-      <p class="muted" style="margin:.3em 0 0">¿Qué quieres repasar? Toca una opción y empieza. Lo que fallas sale más a menudo.</p></div>
+    box.innerHTML=`<div class="quiz"><div><span class="ctl-l">Ronda de ${PREF.round||10} preguntas</span><h2 style="margin:0">Ponte a prueba</h2>
+      <p class="muted" style="margin:.3em 0 0">¿Qué quieres repasar? Toca una opción y empieza. Lo que fallas sale más a menudo, y de vez en cuando va alguna que ya sabes.</p><div class="chips" role="group" aria-label="Preguntas por ronda"><button class="chip" data-round="5" aria-pressed="${(PREF.round||10)===5}">Ronda corta · 5</button><button class="chip" data-round="10" aria-pressed="${(PREF.round||10)===10}">Ronda de 10</button></div></div>
       <div class="presets">${PRESETS.map(p=>`<button class="preset${PREF.preset===p.k?' last':''}" data-preset="${p.k}"><span class="pi" aria-hidden="true">${p.ico}</span><span class="pt"><b>${p.t}</b><small>${p.d}</small></span>${PREF.preset===p.k?'<span class="badge">Lo último</span>':''}</button>`).join('')}</div>
       <details class="card custom" ${PREF.custom?'open':''}><summary><span style="display:flex;flex-direction:column"><b>⚙️ Personalizar</b><small class="muted" style="font-size:.85rem">Elegir los tipos de pregunta uno a uno</small></span></summary>
        ${QGROUPS.map(([g,ks])=>`<div class="qgroup"><span class="ctl-l">${g}</span>${ks.map(k=>`<button class="qrow" data-qt="${k}" aria-pressed="${PREF.types.includes(k)}"><span class="ck" aria-hidden="true">${PREF.types.includes(k)?'✓':''}</span><span><b>${QTYPES[k]}</b><small>${QEX[k]}</small></span></button>`).join('')}</div>`).join('')}
@@ -1477,7 +1516,8 @@ function answerQuiz(i){const q=QZ.q;if(q.picked!==null)return;q.picked=q.opts[i]
   record(q.id,ok);topicRecord(q.t,ok);
   if(ok){QZ.score++;pStats.ok++;pStats.streak++;addXP(10)}else{QZ.miss.push(missText(q));pStats.streak=0;vibrar(60)}
   updStats();renderPrac();keepQuestion()}
-function nextQuiz(){QZ.i++;if(QZ.i>=ROUND)QZ.done=true;else{QZ.q=makeQuestion(PREF.types,QZ.recent);QZ.recent=[...QZ.recent.slice(-6),QZ.q.id+QZ.q.correct]}renderPrac();SC.scrollTop=0}
+function mkQz(){EASY=QZ.i%3===2;try{return makeQuestion(PREF.types,QZ.recent)}finally{EASY=false}}
+function nextQuiz(){QZ.i++;if(QZ.i>=ROUND)QZ.done=true;else{QZ.q=mkQz();QZ.recent=[...QZ.recent.slice(-6),QZ.q.id+QZ.q.correct]}renderPrac();SC.scrollTop=0}
 
 /* ===================== PRACTICAR: TARJETAS (como en la tabla periódica) ===================== */
 const DECKS={
@@ -1520,6 +1560,7 @@ function flashAnswer(ok){if(!FL.flipped)return;const w=FL.deck[FL.i];record(w.id
 
 $('#v-practicar').addEventListener('click',e=>{const t=e.target;let b;
   if(b=t.closest('[data-pmode]')){pmode=b.dataset.pmode;renderPrac();return}
+  if(b=t.closest('[data-round]')){PREF.round=+b.dataset.round;savePref();renderPrac();return}
   if(b=t.closest('[data-preset]')){const p=PRESETS.find(x=>x.k===b.dataset.preset);PREF.types=p.types.slice();PREF.preset=p.k;PREF.custom=false;savePref();startQuiz();return}
   if(b=t.closest('[data-qt]')){const k=b.dataset.qt;PREF.types=PREF.types.includes(k)?PREF.types.filter(x=>x!==k):[...PREF.types,k];PREF.custom=true;PREF.preset=null;savePref();renderPrac();return}
   if(t.closest('#qt-all')){PREF.types=Object.keys(QTYPES);PREF.custom=true;PREF.preset=null;savePref();renderPrac();return}
@@ -1555,29 +1596,39 @@ function renderGame(){
   if(PJ)return renderPairs();
   const r=REC();
   box.innerHTML=`<h2>Jugar</h2><div class="games">
-    <div class="card game-card"><div style="font-size:2rem">⏱️</div><h3>Contrarreloj</h3><p class="muted">60 segundos: ¿cuántas aciertas? Cada fallo resta 3 segundos.</p>
+    <div class="card game-card"><div style="font-size:2rem">⏱️</div><h3>Contrarreloj</h3><p class="muted">Responde todas las que puedas. Fallar no resta tiempo y el reloj se para mientras lees la explicación.</p>
+      <div class="chips" role="group" aria-label="Duración">${[[60,'60 s'],[90,'90 s'],[120,'120 s'],[0,'Sin tiempo']].map(([d,l])=>`<button class="chip" data-cdur="${d}" aria-pressed="${PREF.cdur===d}">${l}</button>`).join('')}</div>
       <div class="chips">${Object.entries(CRONO_SETS).map(([k,s])=>`<button class="chip" data-cset="${k}" aria-pressed="${PREF.crono===k}">${s[0]}</button>`).join('')}</div>
-      <p class="rec">🏆 Récord: ${r['crono-'+PREF.crono]??'—'}</p><button class="btn block" id="g-crono">Empezar</button></div>
+      <p class="rec">🏆 Récord: ${PREF.cdur?(r['crono2-'+PREF.crono+'-'+PREF.cdur]??'—'):'no hay en «Sin tiempo»'}</p><button class="btn block" id="g-crono">Empezar</button></div>
     <div class="card game-card"><div style="font-size:2rem">🛡️</div><h3>Supervivencia</h3><p class="muted">Tienes 3 vidas. Aguanta todo lo que puedas: ¡cada 10 aciertos ganas una vida!</p>
       <p class="rec">🏆 Récord: ${r.surv!=null?r.surv+' aciertos':'—'}</p><button class="btn block" id="g-surv">Empezar</button></div>
-    <div class="card game-card"><div style="font-size:2rem">🃏</div><h3>Parejas</h3><p class="muted">Encuentra las 6 parejas con el menor número de intentos.</p>
-      ${Object.entries(PAIR_SETS).map(([k,s])=>`<button class="btn ghost block" style="margin:6px 0" data-pset="${k}">${s[0]}${r['pairs-'+k]!=null?` · 🏆 ${r['pairs-'+k]}`:''}</button>`).join('')}</div>
+    <div class="card game-card"><div style="font-size:2rem">🃏</div><h3>Parejas</h3><p class="muted">Encuentra las parejas con el menor número de intentos. Las cartas se quedan a la vista 2 segundos.</p>
+      <div class="chips" role="group" aria-label="Número de parejas"><button class="chip" data-pn="4" aria-pressed="${PREF.pn===4}">4 parejas</button><button class="chip" data-pn="6" aria-pressed="${PREF.pn===6}">6 parejas</button></div>
+      ${Object.entries(PAIR_SETS).map(([k,s])=>`<button class="btn ghost block" style="margin:6px 0" data-pset="${k}">${s[0]}${r['pairs-'+k+'-'+PREF.pn]!=null?` · 🏆 ${r['pairs-'+k+'-'+PREF.pn]}`:''}</button>`).join('')}</div>
   </div>`;
 }
-// --- Contrarreloj
-function startCrono(){subPush();CR={set:PREF.crono,score:0,end:Date.now()+60000,q:null,lock:false,fails:0};CR.q=makeQuestion(CRONO_SETS[CR.set][1]);renderCrono();
-  clearInterval(crTimer);crTimer=setInterval(()=>{if(!CR||CR.over)return clearInterval(crTimer);const left=CR.end-Date.now();
-    const tb=$('#cr-tb');if(tb)tb.style.width=Math.max(0,left/600)+'%';const tl=$('#cr-t');if(tl)tl.textContent=Math.max(0,Math.ceil(left/1000));
-    if(left<=0){CR.over=true;clearInterval(crTimer);const nr=setRec('crono-'+CR.set,CR.score);CR.newRec=nr;if(nr&&CR.score>0)confetti(50);addXP(CR.score*2);renderCrono()}},100)}
+// --- Contrarreloj (1.4: fallar no resta, el reloj se para al leer, y hay modo sin tiempo)
+function crLeft(){return CR.end-(CR.pa||Date.now())}
+function startCrono(){subPush();const dur=PREF.cdur;CR={set:PREF.crono,score:0,dur,end:dur?Date.now()+dur*1000:0,pa:null,fails:0};CR.q=makeQuestion(CRONO_SETS[CR.set][1]);renderCrono();
+  clearInterval(crTimer);if(dur)crTimer=setInterval(()=>{if(!CR||CR.over)return clearInterval(crTimer);if(CR.pa)return;const left=crLeft();
+    const tb=$('#cr-tb');if(tb)tb.style.width=Math.max(0,left/(dur*10))+'%';const tl=$('#cr-t');if(tl)tl.textContent=Math.max(0,Math.ceil(left/1000));
+    if(left<=0)finCrono()},100)}
+function finCrono(){CR.over=true;clearInterval(crTimer);if(CR.dur){CR.newRec=setRec('crono2-'+CR.set+'-'+CR.dur,CR.score);if(CR.newRec&&CR.score>0)confetti(50)}addXP(CR.score*2);renderCrono()}
 function renderCrono(){const box=$('#game');
-  if(CR.over){box.innerHTML=`<div class="quiz"><div class="card end"><div style="font-size:2.4rem">⏱️</div><h2>¡Tiempo!</h2><div class="score">${CR.score}</div><p style="margin:0">aciertos · ${CR.fails} fallos ${CR.newRec&&CR.score?'<br><b>🏆 ¡Nuevo récord!</b>':''}</p>
+  if(CR.over){box.innerHTML=`<div class="quiz"><div class="card end"><div style="font-size:2.4rem">⏱️</div><h2>${CR.dur?'¡Tiempo!':'¡Hecho!'}</h2><div class="score">${CR.score}</div><p style="margin:0">aciertos · ${CR.fails} fallos ${CR.newRec&&CR.score?'<br><b>🏆 ¡Nuevo récord!</b>':''}</p>
     <div class="row" style="width:100%"><button class="btn ghost" style="flex:1" id="g-menu">Menú</button><button class="btn" style="flex:1" id="g-crono">Otra vez</button></div></div></div>`;return}
-  const q=CR.q;
-  box.innerHTML=`<div class="quiz${q.picked!==null?' answered':''}"><div class="hud"><button class="exitbtn" id="g-quit">✕ Salir</button><div class="stats"><div class="stat"><b id="cr-t">${Math.ceil((CR.end-Date.now())/1000)}</b><small>segundos</small></div><div class="stat"><b>${CR.score}</b><small>aciertos</small></div></div></div>
-    <div class="timebar"><div id="cr-tb" style="width:${Math.max(0,(CR.end-Date.now())/600)}%"></div></div>${qHTML(q,{noExpl:true})}</div>`}
+  const q=CR.q,answered=q.picked!==null;
+  box.innerHTML=`<div class="quiz${answered?' answered':''}"><div class="hud"><button class="exitbtn" id="g-quit">✕ Salir</button><div class="stats">${CR.dur?`<div class="stat"><b id="cr-t">${Math.max(0,Math.ceil(crLeft()/1000))}</b><small>segundos</small></div>`:''}<div class="stat"><b>${CR.score}</b><small>aciertos</small></div></div></div>
+    ${CR.dur?`<div class="timebar"><div id="cr-tb" style="width:${Math.max(0,crLeft()/(CR.dur*10))}%"></div></div>`:''}${qHTML(q)}
+    ${answered&&CR.dur?'<p class="muted" style="margin:0">⏸ El reloj está parado mientras lees.</p>':''}
+    ${answered?`<div class="next-bar"><button class="btn" style="flex:1" id="cr-next">Siguiente</button></div>`:''}
+    ${CR.dur?'':'<button class="btn ghost block" id="cr-end">Terminar y ver resultado</button>'}</div>`;
+  if(answered){const n=$('#cr-next');n&&n.focus({preventScroll:true})}}
 function answerCrono(i){const q=CR.q;if(q.picked!==null||CR.over)return;q.picked=q.opts[i];const ok=q.picked===q.correct;record(q.id,ok);topicRecord(q.t,ok);
-  if(ok){CR.score++;flash('✓','var(--ok)')}else{CR.fails++;CR.end-=3000;flash('✗ −3 s','var(--bad)');vibrar(60)}
-  renderCrono();setTimeout(()=>{if(!CR||CR.over)return;CR.q=makeQuestion(CRONO_SETS[CR.set][1]);renderCrono()},ok?350:1100)}
+  if(CR.dur)CR.pa=Date.now();
+  if(ok){CR.score++;flash('✓','var(--ok)')}else{CR.fails++}
+  renderCrono();keepQuestion()}
+function nextCrono(){if(CR.pa){CR.end+=Date.now()-CR.pa;CR.pa=null}CR.q=makeQuestion(CRONO_SETS[CR.set][1],[CR.q.id+CR.q.correct]);renderCrono();SC.scrollTop=0}
 // --- Supervivencia
 function startSurv(){subPush();SV={lives:3,score:0,q:makeQuestion(Object.keys(QTYPES)),over:false};renderSurv()}
 function renderSurv(){const box=$('#game');
@@ -1592,25 +1643,29 @@ function answerSurv(i){const q=SV.q;if(q.picked!==null)return;q.picked=q.opts[i]
   renderSurv();keepQuestion()}
 function nextSurv(){if(SV.lives<=0){SV.over=true;SV.newRec=setRec('surv',SV.score);if(SV.newRec&&SV.score)confetti(50)}else SV.q=makeQuestion(Object.keys(QTYPES),[SV.q.id+SV.q.correct]);renderSurv();SC.scrollTop=0}
 // --- Parejas
-function startPairs(k){subPush();const pairs=PAIR_SETS[k][1]();
+function startPairs(k){subPush();const pairs=PAIR_SETS[k][1]().slice(0,PREF.pn||4);
   const cards=shuffle(pairs.flatMap((p,i)=>[{k:i,txt:p[0],la:k!=='dios'},{k:i,txt:p[1],la:false}]));
   PJ={set:k,cards,open:[],done:new Set(),moves:0,busy:false};renderPairs()}
 function renderPairs(){const box=$('#game'),P=PJ,fin=P.done.size===P.cards.length/2;
   box.innerHTML=`<div class="quiz"><div class="hud"><button class="exitbtn" id="g-quit">✕ Salir</button><b>${PAIR_SETS[P.set][0]}</b><div class="stat"><b>${P.moves}</b><small>intentos</small></div></div>
-    ${fin?`<div class="feedback ok" role="status"><strong>¡Todas las parejas! ${P.newRec?'🏆 ¡Nuevo récord!':''}</strong>Lo has conseguido en ${P.moves} intentos (el mínimo posible es 6).</div>`:''}
+    ${fin?`<div class="feedback ok" role="status"><strong>¡Todas las parejas! ${P.newRec?'🏆 ¡Nuevo récord!':''}</strong>Lo has conseguido en ${P.moves} intentos (el mínimo posible es ${P.cards.length/2}).</div>`:''}
     <div class="memo">${P.cards.map((c,i)=>{const op=P.open.includes(i)||P.done.has(c.k);return `<button class="mcard${op?(P.done.has(c.k)?' done':' open'):''}${c.la&&op?' la':''}${c.txt.length>16?' small':''}" data-mc="${i}" ${op?'disabled':''} ${op?'':''}>${op?c.txt:'<span aria-hidden="true">SPQR</span><span class="sr">Carta boca abajo</span>'}</button>`}).join('')}</div>
     ${fin?`<div class="row"><button class="btn ghost" style="flex:1" id="g-menu">Menú</button><button class="btn" style="flex:1" data-pset="${P.set}">Otra vez</button></div>`:`<p class="muted" style="text-align:center;margin:0">Une cada palabra con su pareja.</p>`}</div>`}
 function tapPair(i){const P=PJ;if(P.busy||P.open.includes(i))return;P.open.push(i);
   if(P.open.length===2){P.moves++;const [a,b]=P.open.map(x=>P.cards[x]);
-    if(a.k===b.k){P.done.add(a.k);P.open=[];if(P.done.size===P.cards.length/2){P.newRec=setRec('pairs-'+P.set,P.moves,true);addXP(20);confetti(P.moves<=8?60:25)}}
-    else{P.busy=true;vibrar(30);setTimeout(()=>{P.open=[];P.busy=false;if(PJ===P)renderPairs()},900)}}
+    if(a.k===b.k){P.done.add(a.k);P.open=[];if(P.done.size===P.cards.length/2){P.newRec=setRec('pairs-'+P.set+'-'+(P.cards.length/2),P.moves,true);addXP(20);confetti(P.moves<=8?60:25)}}
+    else{P.busy=true;vibrar(30);setTimeout(()=>{P.open=[];P.busy=false;if(PJ===P)renderPairs()},2200)}}
   renderPairs()}
 $('#game').addEventListener('click',e=>{const t=e.target;let b;
+  if(b=t.closest('[data-cdur]')){PREF.cdur=+b.dataset.cdur;savePref();renderGame();return}
+  if(b=t.closest('[data-pn]')){PREF.pn=+b.dataset.pn;savePref();renderGame();return}
   if(b=t.closest('[data-cset]')){PREF.crono=b.dataset.cset;savePref();renderGame();return}
   if(t.closest('#g-crono')){SV=PJ=null;startCrono();return}
   if(t.closest('#g-surv')){CR=PJ=null;startSurv();return}
   if(b=t.closest('[data-pset]')){CR=SV=null;startPairs(b.dataset.pset);return}
   if(t.closest('#g-menu')||t.closest('#g-quit')){exitSub();return}
+  if(t.closest('#cr-next')){nextCrono();return}
+  if(t.closest('#cr-end')){finCrono();return}
   if(b=t.closest('[data-opt]')){if(CR)answerCrono(+b.dataset.opt);else if(SV)answerSurv(+b.dataset.opt);return}
   if(t.closest('#sv-next')){nextSurv();return}
   if(b=t.closest('[data-mc]')){tapPair(+b.dataset.mc);return}
@@ -1660,6 +1715,7 @@ curLesson=Math.min(store.get('latinum-lesson',0),LESSONS.length-1);updStats();ro
 /* ===================== VERSIÓN, AVISO Y AUTORÍA ===================== */
 const VERSION=(document.querySelector('meta[name="app-version"]')||{}).content||"dev";
 const NOVEDADES=[
+  ["1.4.0",["♿ Revisada para quien lee con dificultad (dislexia): el latín se ve en letra redonda y con más espacio entre letras","🔤 Ajustes › Lectura fácil, Latín en sílabas y Botones de voz (también «🔊 Escuchar» en las lecciones)","⏱️ Contrarreloj sin castigo: fallar ya no resta tiempo, el reloj se para mientras lees la explicación y hay modo «Sin tiempo»","🃏 Parejas: 4 o 6 parejas, cartas más grandes y 2 segundos para leerlas","👀 Al responder, la pregunta ya no se encoge ni la pantalla se mueve sola","🔎 En declinar, conjugar y concordar se marca en negrita lo que cambia entre las opciones y, al fallar, ves tu respuesta junto a la correcta","💬 Pistas más útiles al fallar y, en traducción, por dónde empezar","📝 Rondas cortas de 5 o de 10, con alguna pregunta que ya sabes de vez en cuando","⚙️ En el conjugador, un tiempo cada vez (con «Todos»)"]],
   ["1.3.1",["📲 Ayuda para instalar al día con iOS 27: el botón de tres rayas dentro de la barra de la dirección"]],
   ["1.3",["📚 Aprender empieza con un índice: las 13 lecciones a la vista, con ✓ en las que ya has visto y «Sigue por aquí» en la siguiente","☰ Dentro de cada lección, el botón «Lecciones» (o el botón «atrás» del móvil) vuelve al índice"]],
   ["1.2",["🎯 «Ponte a prueba» es más fácil: elige uno de los 6 temas (Un poco de todo, Sustantivos, Verbos, Vocabulario, Traducir o Cultura) y el test empieza al momento","⚙️ Quien quiera elegir los tipos uno a uno los tiene en «Personalizar», cada uno con un ejemplo","✏️ «Practicar este tema», al final de cada lección, empieza el test directamente"]],
@@ -1689,8 +1745,70 @@ $('#sheet').addEventListener('click',e=>{if(e.target.dataset.close||e.target.clo
   $('#sheet').addEventListener('touchmove',e=>{if(!el)return;dy=e.touches[0].clientY-y0;if(dy>0){el.classList.add('drag');el.style.transform=`translateY(${dy}px)`}},{passive:true});
   $('#sheet').addEventListener('touchend',()=>{if(!el)return;el.classList.remove('drag');if(dy>90)closeSheet();else el.style.transform='';el=null});})();
 
+/* ===================== LECTURA: sílabas y voz (1.4) ===================== */
+const VOC='aeiouy',ACC={a:'á',e:'é',i:'í',o:'ó',u:'ú',A:'Á',E:'É',I:'Í',O:'Ó',U:'Ú'};
+function sil(w){
+  const l=w.toLowerCase(),n=l.length,U=[];
+  for(let i=0;i<n;i++){const c=l[i],p=l[i-1],nx=l[i+1]||'';let t=VOC.includes(c)?'v':'c';
+    if(t==='v'){
+      if(c==='u'&&U.length&&(p==='q'||(p==='g'&&l[i-2]==='n'&&VOC.includes(nx)))){U[U.length-1].s+=w[i];continue}
+      if(c==='i'&&i===0&&VOC.includes(nx))t='c';
+      const q=U[U.length-1];
+      if(t==='v'&&q&&q.t==='v'&&q.i===i-1&&((p==='a'&&(c==='e'||c==='u'))||(p==='o'&&c==='e'))){q.s+=w[i];q.d=1;continue}
+    } else if(c==='h'&&U.length&&U[U.length-1].t==='c'&&'cptr'.includes(p)&&U[U.length-1].i===i-1){U[U.length-1].s+=w[i];continue}
+    U.push({t,s:w[i],i});
+  }
+  const V=[];U.forEach((u,k)=>{if(u.t==='v')V.push(k)});if(V.length<2)return null;
+  const cuts=[];
+  for(let a=0;a<V.length-1;a++){const s0=V[a]+1,e=V[a+1],m=e-s0;let cut;
+    if(m===0)cut=e;
+    else if(m===1)cut=U[s0].s.toLowerCase()==='x'?e:s0;
+    else{const A=U[e-2].s.toLowerCase(),B=U[e-1].s.toLowerCase();
+      cut=('bcdgptf'.includes(A[0])&&(A.length===1||A==='ch'||A==='ph'||A==='th')&&(B==='l'||B==='r'))?e-2:e-1}
+    cuts.push(cut)}
+  const S=[];let pv=0;cuts.forEach(c=>{S.push(U.slice(pv,c));pv=c});S.push(U.slice(pv));
+  const ns=S.length;let idx=-1;
+  if(ns===2)idx=0;
+  else if(ns>=3){const pen=S[ns-2],k=pen.findIndex(u=>u.t==='v');if(pen[k].d||pen.slice(k+1).some(u=>u.t==='c'))idx=ns-2}
+  return S.map((sy,j)=>sy.map(u=>{if(j===idx&&u.t==='v'&&!u.acc){u.acc=1;return (ACC[u.s[0]]||u.s[0])+u.s.slice(1)}return u.s}).join('')).join('·');
+}
+const silTexto=t=>t.replace(/[A-Za-z]{3,}/g,w=>sil(w)||w);
+function applySyl(){
+  if(!PREF.syl&&!document.querySelector('[data-sy="1"]'))return;
+  document.querySelectorAll('.lat-big').forEach(el=>{
+    if(el.dataset.orig===undefined)el.dataset.orig=el.innerHTML;
+    const on=!!PREF.syl,has=el.dataset.sy==='1';if(on===has)return;
+    if(!on){el.innerHTML=el.dataset.orig;el.dataset.sy='0';return}
+    el.dataset.sy='1';if(el.hasAttribute('style'))return;
+    const tmp=document.createElement('div');tmp.innerHTML=el.dataset.orig;const plain=tmp.textContent;
+    const w=document.createTreeWalker(tmp,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    let ch=false;nodes.forEach(nd=>{let p=nd.parentElement,skip=false;while(p&&p!==tmp){if(p.hasAttribute('style')){skip=true;break}p=p.parentElement}
+      if(!skip){const x=silTexto(nd.nodeValue);if(x!==nd.nodeValue){nd.nodeValue=x;ch=true}}});
+    if(!ch)return;
+    const a=document.createElement('span');a.setAttribute('aria-hidden','true');a.innerHTML=tmp.innerHTML;
+    const b=document.createElement('span');b.className='sr';b.textContent=plain;el.replaceChildren(a,b)});
+}
+new MutationObserver(applySyl).observe(document.body,{childList:true,subtree:true});
+function respell(w){return w.toLowerCase().replace(/qu/g,'ku').replace(/ch/g,'k').replace(/c/g,'k').replace(/g(?=[ei])/g,'gu').replace(/ph/g,'f').replace(/th/g,'t').replace(/ae/g,'ai').replace(/oe/g,'oi').replace(/v/g,'u').replace(/j/g,'y')}
+function textoVoz(el){
+  const c=el.cloneNode(true);
+  c.querySelectorAll('button,select,table,.qtype,.les-bar,.lesson-nav,.tablewrap,.vgrid,.pick,.vs,[aria-hidden="true"],.chips').forEach(x=>x.remove());
+  c.querySelectorAll('i,.la,.lat-big:not([style]),.lat-mid:not([style])').forEach(x=>{x.textContent=x.textContent.replace(/[A-Za-zāēīōū]+/g,respell)});
+  c.querySelectorAll('strong,.qprompt,h2,h3,h4,li,p,.box,.lat-big,.lat-mid').forEach(x=>x.appendChild(document.createTextNode('. ')));
+  return c.textContent.replace(/\s+/g,' ').replace(/(\. ?){2,}/g,'. ').trim();
+}
+function hablar(txt){if(!('speechSynthesis' in window)||!txt)return;
+  if(speechSynthesis.speaking){speechSynthesis.cancel();return}
+  const u=new SpeechSynthesisUtterance(txt);u.lang='es-ES';u.rate=.9;
+  const vs=speechSynthesis.getVoices(),v=vs.find(x=>/^es[-_]ES/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));if(v)u.voice=v;
+  speechSynthesis.speak(u)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;e.stopPropagation();
+  const w=b.dataset.say,el=w==='q'?b.closest('.qcard'):w==='fb'?b.closest('.feedback'):document.getElementById('lesson');
+  if(el)hablar(textoVoz(el))},true);
+const setToggle=(k,t,d)=>`<div class="set-group"><h3>${t}</h3><div class="seg" role="group" aria-label="${t}"><button data-setk="${k}" data-setv="1" aria-pressed="${!!PREF[k]}">Sí</button><button data-setk="${k}" data-setv="0" aria-pressed="${!PREF[k]}">No</button></div><p class="muted" style="margin:0;font-size:.9rem">${d}</p></div>`;
+
 /* ===================== AJUSTES ===================== */
-function applyLook(){const r=document.documentElement;r.dataset.fs=PREF.fs;
+function applyLook(){const r=document.documentElement;r.dataset.fs=PREF.fs;r.dataset.lf=PREF.lf?'1':'0';r.dataset.sp=(PREF.voz!==false&&'speechSynthesis' in window)?'1':'0';
   const dark=PREF.theme==='dark'||(PREF.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
   r.dataset.theme=dark?'dark':'light';}
 applyLook();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyLook);
@@ -1703,6 +1821,9 @@ function openSettings(){
     <div class="set-group"><h3>Aspecto</h3>
       <div class="seg" role="group" aria-label="Aspecto">${THEMES.map(([k,l])=>`<button data-theme-set="${k}" aria-pressed="${PREF.theme===k}">${l}</button>`).join('')}</div>
       <p class="muted" style="margin:0;font-size:.82rem">«Automático» sigue el modo claro u oscuro del móvil.</p></div>
+    ${setToggle('lf','Lectura fácil','Más espacio entre letras, palabras y líneas, y párrafos más estrechos.')}
+    ${setToggle('syl','Latín en sílabas','Separa con puntos las palabras latinas grandes (ró·sa). Marca el acento solo cuando se deduce con seguridad.')}
+    ${setToggle('voz','Botones de voz','Lee en español las preguntas y explicaciones (voz del móvil). Las palabras latinas se leen con sonidos del castellano adaptados a la pronunciación clásica: es una ayuda, no un modelo exacto.')}
     <div class="set-group"><h3>Instalar en el móvil</h3>
       ${isStandalone()?`<p class="muted" style="margin:0">✓ Ya la estás usando como app instalada.</p>`:`<button class="btn ghost" id="set-install" style="align-self:flex-start">📲 Cómo añadirla a la pantalla de inicio</button>`}</div>
     <div class="set-group"><h3>Acerca de</h3>
@@ -1719,6 +1840,7 @@ function openSettings(){
 $('#gear').addEventListener('click',openSettings);
 $('#foot-ver').addEventListener('click',openSettings);
 $('#sheet').addEventListener('click',e=>{const t=e.target;let b;
+  if(b=t.closest('[data-setk]')){PREF[b.dataset.setk]=b.dataset.setv==='1';savePref();applyLook();$$('[data-setk="'+b.dataset.setk+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));applySyl();return}
   if(b=t.closest('[data-fsz]')){PREF.fs=b.dataset.fsz;savePref();applyLook();$$('[data-fsz]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
   if(b=t.closest('[data-theme-set]')){PREF.theme=b.dataset.themeSet;savePref();applyLook();$$('[data-theme-set]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
   if(b=t.closest('#set-upd')){const m=$('#upd-msg');b.disabled=true;m.textContent='Comprobando…';
