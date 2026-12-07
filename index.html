@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.5.0">
+<meta name="app-version" content="1.6.0">
 <meta name="theme-color" content="#6e1f1b">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
@@ -43,7 +43,7 @@
 :root{
   --ink:#2a1f1a; --ink2:#6b5a4e; --paper:#f8f2e7; --card:#fffdf8; --line:#e7dccb; --soft:#f2e9da; --th:#f1e6d3; --key:#f6ecd9;
   --head:#6e1f1b; --btn:#6e1f1b; --btn-ink:#fff;
-  --acc:#b5482b; --gold:#a8790a; --ok:#237a4f; --bad:#c23b32; --on:#fff;
+  --acc:#a23c20; --gold:#a8790a; --ok:#1b6a43; --bad:#a82c24; --on:#fff; --ic:#6e1f1b;
   --acc-l:#f9e3da; --gold-l:#f8ecc9; --ok-l:#dcf1e5; --bad-l:#fbe1df;
   --lv0:#e6ddcf; --lv1:#f3c0b8; --lv2:#f5dc8a; --lv3:#94d6b0;
   --r:16px; color-scheme:light;
@@ -51,7 +51,7 @@
 :root[data-theme="dark"]{
   --ink:#efe6da; --ink2:#b9a99a; --paper:#16110e; --card:#211a16; --line:#3a2e27; --soft:#2a211c; --th:#30251f; --key:#2c231b;
   --head:#3a0f0d; --btn:#efe6da; --btn-ink:#1b1410;
-  --acc:#e0714f; --gold:#e0b44a; --ok:#4cbf88; --bad:#ef6b62; --on:#1b1410;
+  --acc:#e0714f; --gold:#e0b44a; --ok:#4cbf88; --bad:#ef6b62; --on:#1b1410; --ic:#e0b44a;
   --acc-l:#46251b; --gold-l:#3e3215; --ok-l:#173a29; --bad-l:#4a2220;
   --lv0:#3a2e27; --lv1:#6b2c28; --lv2:#6b5714; --lv3:#1f6a40;
   color-scheme:dark;
@@ -66,7 +66,7 @@ body{overscroll-behavior-y:none}
 #statusfill{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--head);z-index:100;pointer-events:none}
 body{font-family:Nunito,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:1rem;line-height:1.55;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
-h2{font-size:1.7rem} h3{font-size:1.2rem} h4{font-size:1.02rem}
+h2{font-size:1.75rem} h3{font-size:1.125rem} h4{font-size:1rem}
 p{margin:.4em 0 .9em}
 button,select{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
 .muted{color:var(--ink2)}
@@ -78,17 +78,17 @@ button,select{font:inherit;cursor:pointer;touch-action:manipulation;color:inheri
 header{position:sticky;top:0;z-index:10;background:var(--head);color:#fff;display:flex;align-items:center;gap:14px;
   padding:calc(env(safe-area-inset-top,0px) + 10px) max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px));flex-wrap:wrap;
   background-image:linear-gradient(90deg,rgb(255 255 255 / .05) 1px,transparent 1px);background-size:6px 100%}
-.brand{font-family:Cinzel,Fraunces,serif;font-weight:800;font-size:1.35rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;letter-spacing:.04em;min-height:44px}
+.brand{font-family:Cinzel,Fraunces,serif;font-weight:800;font-size:1.375rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;letter-spacing:.04em;min-height:44px}
 .brand svg{width:30px;height:30px}
-.brand small{font-family:Nunito;font-weight:700;font-size:.72rem;background:rgba(255,255,255,.15);padding:2px 8px;border-radius:99px;letter-spacing:0}
+.brand small{font-family:Nunito;font-weight:700;font-size:0.875rem;background:rgba(255,255,255,.15);padding:2px 8px;border-radius:99px;letter-spacing:0}
 nav.main{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;order:1}
 .brand{order:0}
 nav.main a{color:#fff;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:99px;opacity:.8;display:flex;align-items:center;gap:6px}
-nav.main a:hover{opacity:1;background:rgba(255,255,255,.1)}
+@media (hover:hover){nav.main a:hover{opacity:1;background:rgba(255,255,255,.1)}}
 nav.main a.on{opacity:1;background:#fff;color:#6e1f1b}
 nav.main a .i{font-size:1.05em}
 .gear{order:2;background:none;border:0;color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;opacity:.85;flex:none}
-.gear:hover{opacity:1;background:rgba(255,255,255,.1)}
+@media (hover:hover){.gear:hover{opacity:1;background:rgba(255,255,255,.1)}}
 .gear svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 main{max-width:1060px;margin:0 auto;padding:24px max(18px,env(safe-area-inset-right,0px)) 40px max(18px,env(safe-area-inset-left,0px))}
@@ -98,55 +98,55 @@ main{max-width:1060px;margin:0 auto;padding:24px max(18px,env(safe-area-inset-ri
 /* inicio */
 .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;align-items:center;margin:10px 0 26px}
 .hero h1{font-family:Cinzel,Fraunces,serif;font-size:2.5rem;letter-spacing:.02em}
-.hero p{font-size:1.1rem;color:var(--ink2)}
+.hero p{font-size:1.125rem;color:var(--ink2)}
 .rank{display:flex;flex-direction:column;gap:10px}
 .rank .top{display:flex;align-items:center;gap:12px}
-.rank .ico{font-size:2.2rem;line-height:1}
-.rank b.name{font-family:Fraunces,serif;font-size:1.35rem;display:block}
+.rank .ico{font-size:2.5rem;line-height:1}
+.rank b.name{font-family:Fraunces,serif;font-size:1.375rem;display:block}
 .xpbar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden}
 .xpbar>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--acc));border-radius:99px}
 .dia{border-left:5px solid var(--gold);background:var(--gold-l);border-radius:12px;padding:10px 14px}
-.dia .eyebrow{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2)}
-.dia b{font-family:Fraunces,serif;font-size:1.25rem;font-style:italic}
+.dia .eyebrow{font-size:0.875rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2)}
+.dia b{font-family:Fraunces,serif;font-size:1.375rem;font-style:italic}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .mode{display:block;text-decoration:none;color:inherit;transition:transform .15s}
-.mode:hover{transform:translateY(-3px)}
-.mode .ico{font-size:2rem}
-.mode h2{margin:.3em 0;font-size:1.2rem}
+@media (hover:hover){.mode:hover{transform:translateY(-3px)}}
+.mode .ico{font-size:1.75rem}
+.mode h2{margin:.3em 0;font-size:1.125rem}
 .mode p{color:var(--ink2);margin:0}
 .quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .install-banner{display:flex;align-items:center;gap:10px;background:#ffe066;color:#2b2100;border:1.5px solid #e6bf2e;border-radius:14px;padding:10px 6px 10px 12px;margin-bottom:18px;box-shadow:0 6px 18px -10px rgb(0 0 0 / .4)}
 :root[data-theme="dark"] .install-banner{background:#5a4706;color:#fff3c4;border-color:#8a6e12}
 .install-banner img{flex:none;width:38px;height:38px;border-radius:9px}
-.install-banner div{flex:1;min-width:0;font-size:.9rem;line-height:1.3}
-.install-banner b{display:block;font-size:.98rem}
-.install-banner .btn{background:#2b2100;color:#ffe066;padding:10px 14px;font-size:.9rem}
+.install-banner div{flex:1;min-width:0;font-size:0.875rem;line-height:1.3}
+.install-banner b{display:block;font-size:1rem}
+.install-banner .btn{background:#2b2100;color:#ffe066;padding:10px 14px;font-size:0.875rem}
 :root[data-theme="dark"] .install-banner .btn{background:#ffe066;color:#2b2100}
-.x{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font-size:1.3rem;opacity:.7}
+.x{flex:none;width:44px;height:44px;border:0;background:none;color:inherit;font-size:1.375rem;opacity:.7}
 
 /* aprender */
 .learn{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}
 .learn>*{min-width:0}
 .subnav{position:sticky;top:80px;display:flex;flex-direction:column;gap:3px}
 .subnav button{text-align:left;background:none;border:0;padding:9px 12px;border-radius:10px;font-weight:700;color:var(--ink2);min-height:44px}
-.subnav button:hover{background:var(--card)}
+@media (hover:hover){.subnav button:hover{background:var(--card)}}
 .subnav button.on{background:var(--btn);color:var(--btn-ink)}
 .subnav button span{margin-right:6px}
 .subnav button.seen::after{content:" ✓";color:var(--ok);font-weight:800}
 .subnav button.on.seen::after{color:inherit}
 .lix{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .ltile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 12px 10px;min-height:120px;color:var(--ink);box-shadow:0 2px 0 var(--line)}
-.ltile:hover{border-color:var(--ink2)}
+@media (hover:hover){.ltile:hover{border-color:var(--ink2)}}
 .gl{font:inherit;background:none;border:0;border-bottom:2px dotted currentColor;padding:0;margin:0;color:inherit;cursor:help;border-radius:0;display:inline}
 .gl::after{content:"ⓘ";font-size:.68em;margin-left:2px;vertical-align:super;font-style:normal}
 .paso{display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:2px solid var(--head)}
-.paso b.pt{font-family:Fraunces,serif;font-size:1.25rem;line-height:1.2}
+.paso b.pt{font-family:Fraunces,serif;font-size:1.375rem;line-height:1.2}
 .lix-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.ltile .li{font-size:1.5rem;line-height:1}
-.ltile .ln{position:absolute;top:10px;right:12px;font-family:Fraunces,serif;font-weight:800;color:var(--ink2);font-size:.9rem}
+.ltile .li{font-size:1.375rem;line-height:1}
+.ltile .ln{position:absolute;top:10px;right:12px;font-family:Fraunces,serif;font-weight:800;color:var(--ink2);font-size:0.875rem}
 .ltile b{font-size:1rem;line-height:1.2}
-.ltile small{color:var(--ink2);font-size:.82rem;line-height:1.3}
-.ltile .st{margin-top:auto;padding-top:4px;font-size:.8rem;font-weight:800;color:var(--ink2)}
+.ltile small{color:var(--ink2);font-size:0.875rem;line-height:1.3}
+.ltile .st{margin-top:auto;padding-top:4px;font-size:0.875rem;font-weight:800;color:var(--ink2)}
 .ltile.seen .st{color:var(--ok)}
 .ltile.next{border-color:var(--acc)} .ltile.next .st{color:var(--acc)}
 .les-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
@@ -158,7 +158,7 @@ main{max-width:1060px;margin:0 auto;padding:24px max(18px,env(safe-area-inset-ri
 .box ul,.card ul{margin:.3em 0;padding-left:1.2em}
 .lesson-nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
 .btn{background:var(--btn);color:var(--btn-ink);border:0;border-radius:99px;padding:11px 20px;font-weight:800;min-height:44px}
-.btn:hover{filter:brightness(1.12)}
+@media (hover:hover){.btn:hover{filter:brightness(1.12)}}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .btn.acc{background:var(--acc);color:var(--on)}
 .btn.block{width:100%}
@@ -168,25 +168,25 @@ table{border-collapse:collapse;width:100%;background:var(--card);border-radius:1
 th,td{border:1px solid var(--line);padding:7px 10px;text-align:center}
 th{background:var(--th);font-family:Fraunces,serif;font-weight:600}
 td.l,th.l{text-align:left}
-table.par td{font-size:1.06rem}
+table.par td{font-size:1rem}
 table.par td.mk{background:var(--gold-l);outline:2px solid var(--gold);outline-offset:-2px;font-weight:800}
 .pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
 .pick label{font-weight:700}
 .pick select{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:7px 10px;font-weight:700;min-height:48px;max-width:100%;font-size:max(16px,1rem)}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:10px 0}
 .vt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.vt h4{margin:0 0 6px;font-size:.95rem}
+.vt h4{margin:0 0 6px;font-size:1rem}
 .vt ol{list-style:none;margin:0;padding:0}
 .vt li{display:flex;gap:8px;padding:2px 0;font-weight:700}
-.vt li span{flex:none;width:46px;color:var(--ink2);font-weight:600;font-size:.85rem}
+.vt li span{flex:none;width:46px;color:var(--ink2);font-weight:600;font-size:0.875rem}
 .vt li.mk{background:var(--gold-l);border-radius:6px;outline:2px solid var(--gold)}
 .timeline{list-style:none;margin:10px 0;padding:0 0 0 18px;border-left:3px solid var(--gold)}
 .timeline li{position:relative;margin:0 0 12px;padding-left:6px}
 .timeline li::before{content:"";position:absolute;left:-27px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--acc);border:3px solid var(--paper)}
 .timeline b{font-family:Fraunces,serif;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.chip{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:7px 13px;font-weight:700;font-size:.92rem;color:var(--ink);min-height:44px}
-.chip:hover{border-color:var(--ink2)}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:7px 13px;font-weight:700;font-size:0.875rem;color:var(--ink);min-height:44px}
+@media (hover:hover){.chip:hover{border-color:var(--ink2)}}
 .chip.on,.chip[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 
@@ -194,53 +194,53 @@ table.par td.mk{background:var(--gold-l);outline:2px solid var(--gold);outline-o
 .toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .stats{display:flex;gap:8px;align-items:stretch}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;text-align:center;min-width:76px}
-.stat b{display:block;font-size:1.3rem;font-family:Fraunces,serif}
+.stat b{display:block;font-size:1.375rem;font-family:Fraunces,serif}
 .stat small{color:var(--ink2);font-weight:700}
 button.stat{font:inherit;color:var(--ink)}
 .quiz{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .qgroup{margin:10px 0}
 .presets{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .preset{position:relative;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;min-height:76px;color:var(--ink);box-shadow:0 2px 0 var(--line)}
-.preset:hover{border-color:var(--ink2)}
+@media (hover:hover){.preset:hover{border-color:var(--ink2)}}
 .preset.last{border-color:var(--acc)}
-.preset .pi{font-size:1.8rem;line-height:1;flex:none}
+.preset .pi{font-size:1.75rem;line-height:1;flex:none}
 .preset .pt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.preset b{font-size:1.05rem;line-height:1.2}
-.preset small{color:var(--ink2);font-size:.85rem;line-height:1.3}
-.preset .badge{position:absolute;top:-9px;right:10px;background:var(--acc);color:var(--on);font-size:.72rem;font-weight:800;padding:1px 8px;border-radius:99px}
+.preset b{font-size:1rem;line-height:1.2}
+.preset small{color:var(--ink2);font-size:0.875rem;line-height:1.3}
+.preset .badge{position:absolute;top:-9px;right:10px;background:var(--acc);color:var(--on);font-size:0.875rem;font-weight:800;padding:1px 8px;border-radius:99px}
 details.custom summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;list-style-position:inside}
 .qrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 2px;min-height:52px;color:var(--ink)}
 .qrow .ck{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--on)}
 .qrow[aria-pressed="true"] .ck{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
 .qrow span:last-child{display:flex;flex-direction:column}
-.qrow small{color:var(--ink2);font-size:.85rem;font-style:italic}
+.qrow small{color:var(--ink2);font-size:0.875rem;font-style:italic}
 @media (max-width:420px){.presets{grid-template-columns:1fr}.preset{min-height:64px;padding:10px 12px}}
-.ctl-l{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:800;margin-bottom:2px}
-.counter{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;color:var(--ink2);font-size:.92rem}
+.ctl-l{display:block;font-size:0.875rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:800;margin-bottom:2px}
+.counter{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;color:var(--ink2);font-size:0.875rem}
 .exitbtn{background:none;border:0;color:var(--ink2);font-weight:800;padding:6px 10px 6px 0;min-height:44px;min-width:64px;text-align:left}
 .bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .25s}
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.qtype{display:inline-block;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);background:var(--soft);padding:3px 10px;border-radius:99px}
-.lat-big{font-family:Fraunces,serif;font-size:1.9rem;font-weight:800;font-style:italic;line-height:1.2}
-.lat-mid{font-family:Fraunces,serif;font-size:1.35rem;font-weight:600;font-style:italic;line-height:1.3}
-.qprompt{font-size:1.12rem;font-weight:700}
+.qtype{display:inline-block;font-size:0.875rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);background:var(--soft);padding:3px 10px;border-radius:99px}
+.lat-big{font-family:Fraunces,serif;font-size:1.75rem;font-weight:800;font-style:italic;line-height:1.2}
+.lat-mid{font-family:Fraunces,serif;font-size:1.375rem;font-weight:600;font-style:italic;line-height:1.3}
+.qprompt{font-size:1.125rem;font-weight:700}
 .opts{display:grid;grid-template-columns:1fr;gap:10px}
-.opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:1.06rem;font-weight:700;color:var(--ink);min-height:56px}
-.opt .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:.85rem;font-weight:800;color:var(--ink2)}
-.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:1rem;font-weight:700;color:var(--ink);min-height:56px}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:0.875rem;font-weight:800;color:var(--ink2)}
+@media (hover:hover){.opt:hover:not(:disabled){border-color:var(--ink)}}
 .opt.ok{background:var(--ok-l);border-color:var(--ok)} .opt.ok .k{background:var(--ok);color:var(--on)}
 .opt.ko{background:var(--bad-l);border-color:var(--bad)} .opt.ko .k{background:var(--bad);color:var(--on)}
 .opt:disabled{cursor:default;color:var(--ink)}
 .quiz.answered .opt:not(.ok):not(.ko){opacity:.55}
 .feedback{border-radius:14px;padding:12px 16px;line-height:1.5}
-.feedback strong{display:block;font-size:1.08rem;margin-bottom:2px}
+.feedback strong{display:block;font-size:1.125rem;margin-bottom:2px}
 .feedback.ok{background:var(--ok-l);border-left:5px solid var(--ok)}
 .feedback.ko{background:var(--bad-l);border-left:5px solid var(--bad)}
-.feedback table{margin-top:8px;font-size:.92rem}
+.feedback table{margin-top:8px;font-size:0.875rem}
 .next-bar{display:flex;gap:10px;position:sticky;bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--paper) 30%)}
 .next-bar{pointer-events:none}.next-bar>*{pointer-events:auto}
-.score{font-family:Fraunces,serif;font-size:3.2rem;font-weight:800;line-height:1.1}
+.score{font-family:Fraunces,serif;font-size:2.5rem;font-weight:800;line-height:1.1}
 .miss{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .miss span{background:var(--bad-l);border-radius:99px;padding:4px 12px;font-weight:700;font-style:italic}
 
@@ -251,35 +251,35 @@ details.custom summary{cursor:pointer;min-height:44px;display:flex;align-items:c
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center;overflow:hidden}
 .face .stripe{position:absolute;top:0;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,var(--acc) 0 18px,var(--gold) 18px 36px)}
 .face.back{transform:rotateY(180deg)}
-.face .hint{position:absolute;bottom:12px;font-size:.8rem;color:var(--ink2)}
+.face .hint{position:absolute;bottom:12px;font-size:0.875rem;color:var(--ink2)}
 .flash-actions{display:flex;gap:10px}
 .flash-actions .btn{flex:1}
 .btn.no{background:var(--bad);color:var(--on)} .btn.yes{background:var(--ok);color:var(--on)}
 .lvstack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--lv0)}
 .lvstack i{display:block;height:100%}
-.lvleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.82rem;color:var(--ink2);margin-top:6px}
+.lvleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:0.875rem;color:var(--ink2);margin-top:6px}
 .lvleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 
 /* juegos */
 .games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .game-card h3{margin-top:6px}
-.rec{font-weight:800;color:var(--ink2);font-size:.95rem}
+.rec{font-weight:800;color:var(--ink2);font-size:1rem}
 .hud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.hud .stat b{font-size:1.5rem}
+.hud .stat b{font-size:1.375rem}
 .timebar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
 .timebar>div{height:100%;background:var(--acc);transition:width .1s linear}
-.flash{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-family:Fraunces,serif;font-size:3rem;font-weight:800;pointer-events:none;opacity:0;transition:opacity .2s, transform .5s;z-index:30}
+.flash{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);font-family:Fraunces,serif;font-size:2.5rem;font-weight:800;pointer-events:none;opacity:0;transition:opacity .2s, transform .5s;z-index:30}
 .flash.show{opacity:1;transform:translate(-50%,-90%)}
 .end{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .memo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media (min-width:560px){.memo{grid-template-columns:repeat(4,1fr)}}
-.mcard{min-height:96px;border:0;border-radius:12px;background:var(--head);color:#fff;font-weight:800;font-size:1.1rem;padding:8px;display:grid;place-items:center;line-height:1.2;text-align:center;
+.mcard{min-height:96px;border:0;border-radius:12px;background:var(--head);color:#fff;font-weight:800;font-size:1.125rem;padding:8px;display:grid;place-items:center;line-height:1.2;text-align:center;
   background-image:radial-gradient(circle at 50% 50%,rgb(255 255 255 / .12) 0 22%,transparent 23%);transition:transform .2s}
 .mcard.open{background:var(--card);color:var(--ink);border:2px solid var(--gold);background-image:none}
 .mcard.open.la{font-family:Fraunces,serif;font-style:italic}
 .mcard.done{background:var(--ok-l);color:var(--ink);border:2px solid var(--ok);background-image:none}
 .mcard.done.la{font-family:Fraunces,serif;font-style:italic}
-.mcard.small{font-size:.95rem}
-.lives{font-size:1.5rem;letter-spacing:2px}
+.mcard.small{font-size:1rem}
+.lives{font-size:1.375rem;letter-spacing:2px}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
 .confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),105vh) rotate(720deg)}}
@@ -287,11 +287,11 @@ details.custom summary{cursor:pointer;min-height:44px;display:flex;align-items:c
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 
 /* pie, aviso y autoría */
-footer{text-align:center;color:var(--ink2);font-size:.82rem;padding:10px max(18px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+footer{text-align:center;color:var(--ink2);font-size:0.875rem;padding:10px max(18px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
 footer p{margin:0} footer b{color:var(--ink)}
-.disclaimer{background:#fff4d1;color:#4a3800;border:1px solid #f0d27a;border-radius:12px;padding:10px 12px;font-size:.85rem;line-height:1.45}
+.disclaimer{background:#fff4d1;color:#4a3800;border:1px solid #f0d27a;border-radius:12px;padding:10px 12px;font-size:0.875rem;line-height:1.45}
 :root[data-theme="dark"] .disclaimer{background:#3d3208;color:#fff0bf;border-color:#6b5713}
-.ver{background:none;border:0;color:var(--ink2);font-size:.8rem;text-decoration:underline;text-underline-offset:2px;padding:8px;min-height:44px}
+.ver{background:none;border:0;color:var(--ink2);font-size:0.875rem;text-decoration:underline;text-underline-offset:2px;padding:8px;min-height:44px}
 
 /* hojas (ajustes, novedades, instalar, progreso, tablas) */
 .sheet-bg{position:fixed;inset:0;background:rgb(15 8 5 / .5);z-index:40;display:flex;align-items:flex-end;justify-content:center}
@@ -305,7 +305,7 @@ footer p{margin:0} footer b{color:var(--ink)}
 .set-group{display:flex;flex-direction:column;gap:8px;margin-top:16px}
 .set-group h3{margin:0;font-size:1rem}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
-.seg button{border:0;background:none;padding:8px 10px;border-radius:8px;font-size:.88rem;font-weight:700;color:var(--ink2);min-height:44px}
+.seg button{border:0;background:none;padding:8px 10px;border-radius:8px;font-size:0.875rem;font-weight:700;color:var(--ink2);min-height:44px}
 .seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0 / .15)}
 .about{display:flex;align-items:center;gap:12px}.about img{border-radius:11px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -313,15 +313,15 @@ footer p{margin:0} footer b{color:var(--ink)}
 .nov ul{margin:0;padding-left:20px} .nov li{margin:3px 0}
 .steps{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:st}
 .steps li{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:10px 12px;counter-increment:st}
-.steps li::before{content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:.8rem}
+.steps li::before{content:counter(st);flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:0.875rem}
 .steps svg{width:20px;height:20px;vertical-align:-4px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kbd{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:0 6px;font-weight:700}
-.hintbox{background:var(--gold-l);border-radius:12px;padding:10px 12px;font-size:.9rem}
+.hintbox{background:var(--gold-l);border-radius:12px;padding:10px 12px;font-size:0.875rem}
 .confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bad-l);border-radius:12px;padding:10px 12px;margin-top:10px}
 .progrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin:10px 0}
 .progrow .bar{grid-column:1/-1;height:10px}
 .progrow .bar>i{background:var(--ok)}
-#barra-act{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:60;background:var(--acc);color:var(--on);font-weight:800;font-size:.9rem;padding:9px 16px;border-radius:999px;box-shadow:0 6px 20px -8px rgb(0 0 0 / .5)}
+#barra-act{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:60;background:var(--acc);color:var(--on);font-weight:800;font-size:0.875rem;padding:9px 16px;border-radius:999px;box-shadow:0 6px 20px -8px rgb(0 0 0 / .5)}
 
 @media (max-width:820px){
   .hero{grid-template-columns:1fr}
@@ -331,19 +331,19 @@ footer p{margin:0} footer b{color:var(--ink)}
   .lix{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .ltile{min-height:128px;padding:10px}
   .subnav button{white-space:nowrap;flex:none}
-  .hero h1{font-size:2rem}
+  .hero h1{font-size:1.75rem}
   header{gap:4px 8px;padding-bottom:6px}
   .gear{margin-left:auto}
   nav.main{order:3;width:100%;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-  nav.main a{flex-direction:column;gap:0;padding:6px 2px;border-radius:12px;font-size:.78rem;justify-content:center}
-  nav.main a .i{font-size:1.3rem;line-height:1.2}
+  nav.main a{flex-direction:column;gap:0;padding:6px 2px;border-radius:12px;font-size:0.875rem;justify-content:center}
+  nav.main a .i{font-size:1.375rem;line-height:1.2}
   main{padding-top:16px}
   .card,.qcard{padding:16px}
-  h2{font-size:1.45rem}
-  .lat-big{font-size:1.6rem}
+  h2{font-size:1.375rem}
+  .lat-big{font-size:1.75rem}
   .stats .stat{min-width:64px;padding:6px 10px}
 }
-@media (max-width:420px){ .install-banner div span{display:none} .install-banner .btn{padding:8px 12px} .opt{font-size:1rem;padding:8px 10px} .memo{gap:6px} .mcard{font-size:1rem} .mcard.small{font-size:.88rem} }
+@media (max-width:420px){ .install-banner div span{display:none} .install-banner .btn{padding:8px 12px} .opt{font-size:1rem;padding:8px 10px} .memo{gap:6px} .mcard{font-size:1rem} .mcard.small{font-size:0.875rem} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
 
 /* 1.4 · lectura (dislexia): latín en redonda, más aire y textos más grandes */
@@ -355,9 +355,9 @@ i,em{font-style:normal;font-weight:700;letter-spacing:.03em}
 .opt .lt{font-weight:500;letter-spacing:.04em}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
 .vs>div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0;overflow-wrap:anywhere}
-.vs small{display:block;color:var(--ink2);font-weight:700;font-size:.85rem}
-.vs b{font-size:1.1rem;font-weight:500;letter-spacing:.04em}
-.say-mini{background:none;border:2px solid var(--line);border-radius:99px;min-height:44px;min-width:44px;font-size:1.05rem;padding:0 12px}
+.vs small{display:block;color:var(--ink2);font-weight:700;font-size:0.875rem}
+.vs b{font-size:1.125rem;font-weight:500;letter-spacing:.04em}
+.say-mini{background:none;border:2px solid var(--line);border-radius:99px;min-height:44px;min-width:44px;font-size:1rem;padding:0 12px}
 .say{white-space:nowrap}
 .btn.say{padding:8px 16px}
 html[data-sp="0"] .say{display:none!important}
@@ -366,10 +366,78 @@ html[data-lf="1"] h1,html[data-lf="1"] h2,html[data-lf="1"] h3,html[data-lf="1"]
 html[data-lf="1"] .lat-big,html[data-lf="1"] .lat-mid{letter-spacing:.09em;word-spacing:.2em}
 html[data-lf="1"] .card p,html[data-lf="1"] .box{max-width:40rem}
 html[data-lf="1"] .qtype,html[data-lf="1"] .ctl-l,html[data-lf="1"] .dia .eyebrow{text-transform:none;letter-spacing:.04em}
-.ctl-l,.qtype,.dia .eyebrow{font-size:.85rem}
-.ltile small,.preset small,.qrow small,.face .hint,.counter,.rec{font-size:.92rem}
-.ltile .st,.vt li span{font-size:.9rem}
+.ctl-l,.qtype,.dia .eyebrow{font-size:0.875rem}
+.ltile small,.preset small,.qrow small,.face .hint,.counter,.rec{font-size:0.875rem}
+.ltile .st,.vt li span{font-size:0.875rem}
 .vt li span{width:52px}
+
+/* 1.6 · iconos, camino de lecciones, contraste y orden */
+.ic{width:1.3em;height:1.3em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.28em;flex:none}
+.btn .ic,.chip .ic,.seg .ic{margin-right:.3em}
+.stat b .ic{width:1em;height:1em}
+nav.main a .i{display:grid;place-items:center}
+nav.main a .i .ic{width:1.35em;height:1.35em;vertical-align:0}
+.mode .ico{color:var(--ic)} .mode .ico .ic{width:2.2rem;height:2.2rem}
+.gico{color:var(--ic)} .gico .ic{width:2.4rem;height:2.4rem}
+.card.end .gico{margin:0 auto}
+.rank .ico{width:58px;height:58px;border-radius:50%;background:var(--head);color:#e8c35a;display:grid;place-items:center;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--gold);flex:none}
+.rank .ico .ic{width:30px;height:30px;stroke-width:1.7;vertical-align:0}
+.preset .pi{color:var(--ic)} .preset .pi .ic{width:1.9rem;height:1.9rem}
+.say-mini .ic,.btn.say .ic{vertical-align:-.3em}
+.subnav button span .ic{vertical-align:-.3em}
+.subnav button.on span .ic{color:inherit}
+.paso .pt .ic{color:var(--ic)}
+.greca{height:12px;margin:2px 0 22px;opacity:.75;background-repeat:repeat-x;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 11H6V1H18V8H10V4H14' fill='none' stroke='%23a8790a' stroke-width='1.6'/%3E%3C/svg%3E")}
+
+/* camino de lecciones */
+.blk{margin:22px 0 0}
+.blk-h{display:flex;justify-content:space-between;align-items:baseline;font-family:Cinzel,Fraunces,serif;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:var(--head);margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+:root[data-theme="dark"] .blk-h{color:var(--gold)}
+.blk-h small{font-family:Nunito,system-ui,sans-serif;letter-spacing:0;text-transform:none;font-weight:800;color:var(--ink2)}
+.road{display:flex;flex-direction:column;gap:10px;max-width:760px}
+.rt{position:relative;display:grid;grid-template-columns:36px 28px 1fr;grid-template-areas:"nd ic t" "nd ic s";column-gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:76px;width:100%;color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.rt:not(:last-child)::after{content:"";position:absolute;left:30px;top:100%;width:4px;height:10px;background:var(--line)}
+.rt.done:not(:last-child)::after{background:var(--head)}
+.nd{grid-area:nd;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800;font-size:1rem;line-height:1;border:2.5px dashed var(--ink2);color:var(--ink2);background:var(--card)}
+.nd .ic{width:18px;height:18px;stroke-width:3;vertical-align:0}
+.rt.seen .nd{border-style:solid;border-color:var(--gold);color:var(--ink);background:linear-gradient(0deg,var(--gold-l) 50%,var(--card) 50%)}
+.rt.done .nd{border-style:solid;border-color:var(--head);background:var(--head);color:#fff}
+.rt.next{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-l)}
+.rt.next .nd{border-style:solid;border-color:var(--acc);background:var(--acc);color:var(--on)}
+.rt-i{grid-area:ic;color:var(--ic);display:grid;place-items:center} .rt-i .ic{width:26px;height:26px}
+.rt-t{grid-area:t;display:flex;flex-direction:column;gap:1px;min-width:0}
+.rt-t b{font-size:1.125rem;line-height:1.2}
+.rt-t small{color:var(--ink2);font-size:0.875rem;line-height:1.3}
+.rt-s{grid-area:s;margin-top:2px;font-size:0.875rem;font-weight:800;color:var(--ink2)}
+.rt.next .rt-s{color:var(--acc)} .rt.done .rt-s{color:var(--ok)}
+@media (max-width:420px){.rt{grid-template-columns:36px 26px 1fr;column-gap:10px;padding:10px 12px}.rt:not(:last-child)::after{left:28px}}
+
+/* barras de avance más visibles y progreso con trama */
+.bar,.xpbar,.timebar{background:var(--line);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .18)}
+.bar{height:12px} .progrow .bar{height:12px}
+.lvstack{height:16px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .25)}
+.lvstack i+i{border-left:2px solid var(--card)}
+.lvs.l0{background-color:var(--lv0)}
+.lvs.l1{background-color:var(--lv1);background-image:repeating-linear-gradient(135deg,rgb(0 0 0 / .38) 0 2px,transparent 2px 6px)}
+.lvs.l2{background-color:var(--lv2);background-image:radial-gradient(rgb(0 0 0 / .45) 1.3px,transparent 1.8px);background-size:6px 6px}
+.lvs.l3{background-color:var(--lv3)}
+.lvleg i.lvs{width:18px;height:12px;border-radius:3px;border:1.5px solid var(--ink2);vertical-align:-1px}
+
+/* durante una ronda, solo la pregunta */
+#v-practicar:has(.quiz .exitbtn) .toolbar{display:none}
+
+/* tablas anchas: primera columna fija y borde que se desvanece */
+.tablewrap table{overflow:visible;border-radius:0}
+.tablewrap th:first-child,.tablewrap td:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line)}
+.tablewrap th:first-child{background:var(--th)} .tablewrap td:first-child{background:var(--card)}
+.tablewrap.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+
+/* cabecera del móvil más baja */
+@media (max-width:820px){
+  header{padding-bottom:4px;gap:0 8px}
+  nav.main a{padding:3px 2px}
+  nav.main a .i .ic{width:22px;height:22px}
+}
 </style>
 </head>
 <body>
@@ -381,10 +449,10 @@ html[data-lf="1"] .qtype,html[data-lf="1"] .ctl-l,html[data-lf="1"] .dia .eyebro
   </a>
   <button class="gear" id="gear" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <nav class="main" aria-label="Secciones">
-    <a href="#inicio" data-v="inicio"><span class="i">🏛️</span>Inicio</a>
-    <a href="#aprender" data-v="aprender"><span class="i">📜</span>Aprender</a>
-    <a href="#practicar" data-v="practicar"><span class="i">✏️</span>Practicar</a>
-    <a href="#jugar" data-v="jugar"><span class="i">🎮</span>Jugar</a>
+    <a href="#inicio" data-v="inicio"><span class="i" data-ic="inicio"></span>Inicio</a>
+    <a href="#aprender" data-v="aprender"><span class="i" data-ic="aprender"></span>Aprender</a>
+    <a href="#practicar" data-v="practicar"><span class="i" data-ic="pen"></span>Practicar</a>
+    <a href="#jugar" data-v="jugar"><span class="i" data-ic="dice"></span>Jugar</a>
   </nav>
 </header>
 
@@ -393,17 +461,18 @@ html[data-lf="1"] .qtype,html[data-lf="1"] .ctl-l,html[data-lf="1"] .dia .eyebro
   <div id="install-slot"></div>
   <div class="hero">
     <div>
-      <h1>Salve! 👋</h1>
+      <h1>Salve!</h1>
       <p>Aprende, repasa y juega con el latín de 4º de la ESO: declinaciones, verbos, vocabulario, traducción, etimología, latinismos y cultura romana.</p>
       <div class="dia" id="dia"></div>
     </div>
     <div class="card rank" id="rank"></div>
   </div>
+  <div class="greca" aria-hidden="true"></div>
   <div class="card paso" id="paso"></div>
   <div class="modes">
-    <a class="card mode" href="#aprender"><div class="ico">📜</div><h2>Aprender</h2><p>13 lecciones con tablas interactivas: casos, las 5 declinaciones, adjetivos, pronombres, verbos y cultura.</p></a>
-    <a class="card mode" href="#practicar"><div class="ico">✏️</div><h2>Practicar</h2><p>Test de 13 tipos y tarjetas de vocabulario. Lo que fallas vuelve a salir más a menudo.</p></a>
-    <a class="card mode" href="#jugar"><div class="ico">🎮</div><h2>Jugar</h2><p>Contrarreloj, Supervivencia con 3 vidas y Parejas. ¡Bate tus récords!</p></a>
+    <a class="card mode" href="#aprender"><div class="ico" data-ic="aprender"></div><h2>Aprender</h2><p>13 lecciones con tablas interactivas: casos, las 5 declinaciones, adjetivos, pronombres, verbos y cultura.</p></a>
+    <a class="card mode" href="#practicar"><div class="ico" data-ic="pen"></div><h2>Practicar</h2><p>Test de 13 tipos y tarjetas de vocabulario. Lo que fallas vuelve a salir más a menudo.</p></a>
+    <a class="card mode" href="#jugar"><div class="ico" data-ic="dice"></div><h2>Jugar</h2><p>Contrarreloj, Supervivencia con 3 vidas y Parejas. ¡Bate tus récords!</p></a>
   </div>
   <div class="quick" id="quick"></div>
 </section>
@@ -420,8 +489,8 @@ html[data-lf="1"] .qtype,html[data-lf="1"] .ctl-l,html[data-lf="1"] .dia .eyebro
 <section class="view" id="v-practicar">
   <h1 class="sr">Practicar · Latinum</h1>
   <div class="toolbar">
-    <div class="seg" role="group" aria-label="Modo de práctica" style="min-width:240px"><button data-pmode="test">📝 Test</button><button data-pmode="cards">🃏 Tarjetas</button></div>
-    <div class="stats"><div class="stat"><b id="st-ok">0</b><small>aciertos</small></div><div class="stat"><b id="st-streak">0</b><small>racha</small></div><button class="stat" id="b-prog"><b>📊</b><small>progreso</small></button></div>
+    <div class="seg" role="group" aria-label="Modo de práctica" style="min-width:240px"><button data-pmode="test"><span data-ic="pen"></span> Test</button><button data-pmode="cards"><span data-ic="cards"></span> Tarjetas</button></div>
+    <div class="stats"><div class="stat"><b id="st-ok">0</b><small>aciertos</small></div><div class="stat"><b id="st-streak">0</b><small>racha</small></div><button class="stat" id="b-prog"><b data-ic="bars"></b><small>progreso</small></button></div>
   </div>
   <div id="prac"></div>
 </section>
@@ -1048,7 +1117,50 @@ function wpick(list,idf){const tot=list.reduce((a,e)=>a+weightOf(idf(e)),0);let 
 function addXP(n){XP+=n;store.set('latinum-xp',XP)}
 function topicRecord(t,ok){const p=PROG[t]||{ok:0,tot:0};p.tot++;if(ok)p.ok++;PROG[t]=p;store.set('latinum-prog',PROG)}
 function updStats(){$('#st-ok').textContent=pStats.ok;$('#st-streak').textContent=pStats.streak}
-const RANKS=[[0,'🪶','Tiro','recluta'],[100,'🛡️','Legionarius','legionario'],[300,'⚔️','Optio','suboficial'],[600,'🦅','Centurio','centurión'],[1000,'🏺','Tribunus','tribuno'],[1600,'🏛️','Legatus','legado'],[2500,'📜','Consul','cónsul'],[4000,'👑','Caesar','emperador']];
+
+/* ===================== ICONOS ===================== */
+const IC={
+ inicio:'<path d="M3 9l9-5 9 5"/><path d="M5.5 9v9M9.5 9v9M14.5 9v9M18.5 9v9"/><path d="M3 21h18M4 18h16"/>',
+ aprender:'<path d="M8 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7"/><path d="M8 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2 2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><path d="M13 9h3M13 13h3"/>',
+ pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+ dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="9" cy="15" r="1.1"/><circle cx="15" cy="15" r="1.1"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/>',
+ casos:'<circle cx="6" cy="8" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="6" cy="16" r="2"/><circle cx="12" cy="16" r="2"/><circle cx="18" cy="16" r="2"/>',
+ column:'<path d="M6 4h12M7 7h10M9.5 7v11M14.5 7v11M7 18h10M6 21h12"/>',
+ arch:'<path d="M4 20V10a8 8 0 0 1 16 0v10"/><path d="M9 20v-6a3 3 0 0 1 6 0v6"/>',
+ amphora:'<path d="M9.5 3h5M10 3v3c-3 1-4 4-4 7 0 4 2.500 7 6 7s6-3 6-7c0-3-1-6-4-7V3"/><path d="M6.200 11C3 11 3 15.500 6.300 15M17.800 11c3.200 0 3.200 4.500-.1 4"/>',
+ feather:'<path d="M20 4c-8 0-13 5-13 11v3l2-2c6 0 11-5 11-12z"/><path d="M5 20l7-7"/>',
+ pointer:'<path d="M5 3l14 7-6 2-2 6z"/>',
+ cycle:'<path d="M20 11a8 8 0 0 0-14-4l-2 2"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4l2-2"/><path d="M20 20v-5h-5"/>',
+ pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/>',
+ sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 15c0-3 2-5 6-5 0 3-2 5-6 5z"/>',
+ bubble:'<path d="M4 5h16v11h-9l-4 4v-4H4z"/>',
+ bolt:'<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
+ clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9.500 3h5"/>',
+ cards:'<rect x="3" y="7" width="11" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-5"/>',
+ bars:'<path d="M5 20v-8M12 20V5M19 20v-9"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13v-3M8 8h7"/>',
+ swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ vol:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/>',
+ sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',
+ swords:'<path d="M5 19L18 6M14 6h4v4M19 19L6 6M10 6H6v4"/>',
+ helmet:'<path d="M5 16a7 7 0 0 1 14 0v2H5z"/><path d="M12 9V4M8.500 18v-3M15.500 18v-3"/>',
+ scroll:'<path d="M7 4h10a2 2 0 0 1 2 2v10a3 3 0 0 1-3 3H6a3 3 0 0 0 3-3V6a2 2 0 0 0-2-2z"/><path d="M9 8h6M9 12h6"/>',
+ crown:'<path d="M4 18l1.500-10 4.500 4 2-6 2 6 4.500-4L20 18z"/><path d="M4 21h16"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
+const paintIcons=(root=document)=>root.querySelectorAll('[data-ic]').forEach(e=>{if(!e.firstChild)e.innerHTML=ic(e.dataset.ic)});
+paintIcons();
+/* ===================== TABLAS ANCHAS ===================== */
+function markTables(){document.querySelectorAll('.tablewrap').forEach(w=>{w.classList.toggle('more',w.scrollWidth>w.clientWidth+2&&w.scrollLeft+w.clientWidth<w.scrollWidth-4)})}
+document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('tablewrap'))markTables()},true);
+let _mt=0;new MutationObserver(()=>{cancelAnimationFrame(_mt);_mt=requestAnimationFrame(markTables)}).observe(document.body,{childList:true,subtree:true});
+addEventListener('resize',markTables);
+
+const RANKS=[[0,'feather','Tiro','recluta'],[100,'shield','Legionarius','legionario'],[300,'swords','Optio','suboficial'],[600,'helmet','Centurio','centurión'],[1000,'amphora','Tribunus','tribuno'],[1600,'inicio','Legatus','legado'],[2500,'scroll','Consul','cónsul'],[4000,'crown','Caesar','emperador']];
 function rankOf(x){let i=0;RANKS.forEach((r,k)=>{if(x>=r[0])i=k});return i}
 
 /* ===================== VOCABULARIO UNIFICADO ===================== */
@@ -1090,7 +1202,7 @@ function pronTable(key,cols){
 /* ===================== LECCIONES ===================== */
 const nounOpts=f=>NOUNS.filter(f).map(n=>`<option value="${n.la}">${n.la}, ${n.gen} (${n.es})</option>`).join('');
 const LESSONS=[
- {id:'intro',ico:'🌍',t:'El latín y las lenguas romances',qt:['hist'],html:()=>`
+ {id:'intro',ico:'globe',t:'El latín y las lenguas romances',qt:['hist'],html:()=>`
   <h2>El latín y las lenguas romances</h2>
   <p>El <b>latín</b> era la lengua del <b>Lacio</b>, la región de Roma. Es una lengua <b>indoeuropea</b>, como el griego o el inglés. Con la expansión de Roma se habló en casi toda Europa occidental.</p>
   <div class="box key"><b>Dos latines:</b><ul><li><b>Latín clásico:</b> el escrito y literario (Cicerón, César, Virgilio).</li><li><b>Latín vulgar:</b> el hablado por el pueblo. De él nacen las <b>lenguas romances</b>.</li></ul></div>
@@ -1108,7 +1220,7 @@ const LESSONS=[
   <h3>Una lengua flexiva</h3>
   <p>En latín las palabras cambian su <b>terminación (desinencia)</b> según su función en la oración: son los <b>casos</b>. Por eso el orden de las palabras es bastante libre y el verbo suele ir <b>al final</b>.</p>
   <p class="la lat-mid" style="text-align:center">Puella rosam portat = Rosam puella portat</p><p style="text-align:center">«La niña lleva una rosa»</p>`},
- {id:'casos',ico:'🧩',t:'Los casos y sus funciones',qt:['casos','anal'],html:()=>`
+ {id:'casos',ico:'casos',t:'Los casos y sus funciones',qt:['casos','anal'],html:()=>`
   <h2>Los casos y sus funciones</h2>
   <p>Cada caso indica una función sintáctica. Aprende esta tabla de memoria: es la base de todo.</p>
   <div class="tablewrap"><table><tr><th>Caso</th><th>Función</th><th>Ejemplo</th></tr>${CASE_FUNC.map(x=>`<tr><th class="l">${CASO_NOMBRE[x.c]}</th><td class="l">${x.f}</td><td class="l">${x.ej}</td></tr>`).join('')}</table></div>
@@ -1116,7 +1228,7 @@ const LESSONS=[
   <p>En el diccionario cada sustantivo aparece con su <b>nominativo</b> y su <b>genitivo singular</b>, más el género: <i>rosa, rosae</i> (f.). <b>El genitivo indica la declinación</b>:</p>
   <div class="tablewrap"><table><tr><th>Declinación</th><th>1ª</th><th>2ª</th><th>3ª</th><th>4ª</th><th>5ª</th></tr><tr><th>Genitivo sg.</th><td>-ae</td><td>-i</td><td>-is</td><td>-us</td><td>-ei</td></tr><tr><th>Ejemplo</th><td>rosa, rosae</td><td>dominus, domini</td><td>rex, regis</td><td>manus, manus</td><td>res, rei</td></tr></table></div>
   <div class="box tip"><b>Para traducir:</b><ul><li>1. Busca el <b>verbo</b> (persona y número).</li><li>2. Busca el <b>sujeto</b>: un nominativo que concuerde con el verbo.</li><li>3. Busca el <b>CD</b> (acusativo), luego el CI (dativo), los CN (genitivo) y los CC (ablativo o preposición).</li></ul></div>`},
- {id:'d12',ico:'1️⃣',t:'1ª y 2ª declinación',qt:['decl','anal','enun'],html:()=>`
+ {id:'d12',ico:'column',t:'1ª y 2ª declinación',qt:['decl','anal','enun'],html:()=>`
   <h2>1ª y 2ª declinación</h2>
   <p><b>1ª declinación</b> (genitivo en <b>-ae</b>): casi todos los sustantivos son <b>femeninos</b>, salvo algunos que designan oficios de hombres: <i>agricola, nauta, poeta</i> (masculinos).</p>
   <p><b>2ª declinación</b> (genitivo en <b>-i</b>): los acabados en <b>-us</b> y <b>-er</b> son masculinos; los acabados en <b>-um</b>, <b>neutros</b>.</p>
@@ -1125,7 +1237,7 @@ const LESSONS=[
   <div class="box warn"><b>¡Ojo!</b> Solo los masculinos en <b>-us</b> tienen vocativo en <b>-e</b> (<i>domine</i>). En <i>puer, ager, magister</i> el tema pierde la <i>e</i>: <i>ager, agri</i>.</div>
   <h3>Declina cualquier palabra</h3>
   <div class="pick"><label for="sel-n12">Palabra:</label><select id="sel-n12" data-tbl="n">${nounOpts(n=>n.d<=2)}</select></div><div id="tbl-n12">${nounTable(NOUNS[0])}</div>`},
- {id:'d3',ico:'3️⃣',t:'3ª declinación',qt:['decl','anal','enun'],html:()=>`
+ {id:'d3',ico:'arch',t:'3ª declinación',qt:['decl','anal','enun'],html:()=>`
   <h2>3ª declinación</h2>
   <p>Genitivo en <b>-is</b>. Es la más variada: el nominativo puede tener muchas formas (<i>rex, consul, corpus, nomen</i>), así que <b>hay que aprender el enunciado</b>; el tema sale del genitivo quitando <i>-is</i> (<i>reg-is</i> → tema <i>reg-</i>).</p>
   ${modelsTable(['rex','corpus','civis','mare'])}
@@ -1135,7 +1247,7 @@ const LESSONS=[
    <li><b>Neutros en -i</b> (<i>mare, animal</i>): ablativo singular en <b>-i</b> y plural en <b>-ia</b>.</li></ul></div>
   <h3>Declina cualquier palabra</h3>
   <div class="pick"><label for="sel-n3">Palabra:</label><select id="sel-n3" data-tbl="n">${nounOpts(n=>n.d===3)}</select></div><div id="tbl-n3">${nounTable(NOUNS.find(n=>n.d===3))}</div>`},
- {id:'d45',ico:'4️⃣',t:'4ª y 5ª declinación',qt:['decl','anal','enun'],html:()=>`
+ {id:'d45',ico:'amphora',t:'4ª y 5ª declinación',qt:['decl','anal','enun'],html:()=>`
   <h2>4ª y 5ª declinación</h2>
   <p><b>4ª declinación</b> (genitivo en <b>-us</b>): la mayoría masculinos (<i>exercitus, senatus</i>); <i>manus</i> es femenino y <i>cornu</i>, neutro.</p>
   <p><b>5ª declinación</b> (genitivo en <b>-ei</b>): pocos sustantivos, casi todos femeninos; <i>dies</i> suele ser masculino.</p>
@@ -1143,13 +1255,13 @@ const LESSONS=[
   <div class="box warn"><b>¡Cuidado con <i>manus</i> y <i>res</i>!</b> Una misma forma puede ser varios casos: <i>manus</i> = nominativo sg., genitivo sg., y nominativo, vocativo o acusativo plural. El contexto decide.</div>
   <h3>Declina cualquier palabra</h3>
   <div class="pick"><label for="sel-n45">Palabra:</label><select id="sel-n45" data-tbl="n">${nounOpts(n=>n.d>=4)}</select></div><div id="tbl-n45">${nounTable(NOUNS.find(n=>n.d===4))}</div>`},
- {id:'adj',ico:'🎨',t:'Adjetivos',qt:['conc'],html:()=>`
+ {id:'adj',ico:'feather',t:'Adjetivos',qt:['conc'],html:()=>`
   <h2>Adjetivos</h2>
   <p>El adjetivo <b>concuerda</b> con el sustantivo en <b>género, número y caso</b>, pero <b>no tiene por qué tener la misma terminación</b>: <i>agricola bonus</i> (el buen agricultor), porque <i>agricola</i> es masculino.</p>
   <div class="box key"><b>1ª clase</b> (2ª-1ª-2ª declinación): <i>bonus, bona, bonum</i> · <i>liber, libera, liberum</i> · <i>pulcher, pulchra, pulchrum</i>.<br>
   <b>2ª clase</b> (3ª declinación, temas en -i): de tres terminaciones (<i>acer, acris, acre</i>), de dos (<i>fortis, forte</i>) o de una (<i>felix, felicis</i>).</div>
   <div class="pick"><label for="sel-adj">Adjetivo:</label><select id="sel-adj" data-tbl="a">${ADJS.map(a=>`<option value="${a.m}">${enunciadoAdj(a)} (${a.es})</option>`).join('')}</select></div><div id="tbl-adj">${adjTable(ADJS[0])}</div>`},
- {id:'pron',ico:'👉',t:'Pronombres',qt:[],html:()=>`
+ {id:'pron',ico:'pointer',t:'Pronombres',qt:[],html:()=>`
   <h2>Pronombres</h2>
   <h3>Personales</h3>
   <div class="tablewrap"><table class="par"><tr><th><span class="sr">Caso</span></th>${PRONOMBRES.personales.cols.map(c=>`<th>${c}</th>`).join('')}</tr>${PRONOMBRES.personales.rows.map(r=>`<tr><th class="l">${r[0]}</th>${r.slice(1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>
@@ -1161,7 +1273,7 @@ const LESSONS=[
    <div><h3><i>qui, quae, quod</i> · «que, el cual»</h3>${pronTable('qui')}</div>
   </div>
   <div class="box tip"><b>Truco:</b> el genitivo singular de los demostrativos acaba en <b>-ius</b> (<i>eius, huius, illius, cuius</i>) y el dativo en <b>-i</b> (<i>ei, huic, illi, cui</i>) en los tres géneros.</div>`},
- {id:'verbo',ico:'⚙️',t:'El verbo',qt:['conj','aver','enun'],html:()=>`
+ {id:'verbo',ico:'cycle',t:'El verbo',qt:['conj','aver','enun'],html:()=>`
   <h2>El verbo</h2>
   <h3>El enunciado</h3>
   <p>Los verbos aparecen en el diccionario con <b>cuatro formas</b>: <i>amo, amare, amavi, amatum</i> = 1ª sg. del presente · infinitivo · 1ª sg. del perfecto · supino.</p>
@@ -1189,7 +1301,7 @@ const LESSONS=[
   <div class="pick"><label for="sel-v">Verbo:</label><select id="sel-v" data-tbl="v">${VERBS.map(v=>`<option value="${v.pp[0]}">${v.pp.filter(Boolean).join(', ')} (${v.es})</option>`).join('')}</select>
    <div class="seg" role="group" aria-label="Voz" id="seg-voz" style="min-width:200px"><button data-voz="act" aria-pressed="true">Activa</button><button data-voz="pas" aria-pressed="false">Pasiva</button></div></div>
   <div id="tbl-v"></div>`},
- {id:'prep',ico:'📍',t:'Preposiciones y lugar',qt:['casos'],html:()=>`
+ {id:'prep',ico:'pin',t:'Preposiciones y lugar',qt:['casos'],html:()=>`
   <h2>Preposiciones y complementos de lugar</h2>
   <div class="grid2">
    <div><h3>Con acusativo</h3><div class="tablewrap"><table>${PREPS.filter(p=>p.c==='ac').map(p=>`<tr><td class="l"><b class="la">${p.la}</b></td><td class="l">${p.es}</td></tr>`).join('')}</table></div></div>
@@ -1202,7 +1314,7 @@ const LESSONS=[
    <li><b>¿De dónde?</b> (unde) → <i>a/ab, e/ex, de</i> + ablativo: <i>ex urbe</i> «desde la ciudad».</li>
    <li><b>¿Por dónde?</b> (qua) → <i>per</i> + acusativo: <i>per viam</i> «por el camino».</li></ul></div>
   <div class="box tip"><b>Complemento agente:</b> en las oraciones pasivas, <i>a/ab</i> + ablativo: <i>urbs <b>a militibus</b> defenditur</i> «la ciudad es defendida <b>por los soldados</b>».</div>`},
- {id:'etim',ico:'🔤',t:'Del latín al castellano',qt:['etim'],html:()=>`
+ {id:'etim',ico:'sprout',t:'Del latín al castellano',qt:['etim'],html:()=>`
   <h2>Del latín al castellano</h2>
   <p>Las palabras castellanas que vienen del latín pueden ser:</p>
   <div class="box key"><ul><li><b>Patrimoniales:</b> han estado siempre en la lengua y han sufrido todos los cambios fonéticos: <i>oculum</i> → <b>ojo</b>.</li>
@@ -1213,18 +1325,18 @@ const LESSONS=[
   <div class="tablewrap"><table><tr><th>Cambio</th><th>Ejemplos</th></tr>${Object.entries(RULES).map(([k,r])=>`<tr><td class="l"><b>${r}</b></td><td class="l">${ETYM.filter(e=>e.r[0]===k).slice(0,3).map(e=>`<i>${e.la}</i> → ${e.pat}`).join(' · ')}</td></tr>`).join('')}</table></div>
   <h3>Patrimoniales y cultismos</h3>
   <div class="tablewrap"><table><tr><th>Latín</th><th>Patrimonial</th><th>Cultismo</th></tr>${ETYM.map(e=>`<tr><td><i>${e.la}</i></td><td>${e.pat}</td><td>${e.cult}</td></tr>`).join('')}</table></div>`},
- {id:'latin',ico:'💬',t:'Latinismos',qt:['latn'],html:()=>`
+ {id:'latin',ico:'bubble',t:'Latinismos',qt:['latn'],html:()=>`
   <h2>Latinismos</h2>
   <p>Son palabras y expresiones latinas que usamos hoy tal cual, sobre todo en el lenguaje culto, jurídico y periodístico. La RAE recomienda escribirlas en cursiva y sin comillas.</p>
   <div class="tablewrap"><table><tr><th>Expresión</th><th>Significado</th></tr>${LATINISMOS.map(([a,b])=>`<tr><td class="l"><b class="la">${a}</b></td><td class="l">${b}</td></tr>`).join('')}</table></div>`},
- {id:'mito',ico:'⚡',t:'Dioses y mitos',qt:['mito'],html:()=>`
+ {id:'mito',ico:'bolt',t:'Dioses y mitos',qt:['mito'],html:()=>`
   <h2>Dioses y mitos</h2>
   <p>Los romanos adoptaron los dioses griegos con otros nombres. Los doce principales vivían en el monte Olimpo.</p>
   <div class="tablewrap"><table><tr><th>Griego</th><th>Romano</th><th>Se ocupa de… / atributos</th></tr>${DIOSES.map(d=>`<tr><td>${d.gr}</td><td><b>${d.ro}</b></td><td class="l">${d.at}</td></tr>`).join('')}</table></div>
   <h3>Héroes y mitos que hay que saber</h3>
   <div class="tablewrap"><table>${MYTH_Q.map(q=>`<tr><td class="l">${q[0].replace(/^¿|\?$/g,'')}</td><td><b>${q[1]}</b></td></tr>`).join('')}</table></div>
   <div class="box tip">Los <b>planetas</b> llevan nombres de dioses romanos (Mercurio, Venus, Marte, Júpiter, Saturno, Neptuno) y también algunos <b>días de la semana</b>: martes (Marte), miércoles (Mercurio), jueves (Júpiter), viernes (Venus).</div>`},
- {id:'hist',ico:'🏛️',t:'Roma e Hispania',qt:['hist'],html:()=>`
+ {id:'hist',ico:'shield',t:'Roma e Hispania',qt:['hist'],html:()=>`
   <h2>Historia de Roma e Hispania</h2>
   <div class="tablewrap"><table><tr><th>Etapa</th><th>Fechas</th><th>Gobierno</th></tr>
    <tr><td><b>Monarquía</b></td><td>753 – 509 a.C.</td><td class="l">Siete reyes, de Rómulo a Tarquinio el Soberbio.</td></tr>
@@ -1282,20 +1394,24 @@ $('#sheet').addEventListener('click',e=>{if(e.target.closest('[data-glall]'))glo
 function pasoSig(){for(let k=0;k<LESSONS.length;k++){const l=LESSONS[k];if(!SEEN[l.id])return{k,t:'leer'};if(l.qt.length&&!PATH[l.id])return{k,t:'prac'}}return null}
 function practicarLec(k){const L=LESSONS[k];PREF.types=[...L.qt];PREF.preset=null;PREF.round=5;savePref();pmode='test';QZ=null;location.hash='#practicar';setTimeout(()=>{startQuiz();QZ.les=k;renderPrac()},0)}
 function renderPaso(){const el=$('#paso');if(!el)return;const p=pasoSig(),hechas=LESSONS.filter(l=>SEEN[l.id]&&(!l.qt.length||PATH[l.id])).length;
-  if(!p){el.innerHTML=`<span class="eyebrow">Tu camino</span><b class="pt">🏛️ Has recorrido las ${LESSONS.length} lecciones</b><span class="muted">Sigue con las tarjetas de palabras o con la Contrarreloj.</span>`;return}
+  if(!p){el.innerHTML=`<span class="eyebrow">Tu camino</span><b class="pt">${ic('inicio')} Has recorrido las ${LESSONS.length} lecciones</b><span class="muted">Sigue con las tarjetas de palabras o con la Contrarreloj.</span>`;return}
   const L=LESSONS[p.k];
   el.innerHTML=`<span class="eyebrow">Tu siguiente paso · ${hechas} de ${LESSONS.length} lecciones hechas</span><b class="pt">${p.t==='leer'?`Lee la lección ${p.k+1}: ${L.t}`:`Practica la lección ${p.k+1}: ${L.t}`}</b>
-    <span class="muted">${p.t==='leer'?'Léela con calma y escucha lo que quieras con 🔊.':'Cinco preguntas sobre lo que acabas de leer.'}</span>
+    <span class="muted">${p.t==='leer'?'Léela con calma y escucha lo que quieras con el botón «Escuchar».':'Cinco preguntas sobre lo que acabas de leer.'}</span>
     <button class="btn acc" data-paso="${p.t}:${p.k}">${p.t==='leer'?'Abrir la lección':'Empezar las 5 preguntas'}</button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-paso]');if(!b)return;const[t,k]=b.dataset.paso.split(':');
   if(t==='leer'){location.hash='#aprender';setTimeout(()=>openLesson(+k),0)}else practicarLec(+k)});
+const BLOQUES=[['Fundamentos',['intro','casos']],['Los nombres',['d12','d3','d45','adj','pron']],['El verbo y la frase',['verbo','prep']],['Léxico y cultura',['etim','latin','mito','hist']]];
 function renderIndex(){
   const vistas=LESSONS.filter(l=>SEEN[l.id]).length,ps=pasoSig(),next=ps?ps.k:-1;
-  $('#learn-index').innerHTML=`<div class="lix-head"><div><h2 style="margin:0">Lecciones</h2><span class="muted">${vistas} de ${LESSONS.length} vistas</span></div><button class="btn ghost" id="gl-open">📖 Glosario</button></div>
-    <div class="bar" style="margin:8px 0 14px"><i style="width:${vistas*100/LESSONS.length}%;background:var(--ok)"></i></div>
-    <div class="lix">${LESSONS.map((l,k)=>{const seen=!!SEEN[l.id],nx=k===next;
-      return `<button class="ltile${seen?' seen':''}${nx?' next':''}" data-open="${k}"><span class="ln">${k+1}</span><span class="li" aria-hidden="true">${l.ico}</span><b>${l.t}</b><small>${LDESC[l.id]}</small>
-        <span class="st">${nx?(seen?'Falta practicar':vistas?'Sigue por aquí':'Empieza por aquí'):seen?(l.qt.length&&!PATH[l.id]?'✓ Vista · sin practicar':'✓ Vista'+(l.qt.length?' y practicada':'')):'Pendiente'}</span></button>`}).join('')}</div>`;
+  const tile=(l,k)=>{const seen=!!SEEN[l.id],nx=k===next,practicada=seen&&(!l.qt.length||!!PATH[l.id]);
+    const st=nx?'next':practicada?'done':seen?'seen':'pend';
+    const txt=nx?(seen?'Falta practicar':vistas?'Sigue por aquí':'Empieza por aquí'):practicada?(l.qt.length?'Vista y practicada':'Vista'):seen?'Vista · sin practicar':'Pendiente';
+    return `<button class="rt ${st}" data-open="${k}"><span class="nd"><span class="sr">Lección ${k+1}. </span><span aria-hidden="true">${st==='done'?ic('check'):k+1}</span></span><span class="rt-i" aria-hidden="true">${ic(l.ico)}</span><span class="rt-t"><b>${l.t}</b><small>${LDESC[l.id]}</small></span><span class="rt-s">${txt}</span></button>`};
+  $('#learn-index').innerHTML=`<div class="lix-head"><div><h2 style="margin:0">Lecciones</h2><span class="muted">${vistas} de ${LESSONS.length} vistas</span></div><button class="btn ghost" id="gl-open">${ic('book')} Glosario</button></div>
+    <div class="bar" style="margin:8px 0 6px"><i style="width:${vistas*100/LESSONS.length}%;background:var(--ok)"></i></div>`+
+    BLOQUES.map(([n,ids])=>{const ks=ids.map(id=>LESSONS.findIndex(l=>l.id===id)),hechas=ks.filter(k=>SEEN[LESSONS[k].id]).length;
+      return `<section class="blk" aria-label="${n}"><h3 class="blk-h"><span>${n}</span><small>${hechas} de ${ks.length}</small></h3><div class="road">${ks.map(k=>tile(LESSONS[k],k)).join('')}</div></section>`}).join('');
 }
 function renderLearn(){$('#learn-index').hidden=LOPEN;$('#learn-lesson').hidden=!LOPEN;if(!LOPEN)renderIndex()}
 function openLesson(i){if(!(history.state&&history.state.les))history.pushState({les:1},'',location.hash||'#aprender');LOPEN=true;showLesson(i);renderLearn();SC.scrollTop=0}
@@ -1305,10 +1421,10 @@ function showLesson(i){
   LOPEN=true;curLesson=i;store.set('latinum-lesson',i);SEEN[LESSONS[i].id]=1;store.set('latinum-seen',SEEN);
   const L=LESSONS[i];
   const sn=$('#subnav');
-  if(!sn.children.length)sn.innerHTML=LESSONS.map((l,k)=>`<button data-les="${k}"><span>${l.ico}</span>${l.t}</button>`).join('');
+  if(!sn.children.length)sn.innerHTML=LESSONS.map((l,k)=>`<button data-les="${k}"><span>${ic(l.ico)}</span>${l.t}</button>`).join('');
   [...sn.children].forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.classList.toggle('seen',!!SEEN[LESSONS[k].id])});
-  $('#lesson').innerHTML=`<div class="les-bar"><button class="btn ghost" id="les-index">☰ Lecciones</button><button class="btn ghost say" data-say="lesson">🔊 Escuchar</button><span class="muted">Lección ${i+1} de ${LESSONS.length}</span></div>`+L.html()+`<div class="lesson-nav">${i>0?`<button class="btn ghost" data-les="${i-1}">← ${LESSONS[i-1].t}</button>`:'<span></span>'}
-    ${L.qt.length?`<button class="btn acc" data-practice="${L.qt.join(',')}">✏️ Practicar este tema</button>`:''}
+  $('#lesson').innerHTML=`<div class="les-bar"><button class="btn ghost" id="les-index">${ic('menu')} Lecciones</button><button class="btn ghost say" data-say="lesson">${ic('vol')} Escuchar</button><span class="muted">Lección ${i+1} de ${LESSONS.length}</span></div>`+L.html()+`<div class="lesson-nav">${i>0?`<button class="btn ghost" data-les="${i-1}">← ${LESSONS[i-1].t}</button>`:'<span></span>'}
+    ${L.qt.length?`<button class="btn acc" data-practice="${L.qt.join(',')}">${ic('pen')} Practicar este tema</button>`:''}
     ${i<LESSONS.length-1?`<button class="btn" data-les="${i+1}">${LESSONS[i+1].t} →</button>`:''}</div>`;
   if(L.id==='verbo')drawVerb();
   glosar();
@@ -1507,10 +1623,10 @@ function difAB(a,b){
 function qHTML(q,opt={}){
   const answered=q.picked!==null,okp=q.picked===q.correct,lat=LATO.has(q.t);
   const vs=answered&&!okp&&q.correct.length<48&&q.picked.length<48?`<div class="vs"><div><small>Tu respuesta</small><b>${lat?difAB(q.picked,q.correct):q.picked}</b></div><div><small>La correcta</small><b>${lat?difAB(q.correct,q.picked):q.correct}</b></div></div>`:'';
-  return `<div class="qcard"><span class="qtype">${QTYPES[q.t]}</span>${q.show||''}<div class="qprompt">${q.prompt}</div><button class="say say-mini" data-say="q" aria-label="Escuchar la pregunta">🔊</button></div>
+  return `<div class="qcard"><span class="qtype">${QTYPES[q.t]}</span>${q.show||''}<div class="qprompt">${q.prompt}</div><button class="say say-mini" data-say="q" aria-label="Escuchar la pregunta">${ic('vol')}</button></div>
    <div class="opts">${q.opts.map((o,i)=>{let c='';if(answered){if(o===q.correct)c=' ok';else if(o===q.picked)c=' ko'}
      return `<button class="opt${c}" data-opt="${i}" ${answered?'disabled':''}><span class="k">${c===' ok'?'✓':c===' ko'?'✗':'ABCD'[i]}</span><span${lat?' class="lt"':''}>${optHTML(q,o)}</span></button>`}).join('')}</div>
-   ${answered&&!opt.noExpl?`<div class="feedback ${okp?'ok':'ko'}" role="status"><strong>${okp?pick(OK_MSG):pick(BAD_MSG)}</strong>${vs}${q.expl}<div style="margin-top:8px"><button class="btn ghost say" data-say="fb">🔊 Escuchar la explicación</button></div></div>`:''}`;
+   ${answered&&!opt.noExpl?`<div class="feedback ${okp?'ok':'ko'}" role="status"><strong>${okp?pick(OK_MSG):pick(BAD_MSG)}</strong>${vs}${q.expl}<div style="margin-top:8px"><button class="btn ghost say" data-say="fb">${ic('vol')} Escuchar la explicación</button></div></div>`:''}`;
 }
 // Tras responder: la pregunta queda a la vista bajo la cabecera y, si cabe, también la explicación
 function keepQuestion(){const fb=document.querySelector('.view.on .feedback');if(!fb)return;
@@ -1522,12 +1638,12 @@ function openFicha(q){openSheet(`<h2 class="la">${q.ficha.tit}</h2>${q.ficha.htm
 
 /* ===================== PRACTICAR: TEST ===================== */
 const PRESETS=[
-  {k:'todo',ico:'🎲',t:'Un poco de todo',d:'Preguntas de todos los temas',types:Object.keys(QTYPES)},
-  {k:'nom',ico:'🧩',t:'Sustantivos y adjetivos',d:'Declinar, casos y concordancia',types:['decl','anal','conc','enun']},
-  {k:'ver',ico:'⚙️',t:'Verbos',d:'Conjugar y reconocer formas',types:['conj','aver']},
-  {k:'lex',ico:'📖',t:'Vocabulario',d:'Palabras, latinismos y etimología',types:['voc','latn','etim']},
-  {k:'tra',ico:'🔤',t:'Traducir',d:'Frases, casos y preposiciones',types:['trad','casos']},
-  {k:'cul',ico:'🏛️',t:'Cultura',d:'Mitología e historia de Roma',types:['mito','hist']}
+  {k:'todo',ico:'dice',t:'Un poco de todo',d:'Preguntas de todos los temas',types:Object.keys(QTYPES)},
+  {k:'nom',ico:'casos',t:'Sustantivos y adjetivos',d:'Declinar, casos y concordancia',types:['decl','anal','conc','enun']},
+  {k:'ver',ico:'cycle',t:'Verbos',d:'Conjugar y reconocer formas',types:['conj','aver']},
+  {k:'lex',ico:'book',t:'Vocabulario',d:'Palabras, latinismos y etimología',types:['voc','latn','etim']},
+  {k:'tra',ico:'swap',t:'Traducir',d:'Frases, casos y preposiciones',types:['trad','casos']},
+  {k:'cul',ico:'inicio',t:'Cultura',d:'Mitología e historia de Roma',types:['mito','hist']}
 ];
 const QEX={decl:'rosa, rosae → ¿acusativo plural?',anal:'regem → ¿qué caso es?',conc:'nautam + bonus → nautam bonum',enun:'lex, legis → ¿qué declinación?',
   conj:'amo → 3ª pl. imperfecto',aver:'amabant → ¿qué forma es?',voc:'aqua → «agua»',etim:'oculum → ojo',latn:'ipso facto → ¿qué significa?',
@@ -1545,8 +1661,8 @@ function renderPrac(){
     const last=PREF.preset&&PRESETS.find(p=>p.k===PREF.preset);
     box.innerHTML=`<div class="quiz"><div><span class="ctl-l">Ronda de ${PREF.round||10} preguntas</span><h2 style="margin:0">Ponte a prueba</h2>
       <p class="muted" style="margin:.3em 0 0">¿Qué quieres repasar? Toca una opción y empieza. Lo que fallas sale más a menudo, y de vez en cuando va alguna que ya sabes.</p><div class="chips" role="group" aria-label="Preguntas por ronda"><button class="chip" data-round="5" aria-pressed="${(PREF.round||10)===5}">Ronda corta · 5</button><button class="chip" data-round="10" aria-pressed="${(PREF.round||10)===10}">Ronda de 10</button></div></div>
-      <div class="presets">${PRESETS.map(p=>`<button class="preset${PREF.preset===p.k?' last':''}" data-preset="${p.k}"><span class="pi" aria-hidden="true">${p.ico}</span><span class="pt"><b>${p.t}</b><small>${p.d}</small></span>${PREF.preset===p.k?'<span class="badge">Lo último</span>':''}</button>`).join('')}</div>
-      <details class="card custom" ${PREF.custom?'open':''}><summary><span style="display:flex;flex-direction:column"><b>⚙️ Personalizar</b><small class="muted" style="font-size:.85rem">Elegir los tipos de pregunta uno a uno</small></span></summary>
+      <div class="presets">${PRESETS.map(p=>`<button class="preset${PREF.preset===p.k?' last':''}" data-preset="${p.k}"><span class="pi" aria-hidden="true">${ic(p.ico)}</span><span class="pt"><b>${p.t}</b><small>${p.d}</small></span>${PREF.preset===p.k?'<span class="badge">Lo último</span>':''}</button>`).join('')}</div>
+      <details class="card custom" ${PREF.custom?'open':''}><summary><span style="display:flex;flex-direction:column"><b>${ic('sliders')} Personalizar</b><small class="muted" style="font-size:0.875rem">Elegir los tipos de pregunta uno a uno</small></span></summary>
        ${QGROUPS.map(([g,ks])=>`<div class="qgroup"><span class="ctl-l">${g}</span>${ks.map(k=>`<button class="qrow" data-qt="${k}" aria-pressed="${PREF.types.includes(k)}"><span class="ck" aria-hidden="true">${PREF.types.includes(k)?'✓':''}</span><span><b>${QTYPES[k]}</b><small>${QEX[k]}</small></span></button>`).join('')}</div>`).join('')}
        <div class="row" style="margin-top:6px"><button class="chip" id="qt-all">Marcar todos</button><button class="chip" id="qt-none">Ninguno</button></div>
        <button class="btn block" id="qz-start" style="margin-top:14px" ${PREF.types.length?'':'disabled'}>${PREF.types.length?`Empezar con ${PREF.types.length} tipo${PREF.types.length>1?'s':''}`:'Elige al menos un tipo'}</button></details></div>`;return;
@@ -1598,7 +1714,7 @@ function renderCards(){
   }
   const w=FL.deck[FL.i],la2es=PREF.dir==='la';
   const front=la2es?`<div class="lat-big"${w.noLa?' style="font-style:normal"':''}>${w.la}</div><div class="muted">¿Qué significa?</div>`:`<div class="lat-big" style="font-style:normal">${w.es}</div><div class="muted">¿Cómo es en latín?</div>`;
-  const back=`<div class="lat-big"${w.noLa?' style="font-style:normal"':''}>${w.la}</div><div style="font-size:1.25rem;font-weight:800">${w.noLa?'→ ':'= '}${w.es}</div><div class="muted">${w.info}</div><div class="lvleg"><span><i style="background:var(--lv${level(w.id)})"></i>${level(w.id)?LVNAME[level(w.id)]:'Aún no la has practicado'}</span></div>`;
+  const back=`<div class="lat-big"${w.noLa?' style="font-style:normal"':''}>${w.la}</div><div style="font-size:1.375rem;font-weight:800">${w.noLa?'→ ':'= '}${w.es}</div><div class="muted">${w.info}</div><div class="lvleg"><span><i class="lvs l${level(w.id)}"></i>${level(w.id)?LVNAME[level(w.id)]:'Aún no la has practicado'}</span></div>`;
   box.innerHTML=`<div class="quiz">${deckSel}
     <div class="seg" role="group" aria-label="Dirección"><button data-dir="la" aria-pressed="${la2es}">Latín → castellano</button><button data-dir="es" aria-pressed="${!la2es}">Castellano → latín</button></div>
     <div class="counter"><span>Tarjeta ${FL.i+1} de ${FL.deck.length}</span><span>${FL.known} me las sé</span></div>
@@ -1607,7 +1723,7 @@ function renderCards(){
       <div class="face front" ${FL.flipped?'aria-hidden="true"':''}><div class="stripe"></div>${front}<span class="hint">Toca para darle la vuelta</span></div>
       <div class="face back" ${FL.flipped?'':'aria-hidden="true"'}><div class="stripe"></div>${back}</div></div></div>
     <div class="flash-actions" ${FL.flipped?'':'style="visibility:hidden"'}><button class="btn no" id="fl-no">No me la sabía</button><button class="btn yes" id="fl-yes">Me la sabía</button></div>
-    <p class="muted" style="margin:0;font-size:.85rem;text-align:center">${FL.flipped?'También puedes deslizar la tarjeta: ← no me la sabía · me la sabía →':'Sé sincero: las que fallas vuelven a salir más a menudo.'}</p></div>`;
+    <p class="muted" style="margin:0;font-size:0.875rem;text-align:center">${FL.flipped?'También puedes deslizar la tarjeta: ← no me la sabía · me la sabía →':'Sé sincero: las que fallas vuelven a salir más a menudo.'}</p></div>`;
 }
 function flashAnswer(ok){if(!FL.flipped)return;const w=FL.deck[FL.i];record(w.id,ok);if(ok){FL.known++;addXP(3)}else if(FL.deck.length-FL.i>4){FL.deck.splice(FL.i+4+Math.floor(Math.random()*3),0,w)}FL.i++;FL.flipped=false;renderCards()}
 // deslizar la tarjeta
@@ -1655,15 +1771,15 @@ function renderGame(){
   if(PJ)return renderPairs();
   const r=REC();
   box.innerHTML=`<h2>Jugar</h2><div class="games">
-    <div class="card game-card"><div style="font-size:2rem">⏱️</div><h3>Contrarreloj</h3><p class="muted">Responde todas las que puedas. Fallar no resta tiempo y el reloj se para mientras lees la explicación.</p>
-      <div class="chips" role="group" aria-label="Duración">${[[60,'60 s'],[90,'90 s'],[120,'120 s'],[0,'Sin tiempo']].map(([d,l])=>`<button class="chip" data-cdur="${d}" aria-pressed="${PREF.cdur===d}">${l}</button>`).join('')}</div>
-      <div class="chips">${Object.entries(CRONO_SETS).map(([k,s])=>`<button class="chip" data-cset="${k}" aria-pressed="${PREF.crono===k}">${s[0]}</button>`).join('')}</div>
+    <div class="card game-card"><div class="gico">${ic('clock')}</div><h3>Contrarreloj</h3><p class="muted">Responde todas las que puedas. Fallar no resta tiempo y el reloj se para mientras lees la explicación.</p>
+      <span class="ctl-l">Tiempo</span><div class="chips" role="group" aria-label="Duración">${[[60,'60 s'],[90,'90 s'],[120,'120 s'],[0,'Sin tiempo']].map(([d,l])=>`<button class="chip" data-cdur="${d}" aria-pressed="${PREF.cdur===d}">${l}</button>`).join('')}</div>
+      <span class="ctl-l">Temas</span><div class="chips">${Object.entries(CRONO_SETS).map(([k,s])=>`<button class="chip" data-cset="${k}" aria-pressed="${PREF.crono===k}">${s[0]}</button>`).join('')}</div>
       <p class="rec">🏆 Récord: ${PREF.cdur?(r['crono2-'+PREF.crono+'-'+PREF.cdur]??'—'):'no hay en «Sin tiempo»'}</p><button class="btn block" id="g-crono">Empezar</button></div>
-    <div class="card game-card"><div style="font-size:2rem">🛡️</div><h3>Supervivencia</h3><p class="muted">Tienes 3 vidas. Aguanta todo lo que puedas: ¡cada 10 aciertos ganas una vida!</p>
+    <div class="card game-card"><div class="gico">${ic('shield')}</div><h3>Supervivencia</h3><p class="muted">Tienes 3 vidas. Aguanta todo lo que puedas: ¡cada 10 aciertos ganas una vida!</p>
       <p class="rec">🏆 Récord: ${r.surv!=null?r.surv+' aciertos':'—'}</p><button class="btn block" id="g-surv">Empezar</button></div>
-    <div class="card game-card"><div style="font-size:2rem">🃏</div><h3>Parejas</h3><p class="muted">Encuentra las parejas con el menor número de intentos. Las cartas se quedan a la vista 2 segundos.</p>
-      <div class="chips" role="group" aria-label="Número de parejas"><button class="chip" data-pn="4" aria-pressed="${PREF.pn===4}">4 parejas</button><button class="chip" data-pn="6" aria-pressed="${PREF.pn===6}">6 parejas</button></div>
-      ${Object.entries(PAIR_SETS).map(([k,s])=>`<button class="btn ghost block" style="margin:6px 0" data-pset="${k}">${s[0]}${r['pairs-'+k+'-'+PREF.pn]!=null?` · 🏆 ${r['pairs-'+k+'-'+PREF.pn]}`:''}</button>`).join('')}</div>
+    <div class="card game-card"><div class="gico">${ic('cards')}</div><h3>Parejas</h3><p class="muted">Encuentra las parejas con el menor número de intentos. Las cartas se quedan a la vista 2 segundos.</p>
+      <span class="ctl-l">Cuántas parejas</span><div class="chips" role="group" aria-label="Número de parejas"><button class="chip" data-pn="4" aria-pressed="${PREF.pn===4}">4 parejas</button><button class="chip" data-pn="6" aria-pressed="${PREF.pn===6}">6 parejas</button></div>
+      <span class="ctl-l">Elige el tema para empezar</span>${Object.entries(PAIR_SETS).map(([k,s])=>`<button class="btn ghost block" style="margin:6px 0" data-pset="${k}">${s[0]}${r['pairs-'+k+'-'+PREF.pn]!=null?` · 🏆 ${r['pairs-'+k+'-'+PREF.pn]}`:''}</button>`).join('')}</div>
   </div>`;
 }
 // --- Contrarreloj (1.4: fallar no resta, el reloj se para al leer, y hay modo sin tiempo)
@@ -1674,7 +1790,7 @@ function startCrono(){subPush();const dur=PREF.cdur;CR={set:PREF.crono,score:0,d
     if(left<=0)finCrono()},100)}
 function finCrono(){CR.over=true;clearInterval(crTimer);if(CR.dur){CR.newRec=setRec('crono2-'+CR.set+'-'+CR.dur,CR.score);if(CR.newRec&&CR.score>0)confetti(50)}addXP(CR.score*2);renderCrono()}
 function renderCrono(){const box=$('#game');
-  if(CR.over){box.innerHTML=`<div class="quiz"><div class="card end"><div style="font-size:2.4rem">⏱️</div><h2>${CR.dur?'¡Tiempo!':'¡Hecho!'}</h2><div class="score">${CR.score}</div><p style="margin:0">aciertos · ${CR.fails} fallos ${CR.newRec&&CR.score?'<br><b>🏆 ¡Nuevo récord!</b>':''}</p>
+  if(CR.over){box.innerHTML=`<div class="quiz"><div class="card end"><div class="gico">${ic('clock')}</div><h2>${CR.dur?'¡Tiempo!':'¡Hecho!'}</h2><div class="score">${CR.score}</div><p style="margin:0">aciertos · ${CR.fails} fallos ${CR.newRec&&CR.score?'<br><b>🏆 ¡Nuevo récord!</b>':''}</p>
     <div class="row" style="width:100%"><button class="btn ghost" style="flex:1" id="g-menu">Menú</button><button class="btn" style="flex:1" id="g-crono">Otra vez</button></div></div></div>`;return}
   const q=CR.q,answered=q.picked!==null;
   box.innerHTML=`<div class="quiz${answered?' answered':''}"><div class="hud"><button class="exitbtn" id="g-quit">✕ Salir</button><div class="stats">${CR.dur?`<div class="stat"><b id="cr-t">${Math.max(0,Math.ceil(crLeft()/1000))}</b><small>segundos</small></div>`:''}<div class="stat"><b>${CR.score}</b><small>aciertos</small></div></div></div>
@@ -1691,7 +1807,7 @@ function nextCrono(){if(CR.pa){CR.end+=Date.now()-CR.pa;CR.pa=null}CR.q=makeQues
 // --- Supervivencia
 function startSurv(){subPush();SV={lives:3,score:0,q:makeQuestion(Object.keys(QTYPES)),over:false};renderSurv()}
 function renderSurv(){const box=$('#game');
-  if(SV.over){box.innerHTML=`<div class="quiz"><div class="card end"><div style="font-size:2.4rem">🛡️</div><h2>Fin de la partida</h2><div class="score">${SV.score}</div><p style="margin:0">aciertos seguidos${SV.newRec&&SV.score?'<br><b>🏆 ¡Nuevo récord!</b>':''}</p>
+  if(SV.over){box.innerHTML=`<div class="quiz"><div class="card end"><div class="gico">${ic('shield')}</div><h2>Fin de la partida</h2><div class="score">${SV.score}</div><p style="margin:0">aciertos seguidos${SV.newRec&&SV.score?'<br><b>🏆 ¡Nuevo récord!</b>':''}</p>
     <div class="row" style="width:100%"><button class="btn ghost" style="flex:1" id="g-menu">Menú</button><button class="btn" style="flex:1" id="g-surv">Otra vez</button></div></div></div>`;return}
   const q=SV.q,answered=q.picked!==null;
   box.innerHTML=`<div class="quiz${answered?' answered':''}"><div class="hud"><button class="exitbtn" id="g-quit">✕ Salir</button><span class="lives" aria-label="${SV.lives} vidas">${'❤️'.repeat(SV.lives)}${'🤍'.repeat(Math.max(0,3-SV.lives))}</span><div class="stat"><b>${SV.score}</b><small>aciertos</small></div></div>
@@ -1748,16 +1864,16 @@ function renderInicio(){
   const ri=rankOf(XP),R=RANKS[ri],N=RANKS[ri+1];
   const pc=N?Math.round((XP-R[0])*100/(N[0]-R[0])):100;
   const ids=WORDS.map(w=>w.id),lv=[0,0,0,0];ids.forEach(id=>lv[level(id)]++);
-  $('#rank').innerHTML=`<div class="top"><span class="ico">${R[1]}</span><div><span class="muted" style="font-size:.85rem;font-weight:700">Tu rango</span><b class="name">${R[2]}</b><span class="muted">${cap(R[3])} · ${XP} XP</span></div></div>
-    <div class="xpbar"><div style="width:${pc}%"></div></div><span class="muted" style="font-size:.85rem">${N?`Te faltan <b>${N[0]-XP} XP</b> para ${N[2]} ${N[1]}`:'¡Has llegado a lo más alto del Imperio!'}</span>
-    <div><span class="ctl-l">Vocabulario (${ids.length} palabras)</span><div class="lvstack">${lv.map((n,i)=>n?`<i style="width:${n*100/ids.length}%;background:var(--lv${i})"></i>`:'').join('')}</div>
-    <div class="lvleg">${LVNAME.map((n,i)=>`<span><i style="background:var(--lv${i})"></i>${n}: ${lv[i]}</span>`).join('')}</div></div>
-    <button class="btn ghost" id="b-prog2">📊 Mi progreso</button>`;
+  $('#rank').innerHTML=`<div class="top"><span class="ico">${ic(R[1])}</span><div><span class="muted" style="font-size:0.875rem;font-weight:700">Tu rango</span><b class="name">${R[2]}</b><span class="muted">${cap(R[3])} · ${XP} XP</span></div></div>
+    <div class="xpbar"><div style="width:${pc}%"></div></div><span class="muted" style="font-size:0.875rem">${N?`Te faltan <b>${N[0]-XP} XP</b> para ${N[2]}`:'¡Has llegado a lo más alto del Imperio!'}</span>
+    <div><span class="ctl-l">Vocabulario (${ids.length} palabras)</span><div class="lvstack">${lv.map((n,i)=>n?`<i class="lvs l${i}" style="width:${n*100/ids.length}%"></i>`:'').join('')}</div>
+    <div class="lvleg">${LVNAME.map((n,i)=>`<span><i class="lvs l${i}"></i>${n}: ${lv[i]}</span>`).join('')}</div></div>
+    <button class="btn ghost" id="b-prog2">${ic('bars')} Mi progreso</button>`;
   renderPaso();
   const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),L=LATINISMOS[n%LATINISMOS.length];
   $('#dia').innerHTML=`<span class="eyebrow">Latinismo del día</span><br><b>${L[0]}</b> — ${L[1]}.`;
   const rep=WORDS.filter(w=>level(w.id)===1).length;
-  $('#quick').innerHTML=`<a class="btn" href="#practicar" data-go="cards">🃏 ${rep?`Repasar ${rep} palabras falladas`:'Tarjetas de vocabulario'}</a><a class="btn ghost" href="#jugar">⏱️ Contrarreloj</a>`;
+  $('#quick').innerHTML=`<a class="btn" href="#practicar" data-go="cards">${ic('cards')} ${rep?`Repasar ${rep} palabras falladas`:'Tarjetas de vocabulario'}</a><a class="btn ghost" href="#jugar">${ic('clock')} Contrarreloj</a>`;
 }
 $('#v-inicio').addEventListener('click',e=>{if(e.target.closest('a[href="#aprender"]'))LOPEN=false;if(e.target.closest('#b-prog2'))openProgress();const g=e.target.closest('[data-go]');if(g){pmode='cards';PREF.deck='all';FL=null}});
 
@@ -1775,6 +1891,7 @@ curLesson=Math.min(store.get('latinum-lesson',0),LESSONS.length-1);updStats();ro
 /* ===================== VERSIÓN, AVISO Y AUTORÍA ===================== */
 const VERSION=(document.querySelector('meta[name="app-version"]')||{}).content||"dev";
 const NOVEDADES=[
+  ["1.6.0",["Iconos propios (línea y color de la casa) en lugar de emojis, también en el rango","Las lecciones forman un camino en cuatro bloques; cada una muestra si está pendiente, vista o practicada por su forma, no solo por el texto","Letra más ordenada (seis tamaños) y colores de acento más oscuros para leer mejor","Durante una ronda desaparecen las fichas de arriba y la barra de avance se ve mejor","Las tablas anchas se quedan con su primera columna fija y avisan de que se pueden desplazar","El progreso del vocabulario usa también tramas, no solo colores","En Jugar, los grupos de botones llevan su rótulo","Más espacio en la cabecera del móvil y una greca como adorno"]],
   ["1.5.0",["🧭 Camino guiado: en Inicio, «Tu siguiente paso» te dice qué lección leer y cuándo practicarla; al acabar la ronda, un botón lleva a la siguiente lección","📖 Glosario: las palabras técnicas (genitivo, desinencia, cultismo…) se tocan en la lección y explican qué significan; el glosario completo está en «Lecciones»","✓ El índice de lecciones marca cuáles has practicado"]],
   ["1.4.0",["♿ Revisada para quien lee con dificultad (dislexia): el latín se ve en letra redonda y con más espacio entre letras","🔤 Ajustes › Lectura fácil, Latín en sílabas y Botones de voz (también «🔊 Escuchar» en las lecciones)","⏱️ Contrarreloj sin castigo: fallar ya no resta tiempo, el reloj se para mientras lees la explicación y hay modo «Sin tiempo»","🃏 Parejas: 4 o 6 parejas, cartas más grandes y 2 segundos para leerlas","👀 Al responder, la pregunta ya no se encoge ni la pantalla se mueve sola","🔎 En declinar, conjugar y concordar se marca en negrita lo que cambia entre las opciones y, al fallar, ves tu respuesta junto a la correcta","💬 Pistas más útiles al fallar y, en traducción, por dónde empezar","📝 Rondas cortas de 5 o de 10, con alguna pregunta que ya sabes de vez en cuando","⚙️ En el conjugador, un tiempo cada vez (con «Todos»)"]],
   ["1.3.1",["📲 Ayuda para instalar al día con iOS 27: el botón de tres rayas dentro de la barra de la dirección"]],
@@ -1867,7 +1984,7 @@ function hablar(txt){if(!('speechSynthesis' in window)||!txt)return;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;e.stopPropagation();
   const w=b.dataset.say,el=w==='q'?b.closest('.qcard'):w==='fb'?b.closest('.feedback'):document.getElementById('lesson');
   if(el)hablar(textoVoz(el))},true);
-const setToggle=(k,t,d)=>`<div class="set-group"><h3>${t}</h3><div class="seg" role="group" aria-label="${t}"><button data-setk="${k}" data-setv="1" aria-pressed="${!!PREF[k]}">Sí</button><button data-setk="${k}" data-setv="0" aria-pressed="${!PREF[k]}">No</button></div><p class="muted" style="margin:0;font-size:.9rem">${d}</p></div>`;
+const setToggle=(k,t,d)=>`<div class="set-group"><h3>${t}</h3><div class="seg" role="group" aria-label="${t}"><button data-setk="${k}" data-setv="1" aria-pressed="${!!PREF[k]}">Sí</button><button data-setk="${k}" data-setv="0" aria-pressed="${!PREF[k]}">No</button></div><p class="muted" style="margin:0;font-size:0.875rem">${d}</p></div>`;
 
 /* ===================== AJUSTES ===================== */
 function applyLook(){const r=document.documentElement;r.dataset.fs=PREF.fs;r.dataset.lf=PREF.lf?'1':'0';r.dataset.sp=(PREF.voz!==false&&'speechSynthesis' in window)?'1':'0';
@@ -1882,7 +1999,7 @@ function openSettings(){
       <div class="seg" role="group" aria-label="Tamaño de letra">${FS.map(([k,l])=>`<button data-fsz="${k}" aria-pressed="${PREF.fs===k}">${l}</button>`).join('')}</div></div>
     <div class="set-group"><h3>Aspecto</h3>
       <div class="seg" role="group" aria-label="Aspecto">${THEMES.map(([k,l])=>`<button data-theme-set="${k}" aria-pressed="${PREF.theme===k}">${l}</button>`).join('')}</div>
-      <p class="muted" style="margin:0;font-size:.82rem">«Automático» sigue el modo claro u oscuro del móvil.</p></div>
+      <p class="muted" style="margin:0;font-size:0.875rem">«Automático» sigue el modo claro u oscuro del móvil.</p></div>
     ${setToggle('lf','Lectura fácil','Más espacio entre letras, palabras y líneas, y párrafos más estrechos.')}
     ${setToggle('syl','Latín en sílabas','Separa con puntos las palabras latinas grandes (ró·sa). Marca el acento solo cuando se deduce con seguridad.')}
     ${setToggle('voz','Botones de voz','Lee en español las preguntas y explicaciones (voz del móvil). Las palabras latinas se leen con sonidos del castellano adaptados a la pronunciación clásica: es una ayuda, no un modelo exacto.')}
@@ -1891,12 +2008,12 @@ function openSettings(){
     <div class="set-group"><h3>Acerca de</h3>
       <div class="about"><img src="icon-192.png" alt="" width="48" height="48"><div><b>Latinum · Latín 4º ESO</b><br><span class="muted">Versión ${VERSION}</span></div></div>
       <p style="margin:0">Creada por <b>Adela Moreno Vega</b> y <b>Carlos Moreno Otto</b>.</p>
-      <p class="muted" style="margin:0;font-size:.82rem">© ${new Date().getFullYear()} ${AUTORES}. Todos los derechos reservados. Uso personal y educativo gratuito.</p></div>
+      <p class="muted" style="margin:0;font-size:0.875rem">© ${new Date().getFullYear()} ${AUTORES}. Todos los derechos reservados. Uso personal y educativo gratuito.</p></div>
     <div class="set-group"><h3>Aviso</h3><div class="disclaimer">${DISCLAIMER}</div></div>
     <div class="set-group"><h3>Versión</h3>
       <p style="margin:0">Latinum · <b>versión ${VERSION}</b></p>
       <div class="row"><button class="btn ghost" id="set-upd">🔄 Buscar actualizaciones</button><button class="btn ghost" id="set-nov">Ver novedades</button></div>
-      <p class="muted" id="upd-msg" role="status" style="margin:0;font-size:.82rem">La app lo comprueba sola cada vez que la abres o vuelves a ella.</p></div>
+      <p class="muted" id="upd-msg" role="status" style="margin:0;font-size:0.875rem">La app lo comprueba sola cada vez que la abres o vuelves a ella.</p></div>
     <div class="sheet-nav"><button class="btn block" data-close="btn">Cerrar</button></div>`,'Ajustes');
 }
 $('#gear').addEventListener('click',openSettings);
@@ -1925,16 +2042,16 @@ function openProgress(){
   const r=REC(),vistas=LESSONS.filter(l=>SEEN[l.id]).length;
   const ids=WORDS.map(w=>w.id),lv=[0,0,0,0];ids.forEach(id=>lv[level(id)]++);
   const R=RANKS[rankOf(XP)];
-  openSheet(`<h2>📊 Tu progreso</h2>
-    <p style="margin:0">${R[1]} <b>${R[2]}</b> · ${XP} XP</p>
-    <p class="muted" style="margin:4px 0 0">Lecciones vistas: <b>${vistas} de ${LESSONS.length}</b> · Récords: ⏱️ ${r['crono-all']??'—'} · 🛡️ ${r.surv??'—'}</p>
-    <div class="set-group"><h3>Vocabulario</h3><div class="lvstack">${lv.map((n,i)=>n?`<i style="width:${n*100/ids.length}%;background:var(--lv${i})"></i>`:'').join('')}</div>
-      <div class="lvleg">${LVNAME.map((n,i)=>`<span><i style="background:var(--lv${i})"></i>${n}: ${lv[i]}</span>`).join('')}</div>
-      <p class="muted" style="margin:0;font-size:.82rem">Una palabra está «dominada» cuando la aciertas 3 veces seguidas.</p></div>
+  openSheet(`<h2>${ic('bars')} Tu progreso</h2>
+    <p style="margin:0">${ic(R[1])} <b>${R[2]}</b> · ${XP} XP</p>
+    <p class="muted" style="margin:4px 0 0">Lecciones vistas: <b>${vistas} de ${LESSONS.length}</b> · Récords: ${ic('clock')} ${r['crono-all']??'—'} · ${ic('shield')} ${r.surv??'—'}</p>
+    <div class="set-group"><h3>Vocabulario</h3><div class="lvstack">${lv.map((n,i)=>n?`<i class="lvs l${i}" style="width:${n*100/ids.length}%"></i>`:'').join('')}</div>
+      <div class="lvleg">${LVNAME.map((n,i)=>`<span><i class="lvs l${i}"></i>${n}: ${lv[i]}</span>`).join('')}</div>
+      <p class="muted" style="margin:0;font-size:0.875rem">Una palabra está «dominada» cuando la aciertas 3 veces seguidas.</p></div>
     <div class="set-group"><h3>Por tipo de pregunta</h3>
     ${Object.keys(QTYPES).map(k=>{const p=PROG[k]||{ok:0,tot:0},pc=p.tot?Math.round(p.ok*100/p.tot):0;
       return `<div class="progrow"><b>${QTYPES[k]}</b><span class="muted">${p.tot?`${p.ok}/${p.tot} · ${pc}%`:'sin empezar'}</span><div class="bar"><i style="width:${pc}%;background:${pc>=80?'var(--ok)':pc>=50?'var(--gold)':'var(--bad)'}"></i></div></div>`}).join('')}</div>
-    <p class="muted" style="font-size:.82rem;margin:6px 0 0">Por debajo del 50 % (en rojo) conviene repasar la lección.</p>
+    <p class="muted" style="font-size:0.875rem;margin:6px 0 0">Por debajo del 50 % (en rojo) conviene repasar la lección.</p>
     <button class="btn ghost" id="rs" style="margin-top:12px">Borrar mi progreso</button>
     <div class="confirm" id="rs-box" hidden><span style="flex:1;min-width:180px">¿Borrar todo tu progreso, tu rango y tus récords? No se puede deshacer.</span><button class="btn ghost" id="rs-no">Cancelar</button><button class="btn acc" id="rs-yes">Borrar</button></div>
     <div class="sheet-nav"><button class="btn block" data-close="btn">Cerrar</button></div>`,'Tu progreso');
@@ -1978,7 +2095,7 @@ function openInstall(){
       <li><span>Listo: el icono <b>Latinum</b> aparecerá en tu pantalla de inicio. Ábrela siempre desde ahí.</span></li>`;
     if(maj&&(maj<16||(maj===16&&min<4))&&IOS_OTHER){
       body=ver+`<p style="margin:12px 0 0">En esta versión de iOS solo se puede instalar desde <b>Safari</b>:</p>
-        <ol class="steps"><li><span>Copia el enlace y ábrelo en <b>Safari</b>. <button class="btn ghost" id="inst-copy" style="margin-top:6px;padding:8px 12px;font-size:.85rem">Copiar enlace</button></span></li>
+        <ol class="steps"><li><span>Copia el enlace y ábrelo en <b>Safari</b>. <button class="btn ghost" id="inst-copy" style="margin-top:6px;padding:8px 12px;font-size:0.875rem">Copiar enlace</button></span></li>
         <li><span>Toca el botón <b>Compartir</b> ${SHARE_SVG} de la barra de abajo.</span></li>
         <li><span>Elige <b>«Añadir a pantalla de inicio»</b> ${PLUS_SVG}.</span></li>${end}</ol>`;
     }else if(IOS_OTHER){
@@ -2004,9 +2121,9 @@ function openInstall(){
     body=`<p style="margin:12px 0 0">Está pensada sobre todo para el móvil: abre este mismo enlace en el teléfono y sigue los pasos que salen allí.</p>
       <ol class="steps"><li><span>En el ordenador también se puede instalar con Chrome o Edge: busca el icono de instalar ${PLUS_SVG} a la derecha de la barra de direcciones.</span></li></ol>`;
   }
-  openSheet(`<div class="about"><img src="icon-192.png" alt="" width="56" height="56"><div><h2 style="margin:0">Instalar la app</h2><span class="muted" style="font-size:.82rem">Gratis, sin tienda y sin registrarse</span></div></div>
+  openSheet(`<div class="about"><img src="icon-192.png" alt="" width="56" height="56"><div><h2 style="margin:0">Instalar la app</h2><span class="muted" style="font-size:0.875rem">Gratis, sin tienda y sin registrarse</span></div></div>
     ${body}
-    <p class="muted" style="font-size:.82rem;margin:12px 0 0">Una vez instalada se abre a pantalla completa, funciona sin conexión y se actualiza sola.</p>
+    <p class="muted" style="font-size:0.875rem;margin:12px 0 0">Una vez instalada se abre a pantalla completa, funciona sin conexión y se actualiza sola.</p>
     <div class="sheet-nav">${deferredPrompt?`<button class="btn" id="inst-now">Instalar ahora</button>`:''}<button class="btn ${deferredPrompt?'ghost':'block'}" data-close="btn">Entendido</button></div>`,'Instalar en el móvil');
 }
 if(/[?&]instalar\b/.test(location.search)&&!isStandalone()){history.replaceState(null,'',location.pathname+location.hash);setTimeout(openInstall,400)}
