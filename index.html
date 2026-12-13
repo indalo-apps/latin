@@ -9,7 +9,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.8.0">
+<meta name="app-version" content="1.9.0">
 <meta name="theme-color" content="#6e1f1b">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
@@ -596,7 +596,9 @@ function declineNoun(n){
     else { sg=[N,N,s+'um',s+'us',s+'ui',s+'u']; pl=[s+'us',s+'us',s+'us',s+'uum',s+'ibus',s+'ibus']; }
   }
   else { sg=[N,N,s+'em',s+'ei',s+'ei',s+'e']; pl=[s+'es',s+'es',s+'es',s+'erum',s+'ebus',s+'ebus']; }
-  const r={sg:{},pl:{}}; CASOS.forEach((c,i)=>{r.sg[c]=sg[i]; r.pl[c]=pl[i];}); return r;
+  const r={sg:{},pl:{}}; CASOS.forEach((c,i)=>{r.sg[c]=sg[i]; r.pl[c]=pl[i];});
+  if(n.irr) for(const nu in n.irr) Object.assign(r[nu], n.irr[nu]);
+  return r;
 }
 function nounAnalyses(n, form){
   const t=declineNoun(n), out=[];
@@ -862,7 +864,30 @@ const NOUNS_ALL = [
   {la:'impetus',gen:'impetus',g:'m',d:4,es:'ataque, impulso'}
 ];
 // Sustantivos con plural habitual (para no preguntar plurales raros)
-const SOLO_SG = new Set(['spes','fides','pax','gloria','pecunia','senatus','metus','caelum','ius','vita','patria','luna','facies','aqua','lux','sol','mors','adventus','impetus']);
+// 1.9: palabras que solo salen en el nivel «Examen 1ª evaluación» (domus como en clase: 2ª declinación, femenino)
+const NOUNS_EX = [
+  {la:'audacia',gen:'audaciae',g:'f',d:1,es:'audacia'},
+  {la:'alimentum',gen:'alimenti',g:'n',d:2,es:'alimento'},
+  {la:'circus',gen:'circi',g:'m',d:2,es:'círculo, circo'},
+  {la:'domus',gen:'domi',g:'f',d:2,es:'casa'},
+  {la:'Diana',gen:'Dianae',g:'f',d:1,es:'Diana'},
+  {la:'Minerva',gen:'Minervae',g:'f',d:1,es:'Minerva'},
+  {la:'dea',gen:'deae',g:'f',d:1,es:'diosa',irr:{pl:{dat:'deabus',abl:'deabus'}}},
+  {la:'littera',gen:'litterae',g:'f',d:1,es:'letra; en plural, carta'}
+];
+const ADJS_EX = [
+  {m:'fidus',f:'fida',n:'fidum',cl:1,es:'fiel'},
+  {m:'caecus',f:'caeca',n:'caecum',cl:1,es:'ciego'}
+];
+const VERBS_EX = [
+  {pp:['faveo','favere','favi','fautum'],c:2,es:'favorecer',noPas:1}
+];
+const EXAMEN1 = {
+  n:['ancilla','audacia','alimentum','circus','ager','puella','poeta','magister','bellum','filius','forum','insula','domus','Diana','luna','silva','dea','dominus','littera','liber','puer','Minerva'],
+  a:['bonus','fidus','clarus','longus','novus','pulcher','parvus','caecus'],
+  v:['sum','amo','pugno','do','moneo','habeo','faveo','lego','rego','mitto','vinco','relinquo','capio','audio']
+};
+const SOLO_SG = new Set(['Diana','Minerva','audacia','spes','fides','pax','gloria','pecunia','senatus','metus','caelum','ius','vita','patria','luna','facies','aqua','lux','sol','mors','adventus','impetus']);
 
 const ADJS_ALL = [
   {m:'bonus',f:'bona',n:'bonum',cl:1,es:'bueno'},
@@ -990,6 +1015,11 @@ const CASE_FUNC = [
 ];
 
 const SENTENCES_ALL = [
+  {la:'Filius magistrum audit.',ok:'El hijo escucha al maestro.',no:['El maestro escucha al hijo.','Los hijos escuchan al maestro.','El hijo escuchaba al maestro.']},
+  {la:'Diana lunae et silvarum dea est.',ok:'Diana es la diosa de la luna y de los bosques.',no:['Diana es la diosa de las lunas y del bosque.','La luna y los bosques son de la diosa Diana.','Diana era la diosa de la luna y de los bosques.']},
+  {la:'Dominus litteras mittit.',ok:'El señor envía una carta.',no:['Los señores envían una carta.','El señor enviaba una carta.','La carta envía al señor.']},
+  {la:'Magister libros pueris et puellis dat.',ok:'El maestro da libros a los niños y a las niñas.',no:['Los niños y las niñas dan libros al maestro.','El maestro da un libro a los niños y a las niñas.','El maestro daba libros a los niños y a las niñas.']},
+  {la:'Minerva et Diana deae sunt.',ok:'Minerva y Diana son diosas.',no:['Minerva y Diana eran diosas.','Minerva es la diosa de Diana.','Minerva y Diana serán diosas.']},
   {la:'Puella rosam portat.',ok:'La niña lleva una rosa.',no:['Las niñas llevan rosas.','La rosa lleva a la niña.','La niña llevaba una rosa.']},
   {la:'Agricola in agro laborat.',ok:'El agricultor trabaja en el campo.',no:['Los agricultores trabajan en el campo.','El agricultor trabajaba en el campo.','El agricultor va hacia el campo.']},
   {la:'Nautae insulam vident.',ok:'Los marineros ven la isla.',no:['El marinero ve la isla.','La isla ve a los marineros.','Los marineros vieron las islas.']},
@@ -1068,6 +1098,25 @@ const ETYM = [
   {la:'operam',pat:'obra',cult:'ópera',r:['son']},
   {la:'scholam',q:'schŏlam',pat:'escuela',cult:'escolar',r:['es','ue']},
   {la:'delicatum',pat:'delgado',cult:'delicado',r:['son']}
+];
+
+// 1.9: cultismos y su étimo (repaso de la 1ª evaluación)
+const CULT = [
+  {la:'flamma',es:'llama',c:['inflamable','flamígero']},
+  {la:'magister',es:'maestro',c:['magistratura','magisterio']},
+  {la:'forma',es:'forma, figura',c:['deformar','formal']},
+  {la:'oculus',es:'ojo',c:['oculista','ocular']},
+  {la:'via',es:'camino',c:['desviarse','viaducto']},
+  {la:'somnus',es:'sueño',c:['insomnio','somnífero']},
+  {la:'nauta',es:'marinero',c:['aeronauta','náutico']},
+  {la:'rosa',es:'rosa',c:['rosáceo','rosal']},
+  {la:'lacrima',es:'lágrima',c:['lacrimógeno','lacrimal']},
+  {la:'aqua',es:'agua',c:['acueducto','acuático']},
+  {la:'digitus',es:'dedo',c:['digital','dígito']},
+  {la:'annus',es:'año',c:['anual','aniversario']},
+  {la:'ager',es:'campo',c:['agrícola','agrario']},
+  {la:'fumus',es:'humo',c:['fumigar','fumífero']},
+  {la:'dominus',es:'dueño, señor',c:['dominio','dominical']}
 ];
 
 const LATINISMOS = [
@@ -1374,6 +1423,7 @@ const LESSONS_ALL=[
   <p><b>1ª declinación</b> (genitivo en <b>-ae</b>): casi todos los sustantivos son <b>femeninos</b>, salvo algunos que designan oficios de hombres: <i>agricola, nauta, poeta</i> (masculinos).</p>
   <p><b>2ª declinación</b> (genitivo en <b>-i</b>): los acabados en <b>-us</b> y <b>-er</b> son masculinos; los acabados en <b>-um</b>, <b>neutros</b>.</p>
   ${modelsTable(['rosa','dominus','puer','templum'])}
+  ${NV===4?`<div class="box warn"><b>Para el examen:</b> <i>domus, domi</i> la declináis por la 2ª, pero es <b>femenino</b>: <i>domus parva</i> «la casa pequeña». <i>Poeta, poetae</i> es de la 1ª y <b>masculino</b>: <i>poeta caecus</i> «el poeta ciego». <i>Dea</i> hace el dativo y ablativo plural en <i>deabus</i> (para no confundirlo con <i>deis</i>, de <i>deus</i>).</div>`:''}
   <div class="box key"><b>Regla del neutro</b> (vale para todas las declinaciones): el nominativo, el vocativo y el acusativo son iguales, y en plural acaban en <b>-a</b>.</div>
   <div class="box warn"><b>¡Ojo!</b> Solo los masculinos en <b>-us</b> tienen vocativo en <b>-e</b> (<i>domine</i>). En <i>ager, magister, liber</i> el tema pierde la <i>e</i> (<i>agri, magistri, libri</i>), pero <i>puer</i> la conserva (<i>pueri</i>): hay que aprender el genitivo. Los nombres en <b>-ius</b> (<i>filius, Vergilius</i>) hacen el vocativo en <b>-i</b>: <i>fili</i>.</div>
   <h3>Declina cualquier palabra</h3>
@@ -1400,7 +1450,7 @@ const LESSONS_ALL=[
  {id:'adj',ico:'feather',t:'Adjetivos',qt:['conc','grad'],html:()=>`
   <h2>Adjetivos</h2>
   <p>El adjetivo <b>concuerda</b> con el sustantivo en <b>género, número y caso</b>, pero <b>no tiene por qué tener la misma terminación</b>: <i>agricola bonus</i> (el buen agricultor), porque <i>agricola</i> es masculino.</p>
-  <div class="box key"><b>1ª clase</b> (2ª-1ª-2ª declinación): <i>bonus, bona, bonum</i> · <i>liber, libera, liberum</i> · <i>pulcher, pulchra, pulchrum</i>.${NV>1?`<br>
+  <div class="box key"><b>1ª clase</b> (2ª-1ª-2ª declinación): <i>bonus, bona, bonum</i> · <i>liber, libera, liberum</i> · <i>pulcher, pulchra, pulchrum</i>.${PERF()?`<br>
   <b>2ª clase</b> (3ª declinación, temas en -i): de tres terminaciones (<i>acer, acris, acre</i>), de dos (<i>fortis, forte</i>) o de una (<i>felix, felicis</i>).`:''}</div>
   ${NV===3?`<h3>Grados del adjetivo</h3>
   <div class="tablewrap"><table><tr><th>Positivo</th><th>Comparativo</th><th>Superlativo</th></tr>
@@ -1426,6 +1476,7 @@ const LESSONS_ALL=[
  {id:'verbo',ico:'cycle',t:'El verbo',qt:['conj','aver','enun'],html:()=>`
   <h2>El verbo</h2>
   <h3>El enunciado</h3>
+  ${NV===4?`<div class="box key"><b>Para el examen</b> ves el verbo <i>sum</i> (presente e imperfecto, y también futuro: <i>ero, eris…</i>) y reconoces las cinco conjugaciones: 1ª <i>amo, amāre</i> · 2ª <i>moneo, monēre</i> · 3ª <i>lego, legĕre</i> · 3ª mixta <i>capio, capĕre</i> · 4ª <i>audio, audīre</i>. Las formas se analizan en presente, imperfecto y futuro de activa.</div>`:''}
   ${NV===1?`<div class="box key"><b>En el nivel básico</b> ves el verbo <i>sum</i> y la 1ª y 2ª conjugación en presente, pretérito imperfecto y futuro, en voz activa.</div>`:''}
   <p>Los verbos aparecen en el diccionario con <b>cuatro formas</b>: <i>amo, amare, amavi, amatum</i> = 1ª sg. del presente · infinitivo · 1ª sg. del perfecto · supino.</p>
   <div class="tablewrap"><table><tr><th>Conjugación</th><th>Infinitivo</th><th>Ejemplo</th></tr>
@@ -1434,21 +1485,21 @@ const LESSONS_ALL=[
    ${NV>1?`<tr><td>3ª</td><td>-ĕre (e breve)</td><td>rego, regere, rexi, rectum</td></tr>
    <tr><td>3ª mixta</td><td>-ĕre, pero 1ª pers. en <b>-io</b></td><td>capio, capere, cepi, captum</td></tr>
    <tr><td>4ª</td><td>-īre</td><td>audio, audire, audivi, auditum</td></tr>`:''}</table></div>
-  <div class="box key"><b>${NV>1?'Dos temas':'El tema de presente'}:</b><ul><li><b>Tema de presente</b> (del infinitivo): presente, pretérito imperfecto y futuro imperfecto.</li>${NV>1?`<li><b>Tema de perfecto</b> (de la 3ª forma, quitando <i>-i</i>: <i>amav-</i>): pretérito perfecto, pluscuamperfecto y futuro perfecto.</li>`:''}</ul></div>
-  <div class="tablewrap"><table><tr><th><span class="sr">Tipo</span></th><th>Activa</th>${PAS?'<th>Pasiva</th>':''}${NV>1?'<th>Perfecto</th>':''}</tr>
-   <tr><th>Desinencias</th><td>-o/-m, -s, -t, -mus, -tis, -nt</td>${PAS?'<td>-or/-r, -ris, -tur, -mur, -mini, -ntur</td>':''}${NV>1?'<td>-i, -isti, -it, -imus, -istis, -erunt</td>':''}</tr></table></div>
+  <div class="box key"><b>${PERF()?'Dos temas':'El tema de presente'}:</b><ul><li><b>Tema de presente</b> (del infinitivo): presente, pretérito imperfecto y futuro imperfecto.</li>${PERF()?`<li><b>Tema de perfecto</b> (de la 3ª forma, quitando <i>-i</i>: <i>amav-</i>): pretérito perfecto, pluscuamperfecto y futuro perfecto.</li>`:''}</ul></div>
+  <div class="tablewrap"><table><tr><th><span class="sr">Tipo</span></th><th>Activa</th>${PAS?'<th>Pasiva</th>':''}${PERF()?'<th>Perfecto</th>':''}</tr>
+   <tr><th>Desinencias</th><td>-o/-m, -s, -t, -mus, -tis, -nt</td>${PAS?'<td>-or/-r, -ris, -tur, -mur, -mini, -ntur</td>':''}${PERF()?'<td>-i, -isti, -it, -imus, -istis, -erunt</td>':''}</tr></table></div>
   <div class="box tip"><b>Pistas para reconocer el tiempo:</b><ul>
    <li><b>-ba-</b> → pretérito imperfecto (<i>ama<b>ba</b>m</i>, «amaba»).</li>
    <li><b>-b-</b> en 1ª y 2ª (<i>ama<b>bo</b></i>)${NV>1?` · <b>-a-/-e-</b> en 3ª y 4ª (<i>reg<b>a</b>m, reg<b>e</b>s</i>)`:''} → futuro («amaré»).</li>
-   ${NV>1?`<li>Tema de perfecto + <b>-era-</b> → pluscuamperfecto («había amado») · + <b>-er-/-eri-</b> → futuro perfecto («habré amado»).</li>`:''}
+   ${PERF()?`<li>Tema de perfecto + <b>-era-</b> → pluscuamperfecto («había amado») · + <b>-er-/-eri-</b> → futuro perfecto («habré amado»).</li>`:''}
    ${PAS?`<li>Pasiva de perfecto: participio + <i>sum</i>: <i>amatus est</i> «fue amado».</li>`:''}</ul></div>
   <div class="grid2"><div class="tablewrap" style="margin:0"><table><tr><th>Activa</th><th>Se traduce</th></tr>
    <tr><td>amo</td><td>amo</td></tr><tr><td>amabam</td><td>amaba</td></tr><tr><td>amabo</td><td>amaré</td></tr>
-   ${NV>1?`<tr><td>amavi</td><td>amé, he amado</td></tr><tr><td>amaveram</td><td>había amado</td></tr><tr><td>amavero</td><td>habré amado</td></tr>`:''}</table></div>
+   ${PERF()?`<tr><td>amavi</td><td>amé, he amado</td></tr><tr><td>amaveram</td><td>había amado</td></tr><tr><td>amavero</td><td>habré amado</td></tr>`:''}</table></div>
    ${PAS?`<div class="tablewrap" style="margin:0"><table><tr><th>Pasiva</th><th>Se traduce</th></tr>
    <tr><td>amor</td><td>soy amado</td></tr><tr><td>amabar</td><td>era amado</td></tr><tr><td>amabor</td><td>seré amado</td></tr>
    <tr><td>amatus sum</td><td>fui amado</td></tr><tr><td>amatus eram</td><td>había sido amado</td></tr><tr><td>amatus ero</td><td>habré sido amado</td></tr></table></div>`:''}</div>
-  ${NV>1?`<div class="box key"><b>Infinitivos y participio.</b> Presente activo: <i>amare</i> (la 2ª forma) · perfecto activo: <i>amavisse</i> · presente pasivo: <i>amari</i> (en la 3ª, <i>regi</i>). El participio de perfecto sale del supino y se declina como <i>bonus</i>: <i>amatus, -a, -um</i> «amado».</div>
+  ${PERF()?`<div class="box key"><b>Infinitivos y participio.</b> Presente activo: <i>amare</i> (la 2ª forma) · perfecto activo: <i>amavisse</i> · presente pasivo: <i>amari</i> (en la 3ª, <i>regi</i>). El participio de perfecto sale del supino y se declina como <i>bonus</i>: <i>amatus, -a, -um</i> «amado».</div>
   <div class="box tip"><b>Imperativo</b> (órdenes): singular = tema de presente, <i>ama!, mone!, rege!, audi!</i>; plural con <b>-te</b>: <i>amate, monete, regite, audite</i>. Irregulares: <i>dic, duc, fac, fer</i>.</div>`:''}
   ${PAS?`<div class="box warn"><b>¡Ojo con <i>facio</i>!</b> No tiene pasiva propia: usa <i>fio, fieri, factus sum</i> «ser hecho, hacerse, ocurrir». Por eso el conjugador solo le muestra la activa.</div>`:''}
   ${NV===3?`<div class="box tip"><b>Verbos deponentes:</b> tienen forma pasiva pero significado activo: <i>hortor, hortari, hortatus sum</i> «animar» · <i>loquor, loqui, locutus sum</i> «hablar» · <i>sequor, sequi, secutus sum</i> «seguir» · <i>utor, uti, usus sum</i> «usar» (con ablativo). <i>Hortatur</i> significa «anima», no «es animado».</div>`:''}
@@ -1468,19 +1519,22 @@ const LESSONS_ALL=[
    <li><b>¿Adónde?</b> (quo) → <i>ad / in</i> + acusativo: <i>in urbem</i> «a la ciudad».</li>
    <li><b>¿De dónde?</b> (unde) → <i>a/ab, e/ex, de</i> + ablativo: <i>ex urbe</i> «desde la ciudad».</li>
    <li><b>¿Por dónde?</b> (qua) → <i>per</i> + acusativo: <i>per viam</i> «por el camino».</li></ul></div>
-  ${NV>1?`<div class="box key"><b>Con nombres de ciudad y <i>domus</i> no se usa preposición:</b><ul><li><b>¿Dónde?</b> → locativo: <i>Romae</i> «en Roma» · <i>domi</i> «en casa» · <i>Athenis</i> «en Atenas»</li><li><b>¿Adónde?</b> → acusativo: <i>Romam</i> «a Roma» · <i>domum</i> «a casa»</li><li><b>¿De dónde?</b> → ablativo: <i>Roma</i> «desde Roma» · <i>domo</i> «de casa»</li></ul>En la 1ª y 2ª declinación del singular el locativo se parece al genitivo (<i>Romae</i>); en plural y en la 3ª, al ablativo (<i>Athenis</i>, <i>Carthagine</i>).</div>`:''}
+  ${PERF()?`<div class="box key"><b>Con nombres de ciudad y <i>domus</i> no se usa preposición:</b><ul><li><b>¿Dónde?</b> → locativo: <i>Romae</i> «en Roma» · <i>domi</i> «en casa» · <i>Athenis</i> «en Atenas»</li><li><b>¿Adónde?</b> → acusativo: <i>Romam</i> «a Roma» · <i>domum</i> «a casa»</li><li><b>¿De dónde?</b> → ablativo: <i>Roma</i> «desde Roma» · <i>domo</i> «de casa»</li></ul>En la 1ª y 2ª declinación del singular el locativo se parece al genitivo (<i>Romae</i>); en plural y en la 3ª, al ablativo (<i>Athenis</i>, <i>Carthagine</i>).</div>`:''}
   ${PAS?`<div class="box tip"><b>Complemento agente:</b> en las oraciones pasivas, <i>a/ab</i> + ablativo: <i>urbs <b>a militibus</b> defenditur</i> «la ciudad es defendida <b>por los soldados</b>».</div>`:''}`},
- {id:'etim',ico:'sprout',t:'Del latín al castellano',qt:['etim'],html:()=>`
+ {id:'etim',ico:'sprout',t:'Del latín al castellano',qt:['etim','cult'],html:()=>`
   <h2>Del latín al castellano</h2>
   <p>Las palabras castellanas que vienen del latín pueden ser:</p>
   <div class="box key"><ul><li><b>Patrimoniales:</b> han estado siempre en la lengua y han sufrido todos los cambios fonéticos: <i>oculum</i> → <b>ojo</b>.</li>
    <li><b>Cultismos:</b> se tomaron más tarde del latín escrito, casi sin cambios: <i>oculum</i> → <b>ocular</b>.</li>
    <li><b>Dobletes:</b> parejas patrimonial + cultismo de la misma palabra: <b>llama / flama</b>, <b>derecho / directo</b>.</li></ul></div>
-  <p>Las palabras castellanas vienen casi siempre del <b>acusativo</b> latino, que pierde la <b>-m final</b>: <i>rosam</i> → rosa, <i>noctem</i> → noche.</p>
+  <h3>Cultismos y su palabra latina</h3>
+  <p>Para encontrar de dónde viene un cultismo, busca la raíz latina dentro de la palabra: <i>in-<b>flam</b>-able</i> → <i>flamma</i>; <i>in-<b>somn</b>-io</i> → <i>somnus</i>.</p>
+  <div class="tablewrap"><table><tr><th>Latín</th><th>Significa</th><th>Cultismos</th></tr>${CULT.map(e=>`<tr><td><i>${e.la}</i></td><td>${e.es}</td><td>${e.c.join(', ')}</td></tr>`).join('')}</table></div>
+  ${NV===4?'':`<p>Las palabras castellanas vienen casi siempre del <b>acusativo</b> latino, que pierde la <b>-m final</b>: <i>rosam</i> → rosa, <i>noctem</i> → noche.</p>
   <h3>Principales cambios fonéticos</h3>
   <div class="tablewrap"><table><tr><th>Cambio</th><th>Ejemplos</th></tr>${Object.entries(RULES).map(([k,r])=>`<tr><td class="l"><b>${r}</b></td><td class="l">${ETYM.filter(e=>e.r[0]===k).slice(0,3).map(e=>`<i>${e.q||e.la}</i> → ${e.pat}`).join(' · ')}</td></tr>`).join('')}</table></div>
   <h3>Patrimoniales y cultismos</h3>
-  <div class="tablewrap"><table><tr><th>Latín</th><th>Patrimonial</th><th>Cultismo</th></tr>${ETYM.map(e=>`<tr><td><i>${e.q||e.la}</i></td><td>${e.pat}</td><td>${e.cult}</td></tr>`).join('')}</table></div>`},
+  <div class="tablewrap"><table><tr><th>Latín</th><th>Patrimonial</th><th>Cultismo</th></tr>${ETYM.map(e=>`<tr><td><i>${e.q||e.la}</i></td><td>${e.pat}</td><td>${e.cult}</td></tr>`).join('')}</table></div>`}`},
  {id:'latin',ico:'bubble',t:'Latinismos',qt:['latn'],html:()=>`
   <h2>Latinismos</h2>
   <p>Son palabras y expresiones latinas que usamos hoy tal cual, sobre todo en el lenguaje culto, jurídico y periodístico. La RAE recomienda escribirlas en cursiva y sin comillas.</p>
@@ -1592,7 +1646,7 @@ function drawVerb(){const v=VERBS.find(x=>x.pp[0]===$('#sel-v').value);if(!v)ret
   if(!PAS)curVoz='act';if(curTm!=='all'&&!TENS.includes(curTm))curTm='pres';
   const tv=conjLv(v)[curVoz],tms=tv?TORDER.filter(k=>tv[k]):[];
   const chips=tv?`<div class="chips" role="group" aria-label="Tiempo verbal">${tms.map(k=>`<button class="chip" data-tm="${k}" aria-pressed="${curTm===k}">${TIEMPOS[k]}</button>`).join('')}<button class="chip" data-tm="all" aria-pressed="${curTm==='all'}">Todos</button></div>`:'';
-  $('#tbl-v').innerHTML=chips+verbTables(v,curVoz,null,curTm)+`<p class="muted" style="margin:0">Infinitivo${NV>1?'s: presente activo':':'} <b>${inf.presAct}</b>${NV>1?` · perfecto activo <b>${inf.perfAct}</b>`:''}${PAS&&inf.presPas?` · presente pasivo <b>${inf.presPas}</b>`:''}.</p>`}
+  $('#tbl-v').innerHTML=chips+verbTables(v,curVoz,null,curTm)+`<p class="muted" style="margin:0">Infinitivo${PERF()?'s: presente activo':':'} <b>${inf.presAct}</b>${PERF()?` · perfecto activo <b>${inf.perfAct}</b>`:''}${PAS&&inf.presPas?` · presente pasivo <b>${inf.presPas}</b>`:''}.</p>`}
 $('#subnav').addEventListener('click',e=>{const b=e.target.closest('[data-les]');if(b){showLesson(+b.dataset.les);SC.scrollTop=0}});
 $('#lesson').addEventListener('click',e=>{const t=e.target;let b;
   if(t.closest('#les-index')){if(history.state&&history.state.les){skipPop=true;history.back()}closeLesson();return}
@@ -1608,11 +1662,11 @@ $('#lesson').addEventListener('change',e=>{const s=e.target;if(!s.dataset.tbl)re
 
 /* ===================== GENERADOR DE PREGUNTAS ===================== */
 const QTYPES={anfr:'Analizar frases',grad:'Grado del adjetivo',decl:'Declinar',anal:'Analizar sustantivos',conc:'Concordancia',enun:'Enunciados',pron:'Pronombres',conj:'Conjugar',aver:'Analizar verbos',
-  voc:'Vocabulario',etim:'Del latín al castellano',latn:'Latinismos',casos:'Casos y preposiciones',trad:'Traducción',mito:'Mitología',hist:'Historia y cultura'};
+  voc:'Vocabulario',etim:'Del latín al castellano',cult:'Cultismos',latn:'Latinismos',casos:'Casos y preposiciones',trad:'Traducción',mito:'Mitología',hist:'Historia y cultura'};
 const LUG=[['en Roma','Romae',['Romam','Roma','ex Romam']],['a Roma','Romam',['Romae','Roma','ex Romam']],['desde Roma','Roma',['Romae','Romam','in Roma']],
   ['en casa','domi',['domum','domo','in domum']],['a casa','domum',['domi','domo','in domi']],['desde casa','domo',['domi','domum','domus']],
   ['en Atenas','Athenis',['Athenas','Athenae','in Athenas']],['a Atenas','Athenas',['Athenis','Athenae','in Athenis']]];
-const QGROUPS=[['Sustantivos y adjetivos',['decl','anal','conc','enun','pron','grad']],['Verbos',['conj','aver']],['Léxico',['voc','etim','latn']],['Sintaxis',['casos','trad','anfr']],['Cultura',['mito','hist']]];
+const QGROUPS=[['Sustantivos y adjetivos',['decl','anal','conc','enun','pron','grad']],['Verbos',['conj','aver']],['Léxico',['voc','etim','cult','latn']],['Sintaxis',['casos','trad','anfr']],['Cultura',['mito','hist']]];
 function pickOthers(answer,cands,n,prefer){
   const out=[],seen=new Set([answer]);
   const add=list=>{for(const c of shuffle(list)){if(out.length>=n)break;if(c!=null&&!seen.has(c)){seen.add(c);out.push(c)}}};
@@ -1676,7 +1730,7 @@ const GEN={
   const ans=ta[n.g][nu][c];
   const all=['m','f','n'].flatMap(g=>['sg','pl'].flatMap(x=>CASOS.map(cc=>ta[g][x][cc])));
   const prefer=['m','f','n'].filter(g=>g!==n.g).map(g=>ta[g][nu][c]).concat(NCASES.map(cc=>ta[n.g][nu][cc]));
-  const trampa=n.d===1&&n.g==='m'?` ¡Ojo! <i>${n.la}</i> acaba en <i>-a</i> pero es masculino.`:'';
+  const trampa=n.d===1&&n.g==='m'?` ¡Ojo! <i>${n.la}</i> acaba en <i>-a</i> pero es masculino.`:n.d===2&&n.g==='f'?` ¡Ojo! <i>${n.la}</i> acaba en <i>-us</i> pero es femenino.`:'';
   return mkQ({t:'conc',id:nounId(n),correct:`${tn[nu][c]} ${ans}`,others:pickOthers(ans,all,3,prefer).map(x=>`${tn[nu][c]} ${x}`),
    show:`<div class="lat-big">${tn[nu][c]} + <span class="muted">?</span></div><div class="muted"><i>${n.la}, ${n.gen}</i> (${GEN_NOMBRE[n.g]}) + <i>${enunciadoAdj(a)}</i> «${a.es}»</div>`,
    prompt:`El sustantivo está en <b>${CASO_NOMBRE[c].toLowerCase()} ${NUM_NOMBRE[nu]}</b>. ¿Qué forma del adjetivo concuerda?`,
@@ -1745,6 +1799,15 @@ const GEN={
    show:`<div class="lat-big"><i>${e.q||e.la}</i> <span style="font-style:normal">→ ${e.pat}</span></div>`,prompt:'¿Qué cambio fonético se ve aquí?',
    expl:`<i>${e.q||e.la}</i> → <b>${e.pat}</b>: ${e.r.map(r=>RULES[r]).join('; ')}.`});
  },
+ cult(){
+  const e=wpick(CULT,x=>'cu:'+x.la),cu=pick(e.c),otros=CULT.filter(x=>x!==e);
+  if(Math.random()<.55)return mkQ({t:'cult',id:'cu:'+e.la,correct:e.la,others:pickOthers(e.la,otros.map(x=>x.la),3),
+   show:`<div class="lat-big" style="font-style:normal">${cu}</div><div class="muted">cultismo</div>`,prompt:'¿De qué palabra latina viene?',
+   expl:`<b>${cu}</b> viene de <b class="la">${e.la}</b> «${e.es}». Otros cultismos de la misma palabra: ${e.c.filter(x=>x!==cu).join(', ')}.`});
+  return mkQ({t:'cult',id:'cu:'+e.la,correct:cu,others:pickOthers(cu,otros.flatMap(x=>x.c),3),
+   show:`<div class="lat-big">${e.la}</div><div class="muted">«${e.es}»</div>`,prompt:'¿Qué <b>cultismo</b> viene de esta palabra?',
+   expl:`De <i>${e.la}</i> «${e.es}» vienen los cultismos <b>${e.c.join('</b> y <b>')}</b>.`});
+ },
  latn(){
   const L=wpick(LATINISMOS,x=>'l:'+x[0]);
   if(Math.random()<.65)return mkQ({t:'latn',id:'l:'+L[0],correct:L[1],others:pickOthers(L[1],LATINISMOS.map(x=>x[1]),3),
@@ -1753,8 +1816,8 @@ const GEN={
    show:`<div class="lat-mid" style="font-style:normal">«${L[1]}»</div>`,prompt:'¿Qué latinismo significa esto?',expl:`«${L[1]}» = <b class="la">${L[0]}</b>.`});
  },
  casos(){
-  const k=Math.random();
-  if(k<.12&&NV>1){const L=pick(LUG);return mkQ({t:'casos',id:'k:lug:'+L[1]+L[0],correct:L[1],others:L[2],
+  const k=NV===4?.12+Math.random()*.33:Math.random();
+  if(k<.12&&PERF()){const L=pick(LUG);return mkQ({t:'casos',id:'k:lug:'+L[1]+L[0],correct:L[1],others:L[2],
    show:`<div class="lat-big" style="font-style:normal">«${L[0]}»</div>`,prompt:'¿Cómo se dice? <small class="muted">Con nombres de ciudad y <i>domus</i> no se usa preposición.</small>',
    expl:`«${L[0]}» → <b class="la">${L[1]}</b>. Con nombres de ciudad y <i>domus</i>: dónde → locativo, adónde → acusativo, de dónde → ablativo, sin preposición.`});}
   if(k<.25){const x=pick(CASE_FUNC);return mkQ({t:'casos',id:'k:'+x.c,correct:x.f,others:pickOthers(x.f,CASE_FUNC.map(y=>y.f),3),
@@ -1807,6 +1870,11 @@ const GRAD=[['altus','altior','altissimus','alto'],['longus','longior','longissi
   ['bonus','melior','optimus','bueno',1],['malus','peior','pessimus','malo',1],['magnus','maior','maximus','grande',1],['parvus','minor','minimus','pequeño',1]];
 const ROLES=['Sujeto','Verbo','Complemento directo','Complemento indirecto','Complemento del nombre','Complemento circunstancial','Complemento agente','Atributo'];
 const ANFR={
+ 'Filius magistrum audit.':[['Filius',0],['magistrum',2],['audit',1]],
+ 'Diana lunae et silvarum dea est.':[['Diana',0],['lunae',4],['silvarum',4],['dea',7],['est',1]],
+ 'Dominus litteras mittit.':[['Dominus',0],['litteras',2],['mittit',1]],
+ 'Magister libros pueris et puellis dat.':[['Magister',0],['libros',2],['pueris',3],['puellis',3],['dat',1]],
+ 'Minerva et Diana deae sunt.':[['Minerva',0],['Diana',0],['deae',7],['sunt',1]],
  'Puella rosam portat.':[['Puella',0],['rosam',2],['portat',1]],
  'Agricola in agro laborat.':[['Agricola',0],['agro',5],['laborat',1]],
  'Nautae insulam vident.':[['Nautae',0],['insulam',2],['vident',1]],
@@ -1843,23 +1911,28 @@ const NIVELES={
  1:{n:'Básico',ico:'feather',d:'Para empezar: 1ª y 2ª declinación, adjetivos como bonus, el verbo sum y la 1ª y 2ª conjugación en presente, imperfecto y futuro, y cultura.',
    les:['intro','casos','d12','adj','verbo','prep','latin','mito','hist'],qt:['decl','anal','conc','conj','voc','casos','trad','anfr','latn','mito','hist']},
  2:{n:'4º ESO',ico:'column',d:'Lo de 4º: las cinco declinaciones, las dos clases de adjetivos, los pronombres y los seis tiempos del indicativo en activa. La pasiva, solo si la habéis dado.',
-   les:null,qt:['decl','anal','conc','enun','pron','conj','aver','voc','etim','latn','casos','trad','anfr','mito','hist']},
+   les:null,qt:['decl','anal','conc','enun','pron','conj','aver','voc','etim','cult','latn','casos','trad','anfr','mito','hist']},
+ 4:{n:'Examen 1ª evaluación',ico:'scroll',d:'Solo lo del repaso del examen: sus palabras de 1ª y 2ª declinación, los adjetivos, los casos y sus funciones, las conjugaciones y sum en presente, imperfecto y futuro, sus frases y los cultismos.',
+   les:['casos','d12','adj','verbo','etim'],qt:['decl','anal','conc','enun','conj','aver','voc','casos','trad','anfr','cult']},
  3:{n:'Completo',ico:'crown',d:'Todo lo que tiene la app: además, la pasiva, los deponentes, los grados del adjetivo y el vocabulario ampliado.',les:null,qt:Object.keys(QTYPES)}
 };
 const BASE={n:NOUNS_ALL.findIndex(n=>n.la==='ancilla'),a:ADJS_ALL.findIndex(a=>a.m==='albus'),v:VERBS_ALL.findIndex(v=>v.pp[0]==='ambulo'),i:INVAR_ALL.findIndex(w=>w.la==='ibi')};
 const FRASES_BASICAS=new Set(['Puella rosam portat.','Agricola in agro laborat.','Nautae insulam vident.','Dominus servum vocat.','Magister pueris fabulam narrat.','Romani templa deorum aedificabant.','Puer librum magistri habet.','Poeta gloriam patriae laudat.','Magistra discipulas laudat.']);
+const FRASES_EXAMEN=new Set(['Filius magistrum audit.','Diana lunae et silvarum dea est.','Dominus litteras mittit.','Magister libros pueris et puellis dat.','Minerva et Diana deae sunt.','Puer librum magistri habet.']);
 const FRASES_PASIVA=new Set(['Servi a domino liberabuntur.','Urbs a militibus defenditur.','Carthago a Romanis deleta est.']);
+const LDESC4={d12:'Las palabras del examen: ancilla, ager, domus…',adj:'Concordancia: bonus, bona, bonum',verbo:'sum y las cinco conjugaciones',etim:'Cultismos y su palabra latina'};
 const LDESC1={adj:'Concordancia y bonus, bona, bonum',verbo:'sum, 1ª y 2ª conjugación',prep:'Acusativo y ablativo'};
 let NV=2,PAS=false,TENS=TORDER,QOK=Object.keys(QTYPES);
-const nivelElegido=()=>[1,2,3].includes(PREF.nivel);
-const ldesc=id=>NV===1&&LDESC1[id]||LDESC[id];
+const nivelElegido=()=>[1,2,3,4].includes(PREF.nivel);
+const PERF=()=>NV===2||NV===3;
+const ldesc=id=>NV===1&&LDESC1[id]||NV===4&&LDESC4[id]||LDESC[id];
 const lqt=l=>l.qt.filter(t=>QOK.includes(t));
 function conjLv(v){const T=conjugate(v),o={act:{},pas:null};
   TENS.forEach(t=>{if(T.act[t])o.act[t]=T.act[t]});
   if(PAS&&T.pas){o.pas={};TENS.forEach(t=>{if(T.pas[t])o.pas[t]=T.pas[t]})}
   return o}
 function applyLevel(){
-  NV=nivelElegido()?PREF.nivel:2;PAS=NV===3||(NV===2&&!!PREF.pasiva);TENS=NV===1?['pres','impf','fut']:TORDER;
+  NV=nivelElegido()?PREF.nivel:2;PAS=NV===3||(NV===2&&!!PREF.pasiva);TENS=NV===1||NV===4?['pres','impf','fut']:TORDER;
   const L=NIVELES[NV],fuera=new Set(PREF.fuera||[]),delNivel=LESSONS_ALL.filter(l=>!L.les||L.les.includes(l.id));
   LESSONS=delNivel.filter(l=>!fuera.has(l.id));if(!LESSONS.length)LESSONS=delNivel;
   const has=id=>LESSONS.some(l=>l.id===id),top=(a,k)=>NV===3?a:a.slice(0,k);
@@ -1867,7 +1940,10 @@ function applyLevel(){
   ADJS=has('adj')?top(ADJS_ALL,BASE.a).filter(a=>NV>1||a.cl===1):[];
   VERBS=has('verbo')?top(VERBS_ALL,BASE.v).filter(v=>NV>1||v.c===1||v.c===2||v.pp[0]==='sum'):[];
   INVAR=top(INVAR_ALL,BASE.i);
-  SENTENCES=SENTENCES_ALL.filter(x=>NV===1?FRASES_BASICAS.has(x.la):(PAS||!FRASES_PASIVA.has(x.la)));
+  SENTENCES=SENTENCES_ALL.filter(x=>NV===1?FRASES_BASICAS.has(x.la):NV===4?FRASES_EXAMEN.has(x.la):(PAS||!FRASES_PASIVA.has(x.la)));
+  if(NV===4){const fnd=(arr,ex,k,key)=>EXAMEN1[k].map(x=>arr.find(y=>key(y)===x)||ex.find(y=>key(y)===x)).filter(Boolean);
+   NOUNS=has('d12')?fnd(NOUNS_ALL,NOUNS_EX,'n',y=>y.la):[];ADJS=has('adj')?fnd(ADJS_ALL,ADJS_EX,'a',y=>y.m):[];
+   VERBS=has('verbo')?fnd(VERBS_ALL,VERBS_EX,'v',y=>y.pp[0]):[];INVAR=[]}
   buildWords();
   const enLec=new Set(LESSONS_ALL.flatMap(l=>l.qt)),vis=new Set(LESSONS.flatMap(l=>l.qt));
   QOK=Object.keys(QTYPES);
@@ -1882,7 +1958,7 @@ function applyLevel(){
 function nivelCambiado(){applyLevel();QZ=null;FL=null;LOPEN=false;const v=(location.hash||'#inicio').slice(1);
   if(v==='inicio'||!v)renderInicio();if(v==='aprender')renderLearn();if(v==='practicar')renderPrac();if(v==='jugar'){CR=SV=PJ=null;renderGame()}}
 function nivelHTML(){const L=NIVELES[NV];
-  return `<div class="presets nv-list">${[1,2,3].map(k=>{const N=NIVELES[k],on=nivelElegido()&&NV===k;return `<button class="preset${on?' last':''}" data-nivel="${k}" aria-pressed="${on}"><span class="pi" aria-hidden="true">${ic(N.ico)}</span><span class="pt"><b>${N.n}</b><small>${N.d}</small></span>${on?'<span class="badge">Ahora</span>':''}</button>`}).join('')}</div>`}
+  return `<div class="presets nv-list">${[1,2,3,4].map(k=>{const N=NIVELES[k],on=nivelElegido()&&NV===k;return `<button class="preset${on?' last':''}" data-nivel="${k}" aria-pressed="${on}"><span class="pi" aria-hidden="true">${ic(N.ico)}</span><span class="pt"><b>${N.n}</b><small>${N.d}</small></span>${on?'<span class="badge">Ahora</span>':''}</button>`}).join('')}</div>`}
 function claseHTML(){const L=NIVELES[NV],fuera=new Set(PREF.fuera||[]);
   return `<details class="set-more"><summary><b>Lo que hemos dado en clase</b><small class="muted">Quita las lecciones que aún no habéis dado: la app no preguntará nada de ellas.</small></summary>
     ${LESSONS_ALL.filter(l=>!L.les||L.les.includes(l.id)).map(l=>{const on=!fuera.has(l.id);return `<button class="qrow" data-fuera="${l.id}" aria-pressed="${on}"><span class="ck" aria-hidden="true">${on?'✓':''}</span><span><b>${l.t}</b><small>${ldesc(l.id)}</small></span></button>`}).join('')}</details>`}
@@ -1925,12 +2001,12 @@ const PRESETS=[
   {k:'todo',ico:'dice',t:'Un poco de todo',d:'Preguntas de todos los temas',types:Object.keys(QTYPES)},
   {k:'nom',ico:'casos',t:'Sustantivos y adjetivos',d:'Declinar, casos, concordancia y pronombres',types:['decl','anal','conc','enun','pron','grad']},
   {k:'ver',ico:'cycle',t:'Verbos',d:'Conjugar y reconocer formas',types:['conj','aver']},
-  {k:'lex',ico:'book',t:'Vocabulario',d:'Palabras, latinismos y etimología',types:['voc','latn','etim']},
+  {k:'lex',ico:'book',t:'Vocabulario',d:'Palabras, latinismos y etimología',types:['voc','latn','etim','cult']},
   {k:'tra',ico:'swap',t:'Traducir',d:'Frases, casos y preposiciones',types:['trad','casos','anfr']},
   {k:'cul',ico:'inicio',t:'Cultura',d:'Mitología e historia de Roma',types:['mito','hist']}
 ];
 const QEX={anfr:'Puella rosam portat → ¿función de rosam?',grad:'altus → ¿comparativo?',pron:'hic, haec, hoc → ¿dativo singular?',decl:'rosa, rosae → ¿acusativo plural?',anal:'regem → ¿qué caso es?',conc:'nautam + bonus → nautam bonum',enun:'lex, legis → ¿qué declinación?',
-  conj:'amo → 3ª pl. imperfecto',aver:'amabant → ¿qué forma es?',voc:'aqua → «agua»',etim:'oculum → ojo',latn:'ipso facto → ¿qué significa?',
+  conj:'amo → 3ª pl. imperfecto',aver:'amabant → ¿qué forma es?',voc:'aqua → «agua»',etim:'oculum → ojo',cult:'insomnio → ¿de qué palabra latina?',latn:'ipso facto → ¿qué significa?',
   casos:'sine → ¿con qué caso va?',trad:'Puella rosam portat → …',mito:'Zeus → Júpiter',hist:'¿Quién fue el primer emperador?'};
 let PREF=Object.assign({fs:'m',theme:'auto',types:['decl','anal','conj','voc','trad'],deck:'all',dir:'la',crono:'all',cdur:90,pn:4,round:10,lf:false,syl:false,qty:false,voz:true},store.get('latinum-pref',{}));
 const savePref=()=>store.set('latinum-pref',PREF);
@@ -1988,6 +2064,7 @@ const DECKS={
   inv:{n:'Palabras invariables',items:()=>WORDS.filter(w=>w.cat==='inv')},
   latn:{n:'Latinismos',items:()=>LATINISMOS.map(([a,b])=>({id:'l:'+a,la:a,es:b,info:'latinismo'}))},
   dios:{n:'Dioses (griego → romano)',items:()=>DIOSES.map(d=>({id:'g:'+d.gr,la:d.gr,es:d.ro,info:d.at,noLa:1}))},
+  cult:{n:'Cultismos (latín → cultismo)',items:()=>QOK.includes('cult')?CULT.map(e=>({id:'cu:'+e.la,la:e.la,es:e.c.join(', '),info:'«'+e.es+'» · cultismos'})):[]},
   ciu:{n:'Ciudades de Hispania',items:()=>CIUDADES.map(([a,b])=>({id:'ci:'+a,la:a,es:b,info:'ciudad romana de Hispania'}))}
 };
 function newDeck(){const d=DECKS[PREF.deck]&&DECKS[PREF.deck].items().length?PREF.deck:'all';const items=DECKS[d].items();
@@ -2044,8 +2121,8 @@ $('#v-practicar').addEventListener('click',e=>{const t=e.target;let b;
 $('#v-practicar').addEventListener('change',e=>{if(e.target.id==='fl-deck'){PREF.deck=e.target.value;savePref();newDeck();renderCards()}});
 
 /* ===================== JUGAR ===================== */
-const CRONO_SETS={all:['Todo mezclado',['decl','anal','conj','aver','voc','latn','mito','casos','etim','enun','conc','pron','grad','anfr','hist']],
-  nom:['Sustantivos',['decl','anal','enun','conc','pron','grad']],ver:['Verbos',['conj','aver']],lex:['Vocabulario y latinismos',['voc','latn','etim']],cul:['Cultura y mitología',['mito','hist']]};
+const CRONO_SETS={all:['Todo mezclado',['decl','anal','conj','aver','voc','latn','mito','casos','etim','cult','enun','conc','pron','grad','anfr','hist']],
+  nom:['Sustantivos',['decl','anal','enun','conc','pron','grad']],ver:['Verbos',['conj','aver']],lex:['Vocabulario y latinismos',['voc','latn','etim','cult']],cul:['Cultura y mitología',['mito','hist']]};
 const uniq1=l=>{const v=new Set();return l.filter(w=>{const k=w.la.split(',')[0];if(v.has(k))return false;v.add(k);return true})};
 const PAIR_SETS={voc:['Vocabulario',()=>uniq1(shuffle(WORDS.filter(w=>w.cat!=='inv'))).slice(0,6).map(w=>[w.la.split(',')[0],w.es.split(/[,;]/)[0]])],
   dios:['Dioses griegos y romanos',()=>shuffle(DIOSES.filter(d=>d.gr!==d.ro)).slice(0,6).map(d=>[d.gr,d.ro])],
@@ -2180,6 +2257,7 @@ curLesson=store.get('latinum-lesson',0);applyLevel();curLesson=Math.min(curLesso
 /* ===================== VERSIÓN, AVISO Y AUTORÍA ===================== */
 const VERSION=(document.querySelector('meta[name="app-version"]')||{}).content||"dev";
 const NOVEDADES=[
+  ["1.9.0",["Nivel nuevo «Examen 1ª evaluación»: solo lo del repaso del examen, con sus palabras (ancilla, audacia, alimentum, circus, domus…), sus adjetivos, sus verbos y sus frases para analizar y traducir","Pregunta nueva «Cultismos»: de qué palabra latina viene un cultismo (insomnio → somnus) y qué cultismo sale de una palabra latina (digitus → digital)","La lección «Del latín al castellano» trae la tabla de cultismos y su palabra latina"]],
   ["1.8.0",["Ahora eliges el nivel: Básico (para empezar), 4º ESO o Completo. Cada nivel enseña y pregunta solo lo suyo: lecciones, palabras, tiempos verbales y tipos de pregunta","En 4º ESO la voz pasiva va aparte: se activa en Ajustes si en clase ya la habéis dado","Ajustes › Lo que hemos dado en clase: quita las lecciones que aún no habéis visto y no saldrán preguntas de ellas","Practicar empieza con un solo botón, «Repasar lo que toca», con preguntas de las lecciones que ya has leído; los temas están en «Elegir un tema»","Inicio más limpio, y las opciones de lectura juntas en Ajustes › Leer mejor"]],
   ["1.7.1",["Una sola marca: el templo del icono también en la cabecera, y una casa para Inicio","Las letras (Cinzel, Fraunces y Nunito) van dentro de la app: se ven igual sin conexión y no se pide nada a Google","En Inicio, «Tu siguiente paso» sube arriba; el medallón del rango cambia según avanzas y la barra de XP muestra la meta","Practicar: las tres fichas ocupan todo el ancho; Glosario con los términos destacados","En iPad las lecciones y las tarjetas se reparten en columnas","Las lecciones pendientes ya no repiten «Pendiente»; los botones de borde son más ligeros","Imagen para compartir rehecha con la letra de la app"]],
   ["1.7.0",["Ajustes › Vocales largas: marca con raya las vocales largas en las listas de palabras (rēx, mīles, amāre)","Preguntas nuevas: «Analizar frases» (¿qué función hace esta palabra?) y «Grado del adjetivo» (comparativo y superlativo)","Lecciones nuevas: grados del adjetivo y verbos deponentes","Más vocabulario: 40 sustantivos, 19 verbos, 10 adjetivos y 8 palabras invariables"]],
